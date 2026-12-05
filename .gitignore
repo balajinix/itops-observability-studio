@@ -27,3 +27,4 @@ paper/*.bbl
 web/dashboards/
 logs/
 **/node_modules/
+deploy/data/

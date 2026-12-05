@@ -290,7 +290,9 @@ class GraphQLQueryAgent:
 
         # Check environment variables
         logger.info("Checking environment variables...")
-        required_env = ["WATSONX_API_KEY", "WATSONX_URL", "WATSONX_PROJECT_ID"]
+        # QUERY_LLM_MODEL set to a LiteLLM name (for example vertex_ai/gemini-2.5-flash) uses
+        # that model instead of watsonx; Vertex AI reads VERTEXAI_PROJECT and VERTEXAI_LOCATION.
+        required_env = [] if os.getenv("QUERY_LLM_MODEL") else ["WATSONX_API_KEY", "WATSONX_URL", "WATSONX_PROJECT_ID"]
         missing = [v for v in required_env if not os.getenv(v)]
         if missing:
             logger.error(f"Missing WatsonX env vars: {missing}")
@@ -320,6 +322,12 @@ class GraphQLQueryAgent:
     def _initialize_llm(self, model_name: str):
         """Initialize LLM with detailed logging."""
         logger.info(f"🤖 Initializing LLM with model: {model_name}")
+        other = os.getenv("QUERY_LLM_MODEL")
+        if other:
+            logger.info(f"🏷️ Using model identifier: {other}")
+            self.model = ChatLiteLLM(model=other, temperature=0.0, max_tokens=1500,
+                                     request_timeout=LLM_TIMEOUT_SEC, max_retries=1)
+            return
         
         # Log environment details (without exposing secrets)
         watsonx_url = os.getenv("WATSONX_URL")

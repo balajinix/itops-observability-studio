@@ -40,8 +40,8 @@ def main():
     port = 8003
     
     try:
-        if not os.getenv("GOOGLE_API_KEY"):
-            raise MissingAPIKeyError("GOOGLE_API_KEY environment variable not set.")
+        if not os.getenv("WATSONX_APIKEY") and not os.getenv("CHART_MODEL", "").startswith("vertex_ai/"):
+            raise MissingAPIKeyError("WATSONX_APIKEY environment variable not set.")
 
         capabilities = AgentCapabilities(streaming=True, pushNotifications=True)
         skill = AgentSkill(

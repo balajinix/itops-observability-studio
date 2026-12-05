@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Build the demo image on Cloud Build and deploy it to Cloud Run. See deploy/README.md.
+#
+#   PROJECT=my-project bin/deploy            # build and deploy
+#   PROJECT=my-project bin/deploy --no-build # redeploy the last image (e.g. after a secret change)
+#
+# Settings (environment): PROJECT (required), REGION (asia-south1), SERVICE (itops-studio),
+# BUCKET (gs://$PROJECT-itops-data, holds solis-demo.dump), MIN_INSTANCES (0),
+# VERTEX_LOCATION (us-central1, where Gemini runs), ORCHESTRATOR_MODEL, LLM_MODEL (see
+# deploy/entrypoint.sh).
+set -euo pipefail
+: "${PROJECT:?set PROJECT}"
+REGION=${REGION:-asia-south1}
+SERVICE=${SERVICE:-itops-studio}
+BUCKET=${BUCKET:-gs://$PROJECT-itops-data}
+SA=itops-studio@$PROJECT.iam.gserviceaccount.com
+REPO=$REGION-docker.pkg.dev/$PROJECT/apps
+cd "$(dirname "$0")/.."
+
+if [ "${1:-}" != "--no-build" ]; then
+    TAG=$(git rev-parse --short HEAD)$(git diff --quiet HEAD || echo -dirty)
+    IMAGE=$REPO/$SERVICE:$TAG
+    gcloud builds submit --project "$PROJECT" --region "$REGION" --config deploy/cloudbuild.yaml \
+        --substitutions "_IMAGE=$IMAGE,_DUMP=$BUCKET/solis-demo.dump" .
+else
+    IMAGE=$(gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" \
+        --format 'value(spec.template.spec.containers[0].image)')
+fi
+
+# One instance only: the orchestrator keeps conversations in memory. CPU stays allocated so
+# the agents keep working between the streamed events of an answer.
+gcloud run deploy "$SERVICE" --project "$PROJECT" --region "$REGION" --image "$IMAGE" \
+    --service-account "$SA" --allow-unauthenticated \
+    --port 8090 --cpu 4 --memory 8Gi --no-cpu-throttling \
+    --min-instances "${MIN_INSTANCES:-0}" --max-instances 1 --concurrency 40 --timeout 900 \
+    --session-affinity \
+    --startup-probe tcpSocket.port=8090,initialDelaySeconds=20,periodSeconds=10,failureThreshold=30,timeoutSeconds=5 \
+    --set-env-vars "GOOGLE_CLOUD_PROJECT=$PROJECT,GOOGLE_CLOUD_LOCATION=${VERTEX_LOCATION:-us-central1},ORCHESTRATOR_MODEL=${ORCHESTRATOR_MODEL:-gemini-2.5-flash},LLM_MODEL=${LLM_MODEL:-vertex_ai/gemini-2.5-flash}"
+
+URL=$(gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" --format 'value(status.url)')
+echo "Deployed: $URL"
+curl -fsS "$URL/api/config" && echo

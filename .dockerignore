@@ -1,0 +1,14 @@
+.git
+**/.venv
+**/node_modules
+**/__pycache__
+**/logs
+graphql_server/fixtures
+graphql_server/schema/slices
+web/dashboards
+evaluation
+dataset
+schema_mapping_agent
+dashboard_agent/notebooks
+*.md
+!deploy/*.md

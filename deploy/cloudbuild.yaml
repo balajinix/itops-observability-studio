@@ -1,0 +1,16 @@
+# Builds the demo image. The demo database dump is not in git: it is copied from a private
+# bucket first. Run with bin/deploy, or:
+#   gcloud builds submit --config deploy/cloudbuild.yaml \
+#     --substitutions _IMAGE=REGION-docker.pkg.dev/PROJECT/apps/itops-studio:TAG,_DUMP=gs://BUCKET/solis-demo.dump
+steps:
+  - name: gcr.io/cloud-builders/gcloud
+    entrypoint: bash
+    args: ["-c", "mkdir -p deploy/data && gcloud storage cp ${_DUMP} deploy/data/solis-demo.dump"]
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-t", "${_IMAGE}", "."]
+images: ["${_IMAGE}"]
+timeout: 3600s
+options:
+  machineType: E2_HIGHCPU_8
+  diskSizeGb: 100
+  logging: CLOUD_LOGGING_ONLY
