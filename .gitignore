@@ -12,7 +12,7 @@ attic
 .DS_Store
 .vscode
 demo/logs
-agent_analytics
+/agent_analytics
 .venv
 graphql_server/node_modules
 graphql_server/fixtures
