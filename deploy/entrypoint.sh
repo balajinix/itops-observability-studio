@@ -51,6 +51,7 @@ wait_port() {  # wait_port <port> <seconds>
 fail() { echo "$1; last log lines:" >&2; tail -n 40 "logs/$2.log" >&2; exit 1; }
 
 # 1. The demo database (restored into the image at build time)
+touch logs/postgres.log && chown postgres logs/postgres.log   # Postgres runs as its own user
 gosu postgres pg_ctl -D "$PGDATA" -o "-c listen_addresses=127.0.0.1 -p 5433" -l /app/logs/postgres.log -w start \
     || fail "Postgres did not start" postgres
 
