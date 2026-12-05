@@ -4,9 +4,9 @@
 # container exits too, so Cloud Run replaces it.
 #
 # Models: by default every agent uses Gemini on Vertex AI through the service account, so no
-# keys are needed. GOOGLE_CLOUD_PROJECT must be set; GOOGLE_CLOUD_LOCATION defaults to us-central1.
-#   ORCHESTRATOR_MODEL  orchestrator (Google ADK), e.g. gemini-2.5-flash
-#   LLM_MODEL           query and chart agents, a LiteLLM name, e.g. vertex_ai/gemini-2.5-flash
+# keys are needed. GOOGLE_CLOUD_PROJECT must be set; GOOGLE_CLOUD_LOCATION defaults to asia-south1.
+#   ORCHESTRATOR_MODEL  orchestrator (Google ADK), e.g. gemini-3.5-flash
+#   LLM_MODEL           query and chart agents, a LiteLLM name, e.g. vertex_ai/gemini-3.5-flash
 # To use watsonx instead, set LLM_MODEL=watsonx with WATSONX_APIKEY and WATSONX_PROJECT_ID.
 # Optional: RITS_API_KEY (data lifecycle agent reads requests with rules without it),
 #           SKIP_NARRATION=1 (no Listen button).
@@ -16,10 +16,10 @@ mkdir -p logs
 
 export PYTHONPATH=/app/deploy/stubs${PYTHONPATH:+:$PYTHONPATH}
 export GOOGLE_GENAI_USE_VERTEXAI=${GOOGLE_GENAI_USE_VERTEXAI:-TRUE}
-export GOOGLE_CLOUD_LOCATION=${GOOGLE_CLOUD_LOCATION:-us-central1}
+export GOOGLE_CLOUD_LOCATION=${GOOGLE_CLOUD_LOCATION:-asia-south1}
 export VERTEXAI_PROJECT=${VERTEXAI_PROJECT:-${GOOGLE_CLOUD_PROJECT:-}}
 export VERTEXAI_LOCATION=${VERTEXAI_LOCATION:-$GOOGLE_CLOUD_LOCATION}
-LLM_MODEL=${LLM_MODEL:-vertex_ai/gemini-2.5-flash}
+LLM_MODEL=${LLM_MODEL:-vertex_ai/gemini-3.5-flash}
 if [ "$LLM_MODEL" != watsonx ]; then
     export QUERY_LLM_MODEL=${QUERY_LLM_MODEL:-$LLM_MODEL}
     export CHART_MODEL=${CHART_MODEL:-$LLM_MODEL} CHART_CRITIC_MODEL=${CHART_CRITIC_MODEL:-$LLM_MODEL}

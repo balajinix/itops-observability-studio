@@ -290,7 +290,7 @@ class GraphQLQueryAgent:
 
         # Check environment variables
         logger.info("Checking environment variables...")
-        # QUERY_LLM_MODEL set to a LiteLLM name (for example vertex_ai/gemini-2.5-flash) uses
+        # QUERY_LLM_MODEL set to a LiteLLM name (for example vertex_ai/gemini-3.5-flash) uses
         # that model instead of watsonx; Vertex AI reads VERTEXAI_PROJECT and VERTEXAI_LOCATION.
         required_env = [] if os.getenv("QUERY_LLM_MODEL") else ["WATSONX_API_KEY", "WATSONX_URL", "WATSONX_PROJECT_ID"]
         missing = [v for v in required_env if not os.getenv(v)]

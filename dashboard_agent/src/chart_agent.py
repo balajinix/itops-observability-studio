@@ -70,7 +70,7 @@ def chat(model_id: str, messages: list[dict], max_tokens: int = 3000) -> str:
     model object is created does not reach chat, which then stops at its short default."""
     CALLS[model_id] += 1
     if "/" in model_id and model_id.split("/")[0] in ("vertex_ai", "gemini", "openai", "anthropic"):
-        # A LiteLLM model name (for example vertex_ai/gemini-2.5-flash) instead of watsonx
+        # A LiteLLM model name (for example vertex_ai/gemini-3.5-flash) instead of watsonx
         import litellm
         out = litellm.completion(model=model_id, messages=messages, max_tokens=max_tokens, temperature=0)
         return out.choices[0].message.content or ""

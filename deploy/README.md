@@ -12,7 +12,7 @@ conversations in memory, and scales to zero when idle (the first request after t
 
 All agents use Gemini on Vertex AI through the service account, so no API keys are stored.
 `ORCHESTRATOR_MODEL` sets the orchestrator's model and `LLM_MODEL` the query and chart agents'
-(a LiteLLM name such as `vertex_ai/gemini-2.5-flash`). Spoken summaries fall back to extracts
+(a LiteLLM name such as `vertex_ai/gemini-3.5-flash`). Spoken summaries fall back to extracts
 of the answer, and the schema mapping agent is not included (its toolkit is not public).
 
 ## One-time setup
