@@ -25,7 +25,7 @@ WORKDIR /app
 
 # ---- Python environments, one per agent (their dependencies conflict), cached by lock file
 COPY a2a_host_agent/pyproject.toml a2a_host_agent/uv.lock a2a_host_agent/
-COPY graphql_query_agent/pyproject.toml graphql_query_agent/uv.lock graphql_query_agent/.python-version graphql_query_agent/
+COPY graphql_query_agent/pyproject.toml graphql_query_agent/uv.lock graphql_query_agent/
 COPY dashboard_agent/pyproject.toml dashboard_agent/uv.lock dashboard_agent/
 COPY trace_pruning_agent/pyproject.toml trace_pruning_agent/uv.lock trace_pruning_agent/
 COPY narration_agent/pyproject.toml narration_agent/uv.lock narration_agent/.python-version narration_agent/
