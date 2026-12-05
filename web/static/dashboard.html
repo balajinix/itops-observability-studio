@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<style>
+  :root { --text: #1b1f24; --muted: #5d6671; --border: #d5dae0; --primary: #1f5fd1; --bg: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
+  header { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  h1 { font-size: 15px; margin: 0; flex: 1; }
+  .meta { color: var(--muted); font-size: 12px; }
+  button { font: inherit; font-size: 12px; border: 1px solid var(--border); background: #fff; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+  main { padding: 12px 14px; }
+  svg text { font-family: inherit; }
+  table { border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+  th, td { border: 1px solid var(--border); padding: 3px 7px; text-align: left; }
+  pre { background: #f6f7f9; border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-size: 11.5px; overflow: auto; }
+  .err { color: #c62828; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 12px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<header><h1 id="title">Dashboard</h1><span class="meta" id="meta">loading…</span><button id="refresh" type="button">Refresh</button></header>
+<main>
+  <div id="view"></div>
+  <details><summary>Data</summary><div id="table"></div></details>
+  <details><summary>GraphQL query</summary><pre id="query"></pre></details>
+</main>
+<script>
+// A dashboard saved from the ITOps Observability Studio. It runs its GraphQL queries through the
+// studio's backend (/api/graphql) every time it loads or refreshes, and draws the chart from the
+// live rows with the chart agent's Vega-Lite spec (bar, line and area marks), or a table.
+"use strict";
+const ID = "__DASHBOARD_ID__";
+const COLORS = ["#1f5fd1", "#c2410c", "#0b7f86", "#7c3aed", "#a16207", "#be185d", "#15803d", "#475569"];
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = (id) => document.getElementById(id);
+let def;
+
+// The rows of the first list of records in a GraphQL result, with nested objects flattened to
+// dotted keys ("service.label") and also to their last key ("label") when that is free.
+function rowsOf(data) {
+  let list = null;
+  (function find(v) {
+    if (list || v == null || typeof v !== "object") return;
+    if (Array.isArray(v)) { if (v.length && typeof v[0] === "object") { list = v; return; } return; }
+    Object.values(v).forEach(find);
+  })(data);
+  return (list || []).map((r) => {
+    const out = {};
+    (function flat(o, pre) {
+      for (const [k, v] of Object.entries(o || {})) {
+        const key = pre ? `${pre}.${k}` : k;
+        if (v && typeof v === "object" && !Array.isArray(v)) flat(v, key);
+        else if (!Array.isArray(v)) { out[key] = v; if (pre && !(k in out)) out[k] = v; }
+      }
+    })(r, "");
+    return out;
+  });
+}
+
+// The spec's simple filters ({"filter": {"field", "equal" | "oneOf"}}), which the studio adds
+// when the chart was drawn from a subset of the query's rows.
+function applyFilters(rows, spec) {
+  for (const t of spec.transform || []) {
+    const f = t && t.filter;
+    if (!f || typeof f !== "object" || !f.field) continue;
+    if ("equal" in f) rows = rows.filter((r) => String(r[f.field]) === String(f.equal));
+    else if (Array.isArray(f.oneOf)) rows = rows.filter((r) => f.oneOf.map(String).includes(String(r[f.field])));
+  }
+  return rows;
+}
+
+function aggregate(rows, enc) {
+  const x = enc.x || {}, y = enc.y || {}, color = enc.color && enc.color.field ? enc.color : null;
+  const groups = new Map();
+  for (const r of rows) {
+    const xv = String(r[x.field] ?? "none"), cv = color ? String(r[color.field] ?? "none") : "";
+    const key = xv + "\u0000" + cv;
+    if (!groups.has(key)) groups.set(key, { x: xv, c: cv, vals: [] });
+    groups.get(key).vals.push(y.field ? Number(r[y.field]) || 0 : 1);
+  }
+  const agg = y.aggregate || (y.field ? "sum" : "count");
+  return [...groups.values()].map((g) => ({ x: g.x, c: g.c,
+    y: agg === "count" ? g.vals.length : agg === "mean" || agg === "average" ? g.vals.reduce((a, b) => a + b, 0) / g.vals.length
+      : agg === "max" ? Math.max(...g.vals) : agg === "min" ? Math.min(...g.vals) : g.vals.reduce((a, b) => a + b, 0) }));
+}
+
+function drawChart(spec, rows) {
+  const mark = typeof spec.mark === "string" ? spec.mark : (spec.mark || {}).type;
+  const enc = spec.encoding || {};
+  if (!["bar", "line", "area"].includes(mark) || !enc.x || !enc.x.field) return null;
+  const pts = aggregate(rows, enc);
+  const xs = [...new Set(pts.map((p) => p.x))], cs = [...new Set(pts.map((p) => p.c))];
+  const total = (x) => pts.filter((p) => p.x === x).reduce((a, p) => a + p.y, 0);
+  if (Array.isArray(enc.x.sort)) xs.sort((a, b) => ((i) => i < 0 ? 1e9 : i)(enc.x.sort.indexOf(a)) - ((i) => i < 0 ? 1e9 : i)(enc.x.sort.indexOf(b)));
+  else if (/^-?y$/.test(String(enc.x.sort || ""))) xs.sort((a, b) => (enc.x.sort === "-y" ? total(b) - total(a) : total(a) - total(b)));
+  else if (enc.x.type === "temporal" || enc.x.type === "ordinal" || mark !== "bar") xs.sort();
+  // Rotated labels (more than six categories) need more room below the axis, so the axis title
+  // sits under them instead of across them.
+  const rotated = xs.length > 6, B = rotated ? 104 : 52;
+  const W = 680, H = 270 + B, L = rotated ? 96 : 56, T = 14, R = cs.length > 1 ? 140 : 16;
+  let max = Math.max(1, ...xs.map((x) => (mark === "bar" ? total(x) : Math.max(...pts.filter((p) => p.x === x).map((p) => p.y)))));
+  // Whole-number data (counts) gets whole-number ticks: round the top up to four equal whole steps.
+  const whole = pts.every((p) => Number.isInteger(p.y));
+  if (whole) max = Math.ceil(max / 4) * 4;
+  const sx = (W - L - R) / Math.max(1, xs.length), sy = (y) => H - B - (y / max) * (H - B - T);
+  const col = (c) => (spec.mark && spec.mark.color && cs.length === 1) ? spec.mark.color : COLORS[cs.indexOf(c) % COLORS.length];
+  let g = "";
+  for (let i = 0; i <= 4; i++) {
+    const v = (max * i) / 4, y = sy(v);
+    g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#e6e9ed"/><text x="${L - 6}" y="${y + 4}" font-size="11" text-anchor="end" fill="#5d6671">${whole ? v : +v.toFixed(v < 10 ? 1 : 0)}</text>`;
+  }
+  if (mark === "bar") {
+    xs.forEach((x, i) => {
+      let base = 0;
+      for (const c of cs) {
+        const p = pts.find((q) => q.x === x && q.c === c); if (!p) continue;
+        const y0 = sy(base), y1 = sy(base + p.y); base += p.y;
+        g += `<rect x="${L + i * sx + sx * 0.12}" y="${y1}" width="${sx * 0.76}" height="${Math.max(0, y0 - y1)}" fill="${col(c)}"><title>${esc(x)}${c ? " · " + esc(c) : ""}: ${+p.y.toFixed(2)}</title></rect>`;
+      }
+    });
+  } else {
+    for (const c of cs) {
+      const line = xs.map((x, i) => { const p = pts.find((q) => q.x === x && q.c === c); return p ? `${L + i * sx + sx / 2},${sy(p.y)}` : null; }).filter(Boolean);
+      if (mark === "area") g += `<polygon points="${L + sx / 2},${sy(0)} ${line.join(" ")} ${L + (xs.length - 1) * sx + sx / 2},${sy(0)}" fill="${col(c)}" opacity="0.25"/>`;
+      g += `<polyline points="${line.join(" ")}" fill="none" stroke="${col(c)}" stroke-width="2"/>`;
+    }
+  }
+  const every = Math.ceil(xs.length / 24);
+  xs.forEach((x, i) => { if (i % every) return;
+    const cx = L + i * sx + sx / 2, lab = x.length > 18 ? x.slice(0, 17) + "…" : x;
+    g += rotated ? `<text transform="translate(${cx},${H - B + 12}) rotate(-35)" font-size="11" text-anchor="end" fill="#1b1f24">${esc(lab)}</text>`
+      : `<text x="${cx}" y="${H - B + 16}" font-size="11" text-anchor="middle" fill="#1b1f24">${esc(lab)}</text>`; });
+  g += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="#5d6671"/>`;
+  g += `<text x="${(L + W - R) / 2}" y="${H - 6}" font-size="12" text-anchor="middle" font-weight="600">${esc(enc.x.title || enc.x.field)}</text>`;
+  g += `<text transform="translate(14,${(T + H - B) / 2}) rotate(-90)" font-size="12" text-anchor="middle" font-weight="600">${esc((enc.y || {}).title || (enc.y && enc.y.field) || "Count")}</text>`;
+  if (cs.length > 1) cs.forEach((c, i) => { g += `<rect x="${W - R + 14}" y="${T + i * 18}" width="10" height="10" fill="${col(c)}"/><text x="${W - R + 30}" y="${T + 9 + i * 18}" font-size="11">${esc(c)}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="${esc(spec.title || def.title)}">${g}</svg>`;
+}
+
+function drawTable(rows) {
+  if (!rows.length) return "<p class='meta'>The query returned no records.</p>";
+  const cols = Object.keys(rows[0]).filter((k) => !k.includes(".") || !(k.split(".").pop() in rows[0])).slice(0, 8);
+  return `<table><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>${rows.slice(0, 50).map((r) =>
+    `<tr>${cols.map((c) => `<td>${esc(r[c])}</td>`).join("")}</tr>`).join("")}</table>${rows.length > 50 ? `<p class="meta">and ${rows.length - 50} more rows</p>` : ""}`;
+}
+
+async function load() {
+  $("meta").textContent = "querying…";
+  try {
+    if (!def) def = await (await fetch(`/api/dashboards/${ID}`)).json();
+    document.title = def.title; $("title").textContent = def.title; $("query").textContent = def.queries.join("\n\n");
+    let rows = [];
+    for (const q of def.queries) {
+      const r = await (await fetch("/api/graphql", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: q }) })).json();
+      if (r.errors) throw new Error(r.errors[0].message);
+      rows = rows.concat(rowsOf(r.data));
+    }
+    if (def.spec) rows = applyFilters(rows, def.spec);
+    const chart = def.spec ? drawChart(def.spec, rows) : null;
+    $("view").innerHTML = chart || drawTable(rows);
+    $("table").innerHTML = chart ? drawTable(rows) : "";
+    $("meta").textContent = `live from GraphQL · ${rows.length} records · updated ${new Date().toLocaleTimeString()}`;
+  } catch (e) {
+    $("view").innerHTML = `<p class="err">Could not load the data (${esc(e.message)}).</p>`;
+    $("meta").textContent = "";
+  }
+}
+$("refresh").addEventListener("click", load);
+load();
+</script>
+</body>
+</html>

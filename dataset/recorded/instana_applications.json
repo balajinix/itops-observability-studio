@@ -1,0 +1,1922 @@
+{
+ "edges": [
+  {
+   "node": {
+    "label": "Sample LLM",
+    "performance": {
+     "items": []
+    },
+    "services": null,
+    "optimizations": [
+     {
+      "actions": []
+     }
+    ],
+    "vulnerabilities": null,
+    "turbonomicsApplication": [
+     {
+      "displayName": "Sample LLM",
+      "actions": [],
+      "severity": "Normal",
+      "severityBreakdown": null
+     }
+    ],
+    "id": "OB5bR220RJGQFRKJdNyz-w"
+   }
+  },
+  {
+   "node": {
+    "label": "robotshop-aws",
+    "performance": {
+     "items": []
+    },
+    "services": null,
+    "optimizations": [
+     {
+      "actions": [
+       {
+        "actionID": "638873213619316",
+        "details": "Delete unattached file 'CentosThing.vmdk' from Storage datastore-wdc06-vm01 to free up 36.34 GB"
+       },
+       {
+        "actionID": "638873367445153",
+        "details": "Delete unattached file 'turbonomic-t8c-8.12.6-20240620165241000-flat.vmdk' from Storage datastore-wdc06-vm01 to free up 1.75 TB"
+       },
+       {
+        "actionID": "638891431559009",
+        "details": "Delete unattached file 'GAM-TURBARR-bigdisk-8.13.0.vmdk' from Storage datastore-wdc06-vm01 to free up 34.5 GB"
+       },
+       {
+        "actionID": "638895406268720",
+        "details": "Delete unattached file 'wqd.vmdk' from Storage datastore-wdc06-vm01 to free up 20.1 GB"
+       },
+       {
+        "actionID": "638895617554736",
+        "details": "Delete unattached file 'turbonomic-t8c-8.15.4-20250313182015000-1_56ee26b2-a4b7-47e6-bccc-5c45eb2d4bd4.vmdk' from Storage datastore-wdc06-vm01 to free up 20.1 GB"
+       },
+       {
+        "actionID": "638899409103860",
+        "details": "Delete unattached file 'ndf-turbo3.vmdk' from Storage datastore-wdc06-vm01 to free up 20.1 GB"
+       },
+       {
+        "actionID": "638869393068480",
+        "details": "Delete unattached file '_deviceImage-0.iso' from Storage datastore-wdc06-vm01 to free up 5.32 GB"
+       },
+       {
+        "actionID": "638873367445154",
+        "details": "Delete unattached file 'turbonomic-t8c-8.12.6-20240620165241000-flat.vmdk' from Storage datastore-wdc06-vm01 to free up 1.75 TB"
+       },
+       {
+        "actionID": "638899400019585",
+        "details": "Delete unattached file 'turbo3.vmdk' from Storage datastore-wdc06-vm01 to free up 20.1 GB"
+       },
+       {
+        "actionID": "638653470291772",
+        "details": "Provision Storage similar to datastore-wdc06-vm01"
+       },
+       {
+        "actionID": "638653470291773",
+        "details": "Provision Storage similar to datastore-wdc06-vm01"
+       },
+       {
+        "actionID": "638653470291774",
+        "details": "Provision Storage similar to datastore-wdc06-vm01"
+       },
+       {
+        "actionID": "638707723974240",
+        "details": "Provision Storage similar to datastore-wdc06-vm01"
+       }
+      ]
+     }
+    ],
+    "vulnerabilities": null,
+    "turbonomicsApplication": [
+     {
+      "displayName": "robotshop-aws",
+      "actions": [
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "PROVISION",
+        "actionState": "READY",
+        "risk": {
+         "severity": "CRITICAL"
+        }
+       },
+       {
+        "actionType": "PROVISION",
+        "actionState": "READY",
+        "risk": {
+         "severity": "CRITICAL"
+        }
+       },
+       {
+        "actionType": "PROVISION",
+        "actionState": "READY",
+        "risk": {
+         "severity": "CRITICAL"
+        }
+       }
+      ],
+      "severity": "Critical",
+      "severityBreakdown": {
+       "CRITICAL": 2,
+       "MAJOR": null,
+       "MINOR": null,
+       "NORMAL": 176
+      }
+     }
+    ],
+    "id": "ZpzKre-nRUefWCjhUrVSeg"
+   }
+  },
+  {
+   "node": {
+    "label": "Robot-Shop",
+    "performance": {
+     "items": []
+    },
+    "services": [
+     {
+      "endpoints": [
+       {
+        "label": "GET /"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "GET /api/shipping"
+       },
+       {
+        "label": "GET /api/ratings"
+       },
+       {
+        "label": "GET /api/catalogue"
+       },
+       {
+        "label": "GET /api/cart"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "Internal trigger"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "PUT /api/stockunit/{id}/{qty}"
+       },
+       {
+        "label": "GET /api/stockunit/sku/{sku}"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "users.users"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "POST /login"
+       },
+       {
+        "label": "GET /uniqueid"
+       },
+       {
+        "label": "GET /check/:id"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "POST /ml"
+       },
+       {
+        "label": "GET /ml"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "[StockUnits]"
+       },
+       {
+        "label": "SET"
+       },
+       {
+        "label": "CONNECT"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "POST /confirm"
+       },
+       {
+        "label": "GET /health"
+       },
+       {
+        "label": "GET /codes"
+       },
+       {
+        "label": "GET /cities"
+       },
+       {
+        "label": "GET /calc"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "robot-shop"
+       }
+      ]
+     }
+    ],
+    "optimizations": [
+     {
+      "actions": []
+     }
+    ],
+    "vulnerabilities": null,
+    "turbonomicsApplication": [
+     {
+      "displayName": "Robot-Shop",
+      "actions": [],
+      "severity": "Normal",
+      "severityBreakdown": {
+       "CRITICAL": null,
+       "MAJOR": null,
+       "MINOR": null,
+       "NORMAL": 207
+      }
+     }
+    ],
+    "id": "zxH8gDLPTq6dEpHZ0WheTw"
+   }
+  },
+  {
+   "node": {
+    "label": "Robot Shop (EKS)",
+    "performance": {
+     "items": []
+    },
+    "services": null,
+    "optimizations": [
+     {
+      "actions": [
+       {
+        "actionID": "638873213619316",
+        "details": "Delete unattached file 'CentosThing.vmdk' from Storage datastore-wdc06-vm01 to free up 36.34 GB"
+       },
+       {
+        "actionID": "638873367445153",
+        "details": "Delete unattached file 'turbonomic-t8c-8.12.6-20240620165241000-flat.vmdk' from Storage datastore-wdc06-vm01 to free up 1.75 TB"
+       },
+       {
+        "actionID": "638891431559009",
+        "details": "Delete unattached file 'GAM-TURBARR-bigdisk-8.13.0.vmdk' from Storage datastore-wdc06-vm01 to free up 34.5 GB"
+       },
+       {
+        "actionID": "638895406268720",
+        "details": "Delete unattached file 'wqd.vmdk' from Storage datastore-wdc06-vm01 to free up 20.1 GB"
+       },
+       {
+        "actionID": "638895617554736",
+        "details": "Delete unattached file 'turbonomic-t8c-8.15.4-20250313182015000-1_56ee26b2-a4b7-47e6-bccc-5c45eb2d4bd4.vmdk' from Storage datastore-wdc06-vm01 to free up 20.1 GB"
+       },
+       {
+        "actionID": "638899409103860",
+        "details": "Delete unattached file 'ndf-turbo3.vmdk' from Storage datastore-wdc06-vm01 to free up 20.1 GB"
+       },
+       {
+        "actionID": "638869393068480",
+        "details": "Delete unattached file '_deviceImage-0.iso' from Storage datastore-wdc06-vm01 to free up 5.32 GB"
+       },
+       {
+        "actionID": "638873367445154",
+        "details": "Delete unattached file 'turbonomic-t8c-8.12.6-20240620165241000-flat.vmdk' from Storage datastore-wdc06-vm01 to free up 1.75 TB"
+       },
+       {
+        "actionID": "638899400019585",
+        "details": "Delete unattached file 'turbo3.vmdk' from Storage datastore-wdc06-vm01 to free up 20.1 GB"
+       },
+       {
+        "actionID": "638653470291772",
+        "details": "Provision Storage similar to datastore-wdc06-vm01"
+       },
+       {
+        "actionID": "638653470291773",
+        "details": "Provision Storage similar to datastore-wdc06-vm01"
+       },
+       {
+        "actionID": "638653470291774",
+        "details": "Provision Storage similar to datastore-wdc06-vm01"
+       },
+       {
+        "actionID": "638707723974240",
+        "details": "Provision Storage similar to datastore-wdc06-vm01"
+       }
+      ]
+     },
+     {
+      "actions": [
+       {
+        "actionID": "638873213619316",
+        "details": "Delete unattached file 'CentosThing.vmdk' from Storage datastore-wdc06-vm01 to free up 36.34 GB"
+       },
+       {
+        "actionID": "638873367445153",
+        "details": "Delete unattached file 'turbonomic-t8c-8.12.6-20240620165241000-flat.vmdk' from Storage datastore-wdc06-vm01 to free up 1.75 TB"
+       },
+       {
+        "actionID": "638891431559009",
+        "details": "Delete unattached file 'GAM-TURBARR-bigdisk-8.13.0.vmdk' from Storage datastore-wdc06-vm01 to free up 34.5 GB"
+       },
+       {
+        "actionID": "638895406268720",
+        "details": "Delete unattached file 'wqd.vmdk' from Storage datastore-wdc06-vm01 to free up 20.1 GB"
+       },
+       {
+        "actionID": "638895617554736",
+        "details": "Delete unattached file 'turbonomic-t8c-8.15.4-20250313182015000-1_56ee26b2-a4b7-47e6-bccc-5c45eb2d4bd4.vmdk' from Storage datastore-wdc06-vm01 to free up 20.1 GB"
+       },
+       {
+        "actionID": "638899409103860",
+        "details": "Delete unattached file 'ndf-turbo3.vmdk' from Storage datastore-wdc06-vm01 to free up 20.1 GB"
+       },
+       {
+        "actionID": "638869393068480",
+        "details": "Delete unattached file '_deviceImage-0.iso' from Storage datastore-wdc06-vm01 to free up 5.32 GB"
+       },
+       {
+        "actionID": "638873367445154",
+        "details": "Delete unattached file 'turbonomic-t8c-8.12.6-20240620165241000-flat.vmdk' from Storage datastore-wdc06-vm01 to free up 1.75 TB"
+       },
+       {
+        "actionID": "638899400019585",
+        "details": "Delete unattached file 'turbo3.vmdk' from Storage datastore-wdc06-vm01 to free up 20.1 GB"
+       },
+       {
+        "actionID": "638653470291772",
+        "details": "Provision Storage similar to datastore-wdc06-vm01"
+       },
+       {
+        "actionID": "638653470291773",
+        "details": "Provision Storage similar to datastore-wdc06-vm01"
+       },
+       {
+        "actionID": "638653470291774",
+        "details": "Provision Storage similar to datastore-wdc06-vm01"
+       },
+       {
+        "actionID": "638707723974240",
+        "details": "Provision Storage similar to datastore-wdc06-vm01"
+       }
+      ]
+     }
+    ],
+    "vulnerabilities": {
+     "vulnerability_details": []
+    },
+    "turbonomicsApplication": [
+     {
+      "displayName": "Robot Shop (EKS)",
+      "actions": [
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "PROVISION",
+        "actionState": "READY",
+        "risk": {
+         "severity": "CRITICAL"
+        }
+       },
+       {
+        "actionType": "PROVISION",
+        "actionState": "READY",
+        "risk": {
+         "severity": "CRITICAL"
+        }
+       },
+       {
+        "actionType": "PROVISION",
+        "actionState": "READY",
+        "risk": {
+         "severity": "CRITICAL"
+        }
+       }
+      ],
+      "severity": "Critical",
+      "severityBreakdown": {
+       "CRITICAL": 2,
+       "MAJOR": null,
+       "MINOR": null,
+       "NORMAL": 172
+      }
+     },
+     {
+      "displayName": "Robot Shop (EKS)",
+      "actions": [
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "DELETE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "PROVISION",
+        "actionState": "READY",
+        "risk": {
+         "severity": "CRITICAL"
+        }
+       },
+       {
+        "actionType": "PROVISION",
+        "actionState": "READY",
+        "risk": {
+         "severity": "CRITICAL"
+        }
+       },
+       {
+        "actionType": "PROVISION",
+        "actionState": "READY",
+        "risk": {
+         "severity": "CRITICAL"
+        }
+       }
+      ],
+      "severity": "Critical",
+      "severityBreakdown": {
+       "CRITICAL": 2,
+       "MAJOR": null,
+       "MINOR": null,
+       "NORMAL": 90
+      }
+     }
+    ],
+    "id": "HlNSSIKbRVSxXZFHYwNVgg"
+   }
+  },
+  {
+   "node": {
+    "label": "Quote of the Day",
+    "performance": {
+     "items": []
+    },
+    "services": [
+     {
+      "endpoints": [
+       {
+        "label": "gen.supplychain"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "POST /order"
+       },
+       {
+        "label": "GET /random"
+       },
+       {
+        "label": "GET /qrcode/:id"
+       },
+       {
+        "label": "GET /pdf/:id"
+       },
+       {
+        "label": "GET /order/:id"
+       },
+       {
+        "label": "GET /js"
+       },
+       {
+        "label": "GET /images/:id"
+       },
+       {
+        "label": "GET /images"
+       },
+       {
+        "label": "GET /css"
+       },
+       {
+        "label": "GET /author/:id"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "GET /ratings/:id"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "GET /ratings/:id"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "GET /quotes/:id"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "GET /quotes/:id"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "POST /qotd-qrcode"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "POST /qotd-qrcode"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "GET /pdf/:id"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "GET /pdf/:id"
+       }
+      ]
+     }
+    ],
+    "optimizations": [
+     {
+      "actions": []
+     },
+     {
+      "actions": [
+       {
+        "actionID": "638843112051875",
+        "details": "Resize down Heap for Application Component /opt/ibm/wlp/bin/tools/ws-server.jar defaultServer [qotd-qrcode (qotd/qotd-qrcode-869b59ff5-9hv6l)] from 512 MB to 384 MB"
+       },
+       {
+        "actionID": "638843102173936",
+        "details": "Resize down Heap for Application Component /opt/ibm/wlp/bin/tools/ws-server.jar defaultServer [qotd-qrcode (qotd/qotd-qrcode-869b59ff5-9hv6l)] from 512 MB to 384 MB"
+       },
+       {
+        "actionID": "638880077965248",
+        "details": "Resize VCPU Request for Workload Controller qotd-image"
+       },
+       {
+        "actionID": "638909019075744",
+        "details": "Resize VCPU Limit for Workload Controller qotd-engraving"
+       },
+       {
+        "actionID": "638905956615436",
+        "details": "Resize VCPU Limit for Workload Controller qotd-rating"
+       }
+      ]
+     },
+     {
+      "actions": [
+       {
+        "actionID": "638843112051875",
+        "details": "Resize down Heap for Application Component /opt/ibm/wlp/bin/tools/ws-server.jar defaultServer [qotd-qrcode (qotd/qotd-qrcode-869b59ff5-9hv6l)] from 512 MB to 384 MB"
+       },
+       {
+        "actionID": "638843102173936",
+        "details": "Resize down Heap for Application Component /opt/ibm/wlp/bin/tools/ws-server.jar defaultServer [qotd-qrcode (qotd/qotd-qrcode-869b59ff5-9hv6l)] from 512 MB to 384 MB"
+       },
+       {
+        "actionID": "638880077965248",
+        "details": "Resize VCPU Request for Workload Controller qotd-image"
+       },
+       {
+        "actionID": "638909019075744",
+        "details": "Resize VCPU Limit for Workload Controller qotd-engraving"
+       },
+       {
+        "actionID": "638905956615436",
+        "details": "Resize VCPU Limit for Workload Controller qotd-rating"
+       }
+      ]
+     }
+    ],
+    "vulnerabilities": {
+     "vulnerability_details": [
+      {
+       "cve": "CVE-2022-1292"
+      },
+      {
+       "cve": "CVE-2022-2068"
+      },
+      {
+       "cve": "CVE-2022-37434"
+      },
+      {
+       "cve": "CVE-2023-26136"
+      },
+      {
+       "cve": "CVE-2022-1471"
+      },
+      {
+       "cve": "CVE-2023-32002"
+      },
+      {
+       "cve": "CVE-2023-42282"
+      },
+      {
+       "cve": "CVE-2023-45853"
+      },
+      {
+       "cve": "CVE-2022-48174"
+      },
+      {
+       "cve": "CVE-2024-5535"
+      },
+      {
+       "cve": "CVE-2023-32006"
+      },
+      {
+       "cve": "CVE-2024-29415"
+      },
+      {
+       "cve": "CVE-2022-32212"
+      },
+      {
+       "cve": "CVE-2023-26604"
+      },
+      {
+       "cve": "CVE-2021-4435"
+      },
+      {
+       "cve": "CVE-2023-4807"
+      },
+      {
+       "cve": "CVE-2021-3807"
+      },
+      {
+       "cve": "CVE-2022-4450"
+      },
+      {
+       "cve": "CVE-2021-22931"
+      },
+      {
+       "cve": "CVE-2022-25883"
+      },
+      {
+       "cve": "CVE-2024-22353"
+      },
+      {
+       "cve": "CVE-2022-34169"
+      },
+      {
+       "cve": "CVE-2022-24999"
+      },
+      {
+       "cve": "CVE-2020-7774"
+      },
+      {
+       "cve": "CVE-2024-6119"
+      },
+      {
+       "cve": "CVE-2021-3711"
+      },
+      {
+       "cve": "CVE-2022-38900"
+      },
+      {
+       "cve": "CVE-2023-23918"
+      },
+      {
+       "cve": "CVE-2024-45590"
+      },
+      {
+       "cve": "CVE-2023-23919"
+      },
+      {
+       "cve": "CVE-2022-25881"
+      },
+      {
+       "cve": "CVE-2021-44906"
+      },
+      {
+       "cve": "CVE-2023-32559"
+      },
+      {
+       "cve": "CVE-2022-42003"
+      },
+      {
+       "cve": "CVE-2021-46877"
+      },
+      {
+       "cve": "CVE-2022-42004"
+      },
+      {
+       "cve": "CVE-2022-25857"
+      },
+      {
+       "cve": "CVE-2023-0464"
+      },
+      {
+       "cve": "PRISMA-2023-0067"
+      },
+      {
+       "cve": "CVE-2023-44487"
+      },
+      {
+       "cve": "CVE-2023-0215"
+      },
+      {
+       "cve": "CVE-2023-38552"
+      },
+      {
+       "cve": "CVE-2024-45296"
+      },
+      {
+       "cve": "CVE-2022-3517"
+      },
+      {
+       "cve": "CVE-2021-3918"
+      },
+      {
+       "cve": "CVE-2021-22930"
+      },
+      {
+       "cve": "CVE-2023-5363"
+      },
+      {
+       "cve": "CVE-2023-0286"
+      },
+      {
+       "cve": "CVE-2022-32223"
+      },
+      {
+       "cve": "CVE-2024-47764"
+      },
+      {
+       "cve": "CVE-2021-3672"
+      },
+      {
+       "cve": "CVE-2022-28391"
+      },
+      {
+       "cve": "CVE-2018-1000500"
+      },
+      {
+       "cve": "CVE-2022-32215"
+      },
+      {
+       "cve": "CVE-2021-39031"
+      },
+      {
+       "cve": "CVE-2022-32214"
+      },
+      {
+       "cve": "CVE-2021-42386"
+      },
+      {
+       "cve": "CVE-2022-38752"
+      },
+      {
+       "cve": "CVE-2021-42380"
+      },
+      {
+       "cve": "CVE-2022-38778"
+      },
+      {
+       "cve": "CVE-2019-4304"
+      },
+      {
+       "cve": "CVE-2022-32213"
+      },
+      {
+       "cve": "CVE-2021-42382"
+      },
+      {
+       "cve": "CVE-2021-42378"
+      },
+      {
+       "cve": "CVE-2021-42381"
+      },
+      {
+       "cve": "CVE-2021-42383"
+      },
+      {
+       "cve": "CVE-2024-28863"
+      },
+      {
+       "cve": "CVE-2023-6129"
+      },
+      {
+       "cve": "CVE-2024-28849"
+      },
+      {
+       "cve": "CVE-2021-42385"
+      },
+      {
+       "cve": "CVE-2022-35256"
+      },
+      {
+       "cve": "CVE-2023-2650"
+      },
+      {
+       "cve": "CVE-2023-50495"
+      },
+      {
+       "cve": "CVE-2022-41854"
+      },
+      {
+       "cve": "CVE-2020-19189"
+      },
+      {
+       "cve": "CVE-2022-38749"
+      },
+      {
+       "cve": "CVE-2022-38751"
+      },
+      {
+       "cve": "CVE-2021-42384"
+      },
+      {
+       "cve": "CVE-2021-42379"
+      },
+      {
+       "cve": "CVE-2021-36159"
+      },
+      {
+       "cve": "CVE-2022-21824"
+      },
+      {
+       "cve": "CVE-2021-20492"
+      },
+      {
+       "cve": "CVE-2023-28155"
+      },
+      {
+       "cve": "CVE-2023-26159"
+      },
+      {
+       "cve": "CVE-2024-29041"
+      },
+      {
+       "cve": "CVE-2022-22476"
+      },
+      {
+       "cve": "CVE-2024-2236"
+      },
+      {
+       "cve": "CVE-2022-21541"
+      },
+      {
+       "cve": "CVE-2023-5981"
+      },
+      {
+       "cve": "CVE-2023-4806"
+      },
+      {
+       "cve": "CVE-2022-4304"
+      },
+      {
+       "cve": "CVE-2023-4813"
+      },
+      {
+       "cve": "CVE-2021-3712"
+      },
+      {
+       "cve": "CVE-2021-32803"
+      },
+      {
+       "cve": "CVE-2020-2800"
+      },
+      {
+       "cve": "CVE-2021-32804"
+      },
+      {
+       "cve": "CVE-2021-44531"
+      },
+      {
+       "cve": "CVE-2021-3450"
+      },
+      {
+       "cve": "CVE-2023-4641"
+      },
+      {
+       "cve": "CVE-2024-22365"
+      },
+      {
+       "cve": "CVE-2022-38750"
+      },
+      {
+       "cve": "CVE-2020-4421"
+      },
+      {
+       "cve": "CVE-2023-42363"
+      },
+      {
+       "cve": "CVE-2023-42365"
+      },
+      {
+       "cve": "CVE-2024-0727"
+      },
+      {
+       "cve": "CVE-2023-6992"
+      },
+      {
+       "cve": "CVE-2023-42364"
+      },
+      {
+       "cve": "CVE-2023-42366"
+      },
+      {
+       "cve": "CVE-2022-34165"
+      },
+      {
+       "cve": "CVE-2023-3817"
+      },
+      {
+       "cve": "CVE-2023-3446"
+      },
+      {
+       "cve": "CVE-2022-21540"
+      },
+      {
+       "cve": "CVE-2023-0465"
+      },
+      {
+       "cve": "CVE-2023-5678"
+      },
+      {
+       "cve": "CVE-2023-2975"
+      },
+      {
+       "cve": "CVE-2023-0466"
+      },
+      {
+       "cve": "CVE-2020-2803"
+      },
+      {
+       "cve": "CVE-2020-2805"
+      },
+      {
+       "cve": "CVE-2017-18640"
+      },
+      {
+       "cve": "CVE-2020-10693"
+      },
+      {
+       "cve": "CVE-2020-36518"
+      },
+      {
+       "cve": "CVE-2021-22939"
+      },
+      {
+       "cve": "CVE-2021-22918"
+      },
+      {
+       "cve": "CVE-2022-21365"
+      },
+      {
+       "cve": "CVE-2020-2781"
+      },
+      {
+       "cve": "CVE-2019-4720"
+      },
+      {
+       "cve": "CVE-2019-4441"
+      },
+      {
+       "cve": "CVE-2021-44532"
+      },
+      {
+       "cve": "CVE-2022-33987"
+      },
+      {
+       "cve": "CVE-2022-2097"
+      },
+      {
+       "cve": "CVE-2019-4305"
+      },
+      {
+       "cve": "CVE-2022-21476"
+      },
+      {
+       "cve": "CVE-2021-29842"
+      },
+      {
+       "cve": "CVE-2022-21360"
+      },
+      {
+       "cve": "CVE-2020-25649"
+      },
+      {
+       "cve": "CVE-2021-23343"
+      },
+      {
+       "cve": "CVE-2022-21349"
+      },
+      {
+       "cve": "CVE-2018-25032"
+      },
+      {
+       "cve": "CVE-2021-22940"
+      },
+      {
+       "cve": "CVE-2022-21294"
+      },
+      {
+       "cve": "CVE-2022-21293"
+      },
+      {
+       "cve": "CVE-2021-44533"
+      },
+      {
+       "cve": "CVE-2022-21305"
+      },
+      {
+       "cve": "CVE-2022-21340"
+      },
+      {
+       "cve": "CVE-2022-21296"
+      },
+      {
+       "cve": "CVE-2022-21282"
+      },
+      {
+       "cve": "CVE-2020-2830"
+      },
+      {
+       "cve": "CVE-2022-21299"
+      },
+      {
+       "cve": "CVE-2022-0778"
+      },
+      {
+       "cve": "CVE-2021-23362"
+      },
+      {
+       "cve": "CVE-2022-21341"
+      },
+      {
+       "cve": "CVE-2021-30139"
+      },
+      {
+       "cve": "CVE-2024-43800"
+      },
+      {
+       "cve": "CVE-2024-43799"
+      },
+      {
+       "cve": "CVE-2013-4235"
+      },
+      {
+       "cve": "CVE-2024-43796"
+      },
+      {
+       "cve": "CVE-2021-37701"
+      },
+      {
+       "cve": "CVE-2021-37713"
+      },
+      {
+       "cve": "CVE-2021-22921"
+      },
+      {
+       "cve": "CVE-2021-37712"
+      },
+      {
+       "cve": "CVE-2022-21248"
+      },
+      {
+       "cve": "CVE-2020-2755"
+      },
+      {
+       "cve": "CVE-2020-2756"
+      },
+      {
+       "cve": "CVE-2021-3449"
+      },
+      {
+       "cve": "CVE-2020-2757"
+      },
+      {
+       "cve": "CVE-2021-2161"
+      },
+      {
+       "cve": "CVE-2020-2773"
+      },
+      {
+       "cve": "CVE-2020-4303"
+      },
+      {
+       "cve": "CVE-2021-4160"
+      },
+      {
+       "cve": "CVE-2021-27290"
+      },
+      {
+       "cve": "CVE-2020-4304"
+      },
+      {
+       "cve": "CVE-2020-2754"
+      },
+      {
+       "cve": "CVE-2023-23920"
+      },
+      {
+       "cve": "CVE-2024-33883"
+      },
+      {
+       "cve": "CVE-2022-22475"
+      },
+      {
+       "cve": "CVE-2020-4329"
+      },
+      {
+       "cve": "CVE-2020-4590"
+      },
+      {
+       "cve": "CVE-2024-33600"
+      },
+      {
+       "cve": "CVE-2024-2961"
+      },
+      {
+       "cve": "CVE-2024-33599"
+      },
+      {
+       "cve": "CVE-2024-33601"
+      },
+      {
+       "cve": "CVE-2023-39804"
+      },
+      {
+       "cve": "CVE-2024-33602"
+      },
+      {
+       "cve": "PRISMA-2021-0096"
+      },
+      {
+       "cve": "CVE-2021-39038"
+      },
+      {
+       "cve": "CVE-2022-22393"
+      },
+      {
+       "cve": "CVE-2019-4663"
+      },
+      {
+       "cve": "CVE-2023-4016"
+      },
+      {
+       "cve": "CVE-2021-42374"
+      },
+      {
+       "cve": "CVE-2023-29383"
+      },
+      {
+       "cve": "CVE-2022-3219"
+      },
+      {
+       "cve": "CVE-2021-2163"
+      },
+      {
+       "cve": "CVE-2024-4603"
+      },
+      {
+       "cve": "CVE-2024-2511"
+      },
+      {
+       "cve": "CVE-2023-6237"
+      },
+      {
+       "cve": "CVE-2024-4741"
+      },
+      {
+       "cve": "CVE-2020-13844"
+      },
+      {
+       "cve": "CVE-2016-2781"
+      },
+      {
+       "cve": "CVE-2021-42376"
+      }
+     ]
+    },
+    "turbonomicsApplication": [
+     {
+      "displayName": "Quote of the Day",
+      "actions": [],
+      "severity": "Normal",
+      "severityBreakdown": null
+     },
+     {
+      "displayName": "Quote of the Day",
+      "actions": [
+       {
+        "actionType": "RESIZE",
+        "actionState": "READY",
+        "actionMode": "RECOMMEND",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "RESIZE",
+        "actionState": "READY",
+        "actionMode": "RECOMMEND",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "RESIZE",
+        "actionState": "READY",
+        "actionMode": "MANUAL",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "RESIZE",
+        "actionState": "READY",
+        "actionMode": "MANUAL",
+        "risk": {
+         "severity": "MINOR"
+        }
+       },
+       {
+        "actionType": "RESIZE",
+        "actionState": "READY",
+        "actionMode": "MANUAL",
+        "risk": {
+         "severity": "CRITICAL"
+        }
+       },
+       {
+        "actionType": "RESIZE",
+        "actionState": "READY",
+        "actionMode": "MANUAL",
+        "risk": {
+         "severity": "CRITICAL"
+        }
+       }
+      ],
+      "severity": "Critical",
+      "severityBreakdown": {
+       "CRITICAL": 6,
+       "MAJOR": null,
+       "MINOR": 5,
+       "NORMAL": 2198
+      }
+     },
+     {
+      "displayName": "Quote of the Day",
+      "actions": [
+       {
+        "actionType": "RESIZE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        },
+        "actionMode": "RECOMMEND"
+       },
+       {
+        "actionType": "RESIZE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        },
+        "actionMode": "RECOMMEND"
+       },
+       {
+        "actionType": "RESIZE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        },
+        "actionMode": "MANUAL"
+       },
+       {
+        "actionType": "RESIZE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "CRITICAL"
+        },
+        "actionMode": "MANUAL"
+       },
+       {
+        "actionType": "RESIZE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "CRITICAL"
+        },
+        "actionMode": "MANUAL"
+       },
+       {
+        "actionType": "RESIZE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "CRITICAL"
+        },
+        "actionMode": "MANUAL"
+       }
+      ],
+      "severity": "Critical",
+      "severityBreakdown": {
+       "CRITICAL": 6,
+       "MAJOR": null,
+       "MINOR": 5,
+       "NORMAL": 2170
+      }
+     }
+    ],
+    "id": "6peoVq6pTcGGEvZY4fjkAg"
+   }
+  },
+  {
+   "node": {
+    "label": "Otel - Paras",
+    "performance": {
+     "items": []
+    },
+    "services": null,
+    "optimizations": [
+     {
+      "actions": []
+     }
+    ],
+    "vulnerabilities": null,
+    "turbonomicsApplication": [
+     {
+      "displayName": "Otel - Paras",
+      "actions": [],
+      "severity": "Normal",
+      "severityBreakdown": null
+     }
+    ],
+    "id": "p95DhisvT4SNLA-z10ibOg"
+   }
+  },
+  {
+   "node": {
+    "label": "MQ Layer display only",
+    "performance": {
+     "items": []
+    },
+    "services": null,
+    "optimizations": [
+     {
+      "actions": []
+     }
+    ],
+    "vulnerabilities": null,
+    "turbonomicsApplication": [
+     {
+      "displayName": "MQ Layer display only",
+      "actions": [],
+      "severity": "Normal",
+      "severityBreakdown": {
+       "CRITICAL": null,
+       "MAJOR": null,
+       "MINOR": null,
+       "NORMAL": 1
+      }
+     }
+    ],
+    "id": "Rz4_wB2hQn2f4nFOr2aH-g"
+   }
+  },
+  {
+   "node": {
+    "label": "Messaging Layer View",
+    "performance": {
+     "items": []
+    },
+    "services": null,
+    "optimizations": [
+     {
+      "actions": []
+     }
+    ],
+    "vulnerabilities": null,
+    "turbonomicsApplication": [
+     {
+      "displayName": "Messaging Layer View",
+      "actions": [],
+      "severity": "Normal",
+      "severityBreakdown": {
+       "CRITICAL": null,
+       "MAJOR": null,
+       "MINOR": null,
+       "NORMAL": 1
+      }
+     }
+    ],
+    "id": "93tpvh6tR0aJrGG5sULXgg"
+   }
+  },
+  {
+   "node": {
+    "label": "Instana sample k8s demo",
+    "performance": {
+     "items": []
+    },
+    "services": [
+     {
+      "endpoints": [
+       {
+        "label": "Internal trigger"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "users.users"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "POST /login"
+       },
+       {
+        "label": "GET /uniqueid"
+       },
+       {
+        "label": "GET /check/:id"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "POST /confirm"
+       },
+       {
+        "label": "GET /health"
+       },
+       {
+        "label": "GET /codes"
+       },
+       {
+        "label": "GET /cities"
+       },
+       {
+        "label": "GET /calc"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "robot-shop"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "setex"
+       },
+       {
+        "label": "incr"
+       },
+       {
+        "label": "get"
+       },
+       {
+        "label": "del"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "ratings"
+       },
+       {
+        "label": "CONNECT"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "PUT /api/rate"
+       },
+       {
+        "label": "GET /api/fetch"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "POST /pay/{id}"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "discount"
+       },
+       {
+        "label": "CONNECT"
+       }
+      ]
+     }
+    ],
+    "optimizations": [
+     {
+      "actions": [
+       {
+        "actionID": "638918732324752",
+        "details": "Resize down Heap for Application Component Apache Tomcat Bootstrap 10.1.36 [camunda-bpm-platform (camunda/demo-camunda-bpm-platform-6488fdd4cb-7fhbz)] from 3.04 GB to 2.54 GB"
+       }
+      ]
+     }
+    ],
+    "vulnerabilities": null,
+    "turbonomicsApplication": [
+     {
+      "displayName": "Instana sample k8s demo",
+      "actions": [
+       {
+        "actionType": "RESIZE",
+        "actionState": "READY",
+        "risk": {
+         "severity": "MINOR"
+        }
+       }
+      ],
+      "severity": "Normal",
+      "severityBreakdown": {
+       "CRITICAL": null,
+       "MAJOR": null,
+       "MINOR": 10,
+       "NORMAL": 195
+      }
+     }
+    ],
+    "id": "1GUaOTrQR8CHHdm_EmAGiw"
+   }
+  },
+  {
+   "node": {
+    "label": "IBM BAW",
+    "performance": {
+     "items": []
+    },
+    "services": [
+     {
+      "endpoints": [
+       {
+        "label": "GET /teamworks"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "POST /bpm"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "GET /ProcessPortal"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "GET /ProcessCenter"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "GET /portal"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "lsw_task"
+       },
+       {
+        "label": "lsw_system"
+       },
+       {
+        "label": "lsw_bpd_instance"
+       },
+       {
+        "label": "dual"
+       },
+       {
+        "label": "bpmuser.BPM_TASK_INDEX"
+       },
+       {
+        "label": "bpmuser.BPM_INSTANCE_INDEX"
+       },
+       {
+        "label": "bpm_task_activity_measures"
+       },
+       {
+        "label": "LSW_USR_XREF"
+       },
+       {
+        "label": "LSW_USR_GRP_XREF"
+       },
+       {
+        "label": "LSW_USR_GRP_MEM_XREF"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "GET /ProcessInspector"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "PUT /rest"
+       },
+       {
+        "label": "POST /rest"
+       },
+       {
+        "label": "GET /rest"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "POST /bpm"
+       },
+       {
+        "label": "GET /bpm"
+       }
+      ]
+     },
+     {
+      "endpoints": [
+       {
+        "label": "GET /teamworks"
+       },
+       {
+        "label": "GET /bpm"
+       },
+       {
+        "label": "GET /ProcessCenter"
+       }
+      ]
+     }
+    ],
+    "optimizations": [
+     {
+      "actions": []
+     },
+     {
+      "actions": []
+     }
+    ],
+    "vulnerabilities": null,
+    "turbonomicsApplication": [
+     {
+      "displayName": "IBM BAW",
+      "actions": [],
+      "severity": "Normal",
+      "severityBreakdown": null
+     },
+     {
+      "displayName": "IBM BAW",
+      "actions": [],
+      "severity": "Normal",
+      "severityBreakdown": null
+     }
+    ],
+    "id": "FhTfJF6BRAenZNcZRPo1jQ"
+   }
+  }
+ ]
+}

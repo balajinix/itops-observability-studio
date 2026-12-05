@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "narration-agent"
+version = "0.1.0"
+description = "A2A agent that reads a data story aloud with a local voice (Kokoro-82M)"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "a2a-sdk==0.2.10",
+    "uvicorn>=0.23.0",
+    "httpx>=0.24.0",
+    "click>=8.0.0",
+    "python-dotenv>=1.0.0",
+    "kokoro>=0.9.4",
+    "torch",  # named here so the CPU-only source below applies on Linux
+    "soundfile>=0.12",
+    "numpy",
+    # misaki (Kokoro's pronunciation step) loads this spaCy model; pinned so it is not fetched at run time
+    "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0", "pytest-asyncio>=0.21.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+
+# On Linux use the CPU-only PyTorch build (no 3 GB of GPU libraries); the voice runs on the CPU.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

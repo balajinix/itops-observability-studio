@@ -1,0 +1,184 @@
+# The ITBench estate, served by datasim-itbench (datasim/itbench in the datasim repository).
+#
+# Seven ITBench incident cases, each an OpenTelemetry demo application running on its own
+# Kubernetes cluster, taken apart into the records Instana, ServiceNow and Kubernetes would
+# hold. The data is simulated from the public ITBench cases and holds no customer data.
+# Every answer from these fields is labelled "simulated" in extensions.solisDataSource.
+#
+# The resolvers (src/itbench.mjs) call datasim's product APIs: Instana's REST API, ServiceNow's
+# Table API and each cluster's Kubernetes API. Text filters match case-insensitive substrings.
+
+"An application service, as Instana reports it."
+type itbench_Service {
+  id: ID!
+  "Service name, for example `checkout` or `frontend-proxy`."
+  label: String!
+  types: [String]
+  technologies: [String]
+  entityType: String
+  "Endpoints of this service."
+  endpoints(first: Int = 100): [itbench_Endpoint]
+  "Most recent traces that start at this service."
+  traces(erroneous: Boolean, first: Int = 20): [itbench_Trace]
+}
+
+"An endpoint of a service, as Instana reports it."
+type itbench_Endpoint {
+  id: ID!
+  "Endpoint name, for example `Currency/Convert`."
+  label: String!
+  serviceId: ID
+  type: String
+  technology: String
+  synthetic: Boolean
+  service: itbench_Service
+}
+
+"An Instana event, such as a firing alert on a cluster."
+type itbench_Event {
+  eventId: ID!
+  "issue, incident or change."
+  type: String
+  "open or closed."
+  state: String
+  "Alert name, for example `KubeSchedulerDown` or `RequestErrorRate`."
+  problem: String
+  "Severity, where 10 is critical and 5 is a warning."
+  severity: Int
+  detail: String
+  start: DateTime
+  "Null while the event is still open."
+  end: DateTime
+  snapshotId: String
+  entityType: String
+  entityLabel: String
+  "The Kubernetes cluster the event belongs to."
+  cluster: String
+  "The ServiceNow incident raised for this event, if any."
+  incident: itbench_Incident
+}
+
+"A ServiceNow incident, one per ITBench case."
+type itbench_Incident {
+  number: String!
+  sysId: ID!
+  "ServiceNow state code: 1 New, 2 In Progress, 3 On Hold, 6 Resolved, 7 Closed, 8 Canceled."
+  state: String
+  "The incident's own state in words, such as In Progress. An incident is open unless Resolved, Closed or Canceled, whatever the state of the alert that raised it."
+  stateLabel: String
+  "True unless the incident is Resolved, Closed or Canceled."
+  isOpen: Boolean
+  impact: String
+  urgency: String
+  priority: String
+  category: String
+  openedAt: String
+  "The Kubernetes cluster the incident is about."
+  cluster: String
+  shortDescription: String
+  description: String
+  "The id of the Instana event the incident was raised for."
+  correlationId: String
+  "The Instana event the incident was raised for."
+  event: itbench_Event
+}
+
+"An Instana infrastructure snapshot: a pod, container, node, process and so on."
+type itbench_Snapshot {
+  snapshotId: ID!
+  "Kind of entity, for example `kubernetesPod`, `kubernetesNode` or `docker`."
+  plugin: String
+  label: String
+  host: String
+  steadyId: String
+  tags: [String]
+}
+
+"A distributed trace, as Instana reports it."
+type itbench_Trace {
+  id: ID!
+  label: String
+  startTime: DateTime
+  durationMs: Float
+  erroneous: Boolean
+  service: itbench_Service
+  endpoint: itbench_Endpoint
+  "The calls that make up the trace."
+  calls: [itbench_Call]
+}
+
+"One call within a trace."
+type itbench_Call {
+  id: ID!
+  parentId: ID
+  kind: String
+  start: DateTime
+  durationMs: Float
+  erroneous: Boolean
+  service: itbench_Service
+  endpoint: itbench_Endpoint
+  podUid: String
+}
+
+"Kinds of Kubernetes object the estate holds."
+enum itbench_K8sKind {
+  namespaces
+  nodes
+  pods
+  services
+  endpoints
+  configmaps
+  serviceaccounts
+  persistentvolumeclaims
+  persistentvolumes
+  deployments
+  replicasets
+  statefulsets
+  daemonsets
+  jobs
+}
+
+"A Kubernetes cluster that ran one ITBench case."
+type itbench_Cluster {
+  "Cluster name, for example `cluster-7dtq20.k8s.local`."
+  name: String!
+  incidents: [itbench_Incident]
+  events(minSeverity: Int, state: String): [itbench_Event]
+  objects(kind: itbench_K8sKind!, namespace: String, name: String, first: Int = 100): [itbench_K8sObject]
+}
+
+"A Kubernetes object, with its spec and status as recorded."
+type itbench_K8sObject {
+  kind: String
+  name: String
+  namespace: String
+  uid: String
+  labels: JSON
+  "For a pod, the node it runs on."
+  nodeName: String
+  "For a pod, its phase, such as Running or Failed."
+  phase: String
+  ownerKind: String
+  ownerName: String
+  spec: JSON
+  status: JSON
+}
+
+extend type Query {
+  "Application services across the ITBench estate, optionally filtered by name."
+  itbench_services(label: String, first: Int = 100): [itbench_Service]
+  "Service endpoints, optionally filtered by service id, service name or endpoint name."
+  itbench_endpoints(serviceId: ID, serviceLabel: String, label: String, first: Int = 100): [itbench_Endpoint]
+  "Instana events (alerts), optionally filtered by cluster, minimum severity, state or alert name."
+  itbench_events(cluster: String, minSeverity: Int, state: String, problem: String, first: Int = 100): [itbench_Event]
+  "ServiceNow incidents, one per ITBench case, optionally filtered by cluster."
+  itbench_incidents(cluster: String, first: Int = 100): [itbench_Incident]
+  "Instana infrastructure snapshots, optionally filtered by kind (plugin) and name."
+  itbench_snapshots(plugin: String, label: String, first: Int = 100): [itbench_Snapshot]
+  "Most recent distributed traces, optionally filtered by service name and by whether they failed."
+  itbench_traces(serviceLabel: String, erroneous: Boolean, first: Int = 20): [itbench_Trace]
+  "One trace with its calls."
+  itbench_trace(id: ID!): itbench_Trace
+  "The Kubernetes clusters of the ITBench cases, with their incidents, events and objects."
+  itbench_clusters(name: String): [itbench_Cluster]
+}

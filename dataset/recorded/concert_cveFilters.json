@@ -1,0 +1,46 @@
+{
+ "application": [
+  {
+   "application_id": "0434d1b9-8fa9-40ed-8101-ad02f3a6610d",
+   "release_version": [
+    "1.0.0"
+   ]
+  },
+  {
+   "application_id": "0ad775c0-e55c-452c-bd80-6453627d4bf1",
+   "release_version": [
+    "1.0.0"
+   ]
+  },
+  {
+   "application_id": "295c79d2-7d81-4596-92ae-7b70a91251af",
+   "release_version": [
+    "1.0.0"
+   ]
+  },
+  {
+   "application_id": "65059c40-d3a2-4c92-89a5-a207fcf5e7cd",
+   "release_version": [
+    "1.0.0"
+   ]
+  },
+  {
+   "application_id": "7319035d-1c15-493f-b3a6-2963cfe3939e",
+   "release_version": [
+    "1.0.0"
+   ]
+  },
+  {
+   "application_id": "cdbaf18e-1519-49fb-959e-05288c9efe05",
+   "release_version": [
+    "1.0.0"
+   ]
+  }
+ ],
+ "highest_finding_priority": [
+  "Deprioritized",
+  "Priority 3",
+  "Priority 2",
+  "Priority 1"
+ ]
+}

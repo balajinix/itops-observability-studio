@@ -1,0 +1,25 @@
+{
+  "name": "solis-graphql-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Apollo GraphQL server for the Solis DAL demo; replaces the deprecated StepZen endpoint",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:schema": "node scripts/build_schema.mjs",
+    "build:fixtures": "node scripts/build_fixtures.mjs",
+    "build:slices": "node scripts/build_slices.mjs",
+    "build": "npm run build:schema && npm run build:slices && npm run build:fixtures",
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@apollo/server": "^5.5.2",
+    "@graphql-tools/mock": "^10.1.5",
+    "@graphql-tools/schema": "^11.0.10",
+    "graphql": "^16.15.0",
+    "pg": "^8.23.1"
+  }
+}

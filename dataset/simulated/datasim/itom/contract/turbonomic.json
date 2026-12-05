@@ -1,0 +1,3706 @@
+{
+ "source": "ITOM data-model-graphql src/mesh/turbonomic/swagger.json",
+ "info": {
+  "title": "Turbonomic External API",
+  "version": "v3"
+ },
+ "operations": {
+  "getSearchResults": {
+   "method": "GET",
+   "path": "/search",
+   "status": 200,
+   "schema": {
+    "type": "array",
+    "items": {
+     "$ref": "#/definitions/BaseApiDTO"
+    }
+   }
+  },
+  "getMembersBasedOnCriteria": {
+   "method": "POST",
+   "path": "/search",
+   "status": 200,
+   "schema": {
+    "type": "array",
+    "items": {
+     "$ref": "#/definitions/BaseApiDTO"
+    }
+   }
+  },
+  "getEntityByUuid": {
+   "method": "GET",
+   "path": "/entities/{entity_Uuid}",
+   "status": 200,
+   "schema": {
+    "$ref": "#/definitions/ServiceEntityApiDTO"
+   }
+  },
+  "getSupplyChainByEntityUuid": {
+   "method": "GET",
+   "path": "/entities/{entity_Uuid}/supplychains",
+   "status": 200,
+   "schema": {
+    "$ref": "#/definitions/SupplychainApiDTO"
+   }
+  },
+  "getCurrentActionsByEntityUuid": {
+   "method": "GET",
+   "path": "/entities/{entity_Uuid}/actions",
+   "status": 200,
+   "schema": {
+    "type": "array",
+    "items": {
+     "$ref": "#/definitions/ActionApiDTO"
+    }
+   }
+  },
+  "getActionsByEntityUuid": {
+   "method": "POST",
+   "path": "/entities/{entity_Uuid}/actions",
+   "status": 200,
+   "schema": {
+    "type": "array",
+    "items": {
+     "$ref": "#/definitions/ActionApiDTO"
+    }
+   }
+  },
+  "getAspectsByEntityUuid": {
+   "method": "GET",
+   "path": "/entities/{entity_Uuid}/aspects",
+   "status": 200,
+   "schema": {
+    "type": "object",
+    "additionalProperties": {
+     "$ref": "#/definitions/EntityAspect"
+    }
+   }
+  },
+  "getEntityStatsByUuid": {
+   "method": "GET",
+   "path": "/entities/{entity_Uuid}/stats",
+   "status": 200,
+   "schema": {
+    "type": "array",
+    "items": {
+     "$ref": "#/definitions/StatSnapshotApiDTO"
+    }
+   }
+  },
+  "getCurrentActionsByMarketUuid": {
+   "method": "GET",
+   "path": "/markets/{market_Uuid}/actions",
+   "status": 200,
+   "schema": {
+    "type": "array",
+    "items": {
+     "$ref": "#/definitions/ActionApiDTO"
+    }
+   }
+  },
+  "getSupplychainByMarketUuid": {
+   "method": "GET",
+   "path": "/markets/{market_Uuid}/supplychains",
+   "status": 200,
+   "schema": {
+    "$ref": "#/definitions/SupplychainApiDTO"
+   }
+  },
+  "getActionsByMarketUuid": {
+   "method": "POST",
+   "path": "/markets/{market_Uuid}/actions",
+   "status": 200,
+   "schema": {
+    "type": "array",
+    "items": {
+     "$ref": "#/definitions/ActionApiDTO"
+    }
+   }
+  },
+  "getTargets": {
+   "method": "GET",
+   "path": "/targets",
+   "status": 200,
+   "schema": {
+    "type": "array",
+    "items": {
+     "$ref": "#/definitions/TargetApiDTO"
+    }
+   }
+  },
+  "createGroup": {
+   "method": "POST",
+   "path": "/groups",
+   "status": 200,
+   "schema": {
+    "$ref": "#/definitions/GroupApiDTO"
+   }
+  },
+  "getMembersByGroupUuid": {
+   "method": "GET",
+   "path": "/groups/{group_Uuid}/members",
+   "status": 200,
+   "schema": {
+    "type": "array",
+    "items": {
+     "$ref": "#/definitions/BaseApiDTO"
+    }
+   }
+  },
+  "getLoggedUser": {
+   "method": "GET",
+   "path": "/users/me",
+   "status": 200,
+   "schema": {
+    "$ref": "#/definitions/UserApiDTO"
+   }
+  }
+ },
+ "schemas": {
+  "#/definitions/ActionApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "actionImpactID": {
+     "type": "integer",
+     "format": "int64",
+     "description": "The ID for the action, which will persist across restarts"
+    },
+    "marketID": {
+     "type": "integer",
+     "format": "int64",
+     "description": "The ID of the market for which the action was generated"
+    },
+    "createTime": {
+     "type": "string",
+     "description": "Creation time"
+    },
+    "updateTime": {
+     "type": "string",
+     "description": "Update time"
+    },
+    "clearTime": {
+     "type": "string",
+     "description": "Execution time"
+    },
+    "actionType": {
+     "type": "string",
+     "description": "Type",
+     "enum": [
+      "START",
+      "MOVE",
+      "SCALE",
+      "ALLOCATE",
+      "SUSPEND",
+      "PROVISION",
+      "RECONFIGURE",
+      "RESIZE",
+      "DELETE",
+      "RIGHT_SIZE",
+      "BUY_RI"
+     ]
+    },
+    "actionState": {
+     "type": "string",
+     "description": "Action State.",
+     "enum": [
+      "ACCEPTED",
+      "REJECTED",
+      "PRE_IN_PROGRESS",
+      "POST_IN_PROGRESS",
+      "IN_PROGRESS",
+      "SUCCEEDED",
+      "FAILED",
+      "DISABLED",
+      "QUEUED",
+      "CLEARED",
+      "BLOCKED",
+      "SCHEDULED",
+      "ACCOUNTING",
+      "SUCCEEDED_EXTERNALLY",
+      "READY",
+      "FAILING",
+      "BEFORE_EXEC",
+      "IN_PROGRESS_NON_CRITICAL"
+     ]
+    },
+    "actionMode": {
+     "type": "string",
+     "description": "Action Mode",
+     "enum": [
+      "DISABLED",
+      "RECOMMEND",
+      "EXTERNAL_APPROVAL",
+      "MANUAL",
+      "AUTOMATIC",
+      "COLLECTION"
+     ]
+    },
+    "actionStateDescription": {
+     "type": "string",
+     "description": "Action State Description",
+     "enum": [
+      "ACCEPTED_SHOULD_WAIT_FOR_SCHEDULE",
+      "APPROVED_BUT_BLOCKED_BY_PREREQUISITES",
+      "AUTO_ACCEPTED_AND_EXECUTED_ON_SCHEDULE",
+      "BLOCKED_BY_POLICIES",
+      "BLOCKED_BY_POLICY_OR_SYSTEM_SCHEDULE_EXPIRED",
+      "BLOCKED_BY_PREREQUISITES",
+      "BLOCKED_BY_RELATED_ACTIONS",
+      "BLOCKED_BY_UNKNOWN_RELATED_ACTIONS",
+      "DISABLED_BUY_RI",
+      "DISABLED_UNKNOWN_REASON",
+      "READY_ACCEPT_AND_EXECUTE",
+      "READY_ACCEPT_AND_WAIT_FOR_SCHEDULE",
+      "READY_BY_GRANTING_STATEFILE_ACCESS",
+      "SCHEDULED_WAITING_FOR_EXTERNAL_APPROVAL",
+      "SCHEDULED_WAITING_FOR_EXTERNAL_APPROVAL_IMMEDIATE_EXECUTION"
+     ]
+    },
+    "userName": {
+     "type": "string",
+     "description": "Username of the user that accepted the action [DEPRECATED - Use: userInfo.userName in executionStatus.executorInfo]"
+    },
+    "details": {
+     "type": "string",
+     "description": "A user-readable string describing the action"
+    },
+    "importance": {
+     "type": "number",
+     "format": "float",
+     "description": "Numeric value that describes the priority of the action"
+    },
+    "target": {
+     "description": "Target entity for an action. For example, the VM in a Resize Action, or the host for a VM move",
+     "$ref": "#/definitions/ServiceEntityApiDTO"
+    },
+    "currentEntity": {
+     "description": "Current entity, such as the current host that a VM resides on for a VM move action",
+     "$ref": "#/definitions/ServiceEntityApiDTO"
+    },
+    "newEntity": {
+     "description": "Destination entity, such as the host that a VM will move to for a VM move action",
+     "$ref": "#/definitions/ServiceEntityApiDTO"
+    },
+    "currentValue": {
+     "type": "string",
+     "description": "Current value of a property, for example vMEM for a VM resize action"
+    },
+    "newValue": {
+     "type": "string",
+     "description": "Calculated value to resize to, such as vMEM for a VM resize action"
+    },
+    "valueUnits": {
+     "type": "string",
+     "description": "Units of the currentValue and newValue, such as KB for a VM vMEM resize action"
+    },
+    "resizeAttribute": {
+     "type": "string",
+     "description": "The commodity attribute to be resized",
+     "enum": [
+      "CAPACITY",
+      "LIMIT",
+      "RESERVATION"
+     ]
+    },
+    "template": {
+     "description": "Template used for the action, such as in a Cloud entity provision or move action",
+     "$ref": "#/definitions/TemplateApiDTO"
+    },
+    "risk": {
+     "description": "Cause of the action",
+     "$ref": "#/definitions/LogEntryApiDTO"
+    },
+    "prerequisites": {
+     "type": "array",
+     "description": "Description(s) of any prerequisite(s) that must occur before execution is possible. If this field is populated, the action would otherwise be executable but has been blocked by this prerequisite, and is displayed accordingly. If this field is not populated, no prerequisite has caused the action mode to be modified, and the action is displayed as normal.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "prioritizedAutomationOpportunities": {
+     "type": "array",
+     "description": "The Action is generated using the 'Prioritze Automation' setting, indicating that it is possible to have more savings if these opportunities are satisfied",
+     "items": {
+      "type": "string"
+     }
+    },
+    "stats": {
+     "type": "array",
+     "description": "Statistics, such as Mem, vCPU, costPrice",
+     "items": {
+      "$ref": "#/definitions/StatApiDTO"
+     }
+    },
+    "progress": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Moved the 'progress' percentage value inside 'executionStatus', available when action detail level is 'EXECUTION' - [DEPRECATED - Use: executionStatus.progress]"
+    },
+    "currentLocation": {
+     "description": "The region (DataCenter) where the current service entity is located, for cloud migration actions",
+     "$ref": "#/definitions/DiscoveredEntityApiDTO"
+    },
+    "newLocation": {
+     "description": "The region, represented as a DataCenter entity, where the target service entity will be located for cloud migration actions",
+     "$ref": "#/definitions/DiscoveredEntityApiDTO"
+    },
+    "virtualDisks": {
+     "type": "array",
+     "description": "Virtual Disk used for the action, for example in a storage move",
+     "items": {
+      "$ref": "#/definitions/VirtualDiskApiDTO"
+     }
+    },
+    "policy": {
+     "description": "The policy associated with the action",
+     "$ref": "#/definitions/PolicyApiDTO"
+    },
+    "relatedSettingsPolicies": {
+     "type": "array",
+     "description": "The related settings policies associated with the action",
+     "items": {
+      "$ref": "#/definitions/BaseApiDTO"
+     }
+    },
+    "actionSchedule": {
+     "description": "The schedule associated with the action",
+     "$ref": "#/definitions/ActionScheduleApiDTO"
+    },
+    "compoundActions": {
+     "type": "array",
+     "description": "Property for compound move actions",
+     "items": {
+      "$ref": "#/definitions/ActionApiDTO"
+     }
+    },
+    "reservedInstance": {
+     "description": "The Reserved Instance associated with the action",
+     "$ref": "#/definitions/ReservedInstanceApiDTO"
+    },
+    "reservedInstancePlatform": {
+     "type": "string",
+     "description": "The platform of the recommended RI if the action has a supersaving"
+    },
+    "externalActionName": {
+     "type": "string",
+     "description": "The name under which this action appears in third-party software or external approval backend"
+    },
+    "externalActionUrl": {
+     "type": "string",
+     "description": "URL to third-party software showing this action. Suitable for external action approval"
+    },
+    "executionStatus": {
+     "description": "Status details of the execution of the Action. Include percentage progress, error messages and execution times.",
+     "$ref": "#/definitions/ActionExecutionAuditApiDTO"
+    },
+    "executionCharacteristics": {
+     "description": "Characteristics of the execution of the Action. Include disruptiveness and reversibility.",
+     "$ref": "#/definitions/ActionExecutionCharacteristicApiDTO"
+    },
+    "entityCharacteristics": {
+     "description": "Characteristics of the entity the action is for.",
+     "$ref": "#/definitions/DBEntityAspectApiDTO"
+    },
+    "source": {
+     "type": "string",
+     "description": "Defines what generated this action.",
+     "enum": [
+      "MARKET",
+      "PARKING",
+      "BUY_RI",
+      "CLOUD_OPTIMIZER"
+     ]
+    },
+    "actionID": {
+     "type": "integer",
+     "format": "int64",
+     "description": "Id of the action"
+    }
+   },
+   "description": "Model to describe an Action"
+  },
+  "#/definitions/ActionExecutionAuditApiDTO": {
+   "type": "object",
+   "required": [
+    "executionTime",
+    "executorInfo",
+    "state"
+   ],
+   "properties": {
+    "state": {
+     "type": "string",
+     "description": "State of the execution",
+     "enum": [
+      "ACCEPTED",
+      "REJECTED",
+      "PRE_IN_PROGRESS",
+      "POST_IN_PROGRESS",
+      "IN_PROGRESS",
+      "SUCCEEDED",
+      "FAILED",
+      "DISABLED",
+      "QUEUED",
+      "CLEARED",
+      "BLOCKED",
+      "SCHEDULED",
+      "ACCOUNTING",
+      "SUCCEEDED_EXTERNALLY",
+      "READY",
+      "FAILING",
+      "BEFORE_EXEC",
+      "IN_PROGRESS_NON_CRITICAL"
+     ]
+    },
+    "executionTime": {
+     "type": "string",
+     "description": "Start of the execution time"
+    },
+    "completionTime": {
+     "type": "string",
+     "description": "End of the execution time"
+    },
+    "message": {
+     "type": "string",
+     "description": "Status message, if the Action failed, it will contains the Error details"
+    },
+    "progress": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Action execution progress value, from 0 to 100"
+    },
+    "executorInfo": {
+     "description": "Information about the executor",
+     "$ref": "#/definitions/ExecutorInfoApiDTO"
+    },
+    "actionExecutionMethod": {
+     "type": "string",
+     "description": "Action execution method",
+     "enum": [
+      "UNKNOWN_METHOD",
+      "RESIZE_CONTROLLER",
+      "RESIZE_CONTAINER",
+      "RESIZE_IN_PLACE",
+      "RESIZE_ORM",
+      "RESIZE_GITOPS"
+     ]
+    }
+   },
+   "description": "Model to describe an Action Execution status."
+  },
+  "#/definitions/ActionExecutionCharacteristicApiDTO": {
+   "type": "object",
+   "required": [
+    "disruptiveness",
+    "reversibility"
+   ],
+   "properties": {
+    "disruptiveness": {
+     "type": "string",
+     "description": "whether action is disruptive.",
+     "enum": [
+      "DISRUPTIVE",
+      "NON_DISRUPTIVE"
+     ]
+    },
+    "reversibility": {
+     "type": "string",
+     "description": "whether action is reversible.",
+     "enum": [
+      "REVERSIBLE",
+      "IRREVERSIBLE"
+     ]
+    }
+   },
+   "description": "Model to describe action execution characteristics"
+  },
+  "#/definitions/ActionScheduleApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "nextOccurrence": {
+     "type": "string",
+     "description": "The time of the next occurrence represented in ISO8601 local time (YYYY-MM-DDTHH:MM:SS). For example, 2019-04-04T19:15."
+    },
+    "nextOccurrenceTimestamp": {
+     "type": "integer",
+     "format": "int64",
+     "description": "The time of the next occurence of this schedule represented in Timestamp in milliseconds. For example, 1562100619000"
+    },
+    "timeZoneId": {
+     "type": "string",
+     "description": "The timezone of the schedule"
+    },
+    "mode": {
+     "type": "string",
+     "description": "The action mode affected by the schedule",
+     "enum": [
+      "DISABLED",
+      "RECOMMEND",
+      "EXTERNAL_APPROVAL",
+      "MANUAL",
+      "AUTOMATIC",
+      "COLLECTION"
+     ]
+    },
+    "acceptedByUserForMaintenanceWindow": {
+     "type": "boolean",
+     "description": "Boolean signifying acceptance or rejection of the action."
+    },
+    "userName": {
+     "type": "string",
+     "description": "The user who accepted the action for the maintenance window."
+    },
+    "remaingTimeActiveInMs": {
+     "type": "integer",
+     "format": "int64",
+     "description": "The amount of time that the schedule is going to be active at the time of call in milliseconds. This field will not be populated if the schedule is not currently active."
+    }
+   },
+   "description": "Model to describe an Action Schedule."
+  },
+  "#/definitions/BaseApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    }
+   },
+   "description": "Basic information of an entity"
+  },
+  "#/definitions/BaseCommodityApiDTO": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "type": "string",
+     "description": "The type of the commodity",
+     "enum": [
+      "ActionPermit",
+      "ActiveSessions",
+      "Application",
+      "Ballooning",
+      "BufferCommodity",
+      "Cluster",
+      "CollectionTime",
+      "Cooling",
+      "Connection",
+      "Coupon",
+      "CPU",
+      "CPUAllocation",
+      "CPUProvisioned",
+      "CPURequestAllocation",
+      "CrossCloudMoveSVC",
+      "CrossClusterMoveSVC",
+      "Datacenter",
+      "Datastore",
+      "DBCacheHitRate",
+      "DBMem",
+      "DiskArrayAccess",
+      "DRSSegmentation",
+      "DSPMAccess",
+      "Extent",
+      "Flow",
+      "FlowAllocation",
+      "Heap",
+      "HostLunAccess",
+      "ImageCPU",
+      "ImageMem",
+      "ImageStorage",
+      "InstanceDiskSize",
+      "InstanceDiskType",
+      "IOThroughput",
+      "LicenseAccess",
+      "Mem",
+      "MemAllocation",
+      "MemRequestAllocation",
+      "MemProvisioned",
+      "NetThroughput",
+      "Network",
+      "NumDisk",
+      "NumberConsumers",
+      "NumVCore",
+      "PoolCPU",
+      "PoolMem",
+      "PoolStorage",
+      "PortChannel",
+      "Power",
+      "Q16VCPU",
+      "Q1VCPU",
+      "Q2VCPU",
+      "Q32VCPU",
+      "Q4VCPU",
+      "Q64VCPU",
+      "Q8VCPU",
+      "ResponseTime",
+      "SameClusterMoveSVC",
+      "Segmentation",
+      "SLACommodity",
+      "SoftwareLicenseCommodity",
+      "Space",
+      "StorageAccess",
+      "StorageAllocation",
+      "StorageAmount",
+      "StorageCluster",
+      "StorageLatency",
+      "StorageProvisioned",
+      "Swapping",
+      "Threads",
+      "Transaction",
+      "TransactionLog",
+      "VCPU",
+      "VCPULimitQuota",
+      "VCPURequest",
+      "VCPURequestQuota",
+      "VDC",
+      "VMem",
+      "VMemLimitQuota",
+      "VMemRequest",
+      "VMemRequestQuota",
+      "VMPMAccess",
+      "VStorage",
+      "Zone",
+      "LicenseCommodity",
+      "Q3VCPU",
+      "NumberConsumersPM",
+      "Q6VCPU",
+      "Q7VCPU",
+      "QNVCPU",
+      "RightsizeSVC",
+      "RightsizeDown",
+      "Move",
+      "Q5VCPU",
+      "Storage",
+      "NumberConsumersStorage",
+      "Access",
+      "RightsizeUp",
+      "VAppAccess",
+      "HotStorage",
+      "HACommodity",
+      "NetworkPolicy",
+      "ServiceLevelCluster",
+      "ProcessingUnits",
+      "TenancyAccess",
+      "TemplateAccess",
+      "BurstBalance",
+      "DesiredCoupon",
+      "NetworkInterfaceCount",
+      "Biclique",
+      "Taint",
+      "Label",
+      "PeerToPeerAffinity",
+      "PeerToPeerAntiAffinity",
+      "Energy",
+      "Carbon",
+      "VirtualProcessors",
+      "CPUReady",
+      "ProcessingUnitsProvisioned",
+      "HardwareVersion",
+      "GpuMemAllocation",
+      "GpuMem",
+      "GpuCount",
+      "GpuTensorEngine",
+      "GpuFP64Engine",
+      "GpuFP32Engine",
+      "GpuFP16Engine",
+      "GpuMemoryBandwidth",
+      "StorageAccessOverallVMMaxRead",
+      "StorageAccessOverallVMMaxWrite",
+      "StorageAccessOverallVMMaxReadWrite",
+      "IoThroughputOverallVMMaxRead",
+      "IoThroughputOverallVMMaxWrite",
+      "IoThroughputOverallVMMaxReadWrite",
+      "StorageAccessHDBalancedReadWrite",
+      "IoThroughputHDBalancedReadWrite",
+      "StorageAccessHDThroughputReadWrite",
+      "IoThroughputHDThroughputReadWrite",
+      "StorageAccessHDBalancedHAReadWrite",
+      "IoThroughputHDBalancedHAReadWrite",
+      "CoreSpeed",
+      "VGPUMem",
+      "ConcurrentQueries",
+      "LLMCache",
+      "VGPUCompute",
+      "GPU",
+      "GPURequest",
+      "GPURequestQuota",
+      "QueuingTime",
+      "ServiceTime",
+      "RaidHosts",
+      "NumberReplicas",
+      "ProjectVCPULimitQuota",
+      "NumaCpuCore",
+      "NumaSRIOVVirtualFunction",
+      "SRIOVVirtualFunction",
+      "Hugepages",
+      "Unknown",
+      "LogicalBlockSizeAccessCommodity",
+      "PowerCapabilityAccessCommodity"
+     ]
+    },
+    "key": {
+     "type": "string",
+     "description": "The specific commodity"
+    },
+    "units": {
+     "type": "string",
+     "description": "The units in which the commodity is measured, if any"
+    }
+   },
+   "description": "Describes a commodity"
+  },
+  "#/definitions/DBEntityAspectApiDTO": {
+   "allOf": [
+    {
+     "$ref": "#/definitions/EntityAspect"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "dbEngine": {
+       "type": "string",
+       "description": "The Database engine"
+      },
+      "dbEdition": {
+       "type": "string",
+       "description": "The Database edition"
+      },
+      "dbVersion": {
+       "type": "string",
+       "description": "The Database engine version"
+      },
+      "licenseModel": {
+       "type": "string",
+       "description": "The license model of the database engine"
+      },
+      "deploymentType": {
+       "type": "string",
+       "description": "The deployment type of the database engine"
+      },
+      "maxConcurrentWorkers": {
+       "type": "integer",
+       "format": "int32",
+       "description": "Maximum concurrent workers allowed for the DB"
+      },
+      "maxConcurrentSessions": {
+       "type": "integer",
+       "format": "int32",
+       "description": "Maximum concurrent sessions allowed for the DB"
+      },
+      "pricingModel": {
+       "type": "string",
+       "description": "Database Pricing Model.",
+       "enum": [
+        "DTU",
+        "vCore",
+        "DWU",
+        "RU"
+       ]
+      },
+      "replicationRole": {
+       "type": "string",
+       "description": "Replication role if DB is part of geo replicated DB. Currently applies to Azure DB only.",
+       "enum": [
+        "Primary",
+        "Secondary",
+        "None"
+       ]
+      },
+      "storageTier": {
+       "type": "string",
+       "description": "Storage Tier"
+      },
+      "dbServerName": {
+       "type": "string",
+       "description": "The server name of a database"
+      },
+      "serviceTier": {
+       "type": "string",
+       "description": "The service tier of a database, generally defines the storage architecture, space and I/O limits, and business continuity options related to availability and disaster recovery.",
+       "enum": [
+        "Free",
+        "Basic",
+        "Standard",
+        "Premium",
+        "GeneralPurpose",
+        "BusinessCritical",
+        "Hyperscale"
+       ]
+      },
+      "computeTier": {
+       "type": "string",
+       "description": "The compute tier of a database. Compute tier options include the provisioned and serverless compute tiers"
+      },
+      "hardwareGeneration": {
+       "type": "string",
+       "description": "Database hardware generation. The generation of hardware that underlies the DB instance"
+      },
+      "backupPolicy": {
+       "type": "string",
+       "description": "The policy to backup and restore a database."
+      },
+      "workspace": {
+       "type": "string",
+       "description": "The resource group where the database is located."
+      },
+      "idleTime": {
+       "type": "integer",
+       "format": "int64",
+       "description": "Time duration for a database being idle in milliseconds."
+      },
+      "poolType": {
+       "type": "string",
+       "description": "Type of database pool."
+      },
+      "resourceId": {
+       "type": "string",
+       "description": "Resource identifier of the database. For example, the resource id in Azure, the ARN in AWS, or the full resource name in GCP."
+      },
+      "serverConfiguration": {
+       "type": "string",
+       "description": "The Database server configuration"
+      },
+      "creationTimeStamp": {
+       "type": "integer",
+       "format": "int64",
+       "description": "Timestamp in milliseconds for the creation of the database."
+      },
+      "inLowResourceMode": {
+       "type": "boolean"
+      }
+     },
+     "description": "Model to describe the db entity."
+    }
+   ]
+  },
+  "#/definitions/DeploymentProfileApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "account": {
+     "description": "Business account related to the Deployment Profile",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "deployParameters": {
+     "type": "array",
+     "description": "Target and Provider parameters of the Deployment Profile",
+     "items": {
+      "$ref": "#/definitions/DeploymentProfileTargetApiDTO"
+     }
+    }
+   },
+   "description": "Model to describe a Deployment Profile, including target and provider entity parameters"
+  },
+  "#/definitions/DeploymentProfileParamApiDTO": {
+   "type": "object",
+   "properties": {
+    "parameterType": {
+     "type": "string",
+     "description": "Parameter type. For vCenter, this can be a folder, osConfiguration, or image. For all other technologies, this must be an image.",
+     "enum": [
+      "image",
+      "folder",
+      "osConfiguration"
+     ]
+    },
+    "properties": {
+     "type": "array",
+     "description": "A NameValueInputDTO describing the name and value of the parameter.",
+     "items": {
+      "$ref": "#/definitions/NameValueInputDTO"
+     }
+    }
+   },
+   "description": "Provider-specific Deployment Profile parameters"
+  },
+  "#/definitions/DeploymentProfileProviderApiDTO": {
+   "type": "object",
+   "properties": {
+    "provider": {
+     "description": "Provider UUID",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "parameters": {
+     "type": "array",
+     "description": "A DeploymentProfileParamApiDTO describing the parameters for the provider entities",
+     "items": {
+      "$ref": "#/definitions/DeploymentProfileParamApiDTO"
+     }
+    }
+   },
+   "description": "Deployment profile Provider properties"
+  },
+  "#/definitions/DeploymentProfileTargetApiDTO": {
+   "type": "object",
+   "properties": {
+    "targetType": {
+     "type": "string",
+     "description": "Target type for the deployment profile",
+     "enum": [
+      "vCenter",
+      "AWS",
+      "Azure",
+      "Softlayer"
+     ]
+    },
+    "providers": {
+     "type": "array",
+     "description": "DeploymentProfileProviderApiInputDTO describing the provider entity parameters",
+     "items": {
+      "$ref": "#/definitions/DeploymentProfileProviderApiDTO"
+     }
+    }
+   },
+   "description": "Deployment Profile Target properties"
+  },
+  "#/definitions/DiscoveredEntityApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "environmentType": {
+     "type": "string",
+     "description": "Environment type",
+     "enum": [
+      "CLOUD",
+      "ONPREM",
+      "HYBRID"
+     ]
+    },
+    "discoveredBy": {
+     "description": "Target that discovered the entity",
+     "$ref": "#/definitions/TargetApiDTO"
+    },
+    "vendorIds": {
+     "type": "object",
+     "description": "The mapping of target identifier to vendor-provided identity of this entity on the remote target",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   },
+   "description": "Model to describe a discovered entity in the system"
+  },
+  "#/definitions/EntityAspect": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "discriminator": "type",
+   "properties": {
+    "type": {
+     "type": "string"
+    },
+    "sli": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "description": "Parent class for entity aspects"
+  },
+  "#/definitions/EntityCostApiDTO": {
+   "type": "object",
+   "properties": {
+    "value": {
+     "type": "number",
+     "format": "float",
+     "description": "The cost value"
+    },
+    "hairCutRatio": {
+     "type": "number",
+     "format": "float",
+     "description": "The hair cut ratio, it represents the portion of cost will be taken into consideration"
+    },
+    "costType": {
+     "type": "string",
+     "description": "Type of the Cost"
+    },
+    "costUnit": {
+     "type": "string",
+     "description": "Unit of the Cost"
+    },
+    "subCosts": {
+     "type": "array",
+     "description": "List of sub costs of the current cost",
+     "items": {
+      "$ref": "#/definitions/EntityCostApiDTO"
+     }
+    },
+    "currency": {
+     "type": "integer",
+     "format": "int32"
+    }
+   },
+   "description": "Model to describe the Costs of an entity"
+  },
+  "#/definitions/EntityIacApiDTO": {
+   "type": "object",
+   "properties": {
+    "terraformStateFileSpec": {
+     "description": "Terraform state file specifications",
+     "$ref": "#/definitions/TerraformStateFileSpecApiDTO"
+    },
+    "vcsInfo": {
+     "$ref": "#/definitions/VcsInfoApiDTO"
+    }
+   },
+   "description": "Model to describe Iac configuration for Terraform managed entities."
+  },
+  "#/definitions/ExecutorInfoApiDTO": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "type": "string",
+     "description": "The type of the executor. such as a user or a schedule.",
+     "enum": [
+      "USER",
+      "SCHEDULE",
+      "EXECUTED_EXTERNALLY"
+     ]
+    },
+    "scheduleInfo": {
+     "description": "Information about the schedule that triggered this action. Omitted if the action was not triggered by a schedule.",
+     "$ref": "#/definitions/ExecutorScheduleApiDTO"
+    },
+    "userInfo": {
+     "description": "Information about the user who triggered this action. Omitted if the action was not triggered by a user.",
+     "$ref": "#/definitions/ExecutorUserApiDTO"
+    }
+   },
+   "description": "Model to describe the entity that triggered action execution. such as a user or a schedule."
+  },
+  "#/definitions/ExecutorScheduleApiDTO": {
+   "type": "object",
+   "required": [
+    "scheduleName"
+   ],
+   "properties": {
+    "scheduleName": {
+     "type": "string",
+     "description": "Name of the schedule"
+    }
+   },
+   "description": "Model to describe the Schedule that executed the action."
+  },
+  "#/definitions/ExecutorUserApiDTO": {
+   "type": "object",
+   "required": [
+    "userName"
+   ],
+   "properties": {
+    "userName": {
+     "type": "string",
+     "description": "Name of the user"
+    }
+   },
+   "description": "Model to describe the user who triggered this action."
+  },
+  "#/definitions/ExtraSpecApiDTO": {
+   "type": "object",
+   "required": [
+    "key",
+    "value"
+   ],
+   "properties": {
+    "key": {
+     "type": "string",
+     "description": "Key value of the extra spec"
+    },
+    "value": {
+     "type": "string",
+     "description": "Value of the extra spec"
+    }
+   },
+   "description": "Model to describe the ExtraSpec of a Template"
+  },
+  "#/definitions/FailedResourceApiDTO": {
+   "type": "object",
+   "required": [
+    "commodity",
+    "requestedAmount"
+   ],
+   "properties": {
+    "commodity": {
+     "description": "The commodity that caused the entity to be unplaced",
+     "$ref": "#/definitions/BaseCommodityApiDTO"
+    },
+    "requestedAmount": {
+     "type": "number",
+     "format": "double",
+     "description": "The requested amount of the commodity that caused the entity to be unplaced"
+    },
+    "maxAvailable": {
+     "type": "number",
+     "format": "double",
+     "description": "The maximum available amount of the requested commodity. Populated only if there are one or more entities selling the requested commodity."
+    }
+   },
+   "description": "A description of the resource that caused an entity to be unplaced"
+  },
+  "#/definitions/FilterApiDTO": {
+   "type": "object",
+   "properties": {
+    "expVal": {
+     "type": "string",
+     "description": "Regex to be searched for"
+    },
+    "expType": {
+     "type": "string",
+     "description": "Type of comparator used while building a filter, the allowable values are 'EQ', 'NEQ', 'RXEQ', 'RXNEQ' for strings, 'EQ', 'NEQ', 'GT', 'LT', 'GTE', 'LTE' for numbers'EX', 'NEX' for inclusion in a set of options",
+     "enum": [
+      "EQ",
+      "NEQ",
+      "GT",
+      "LT",
+      "GTE",
+      "LTE",
+      "RXEQ",
+      "RXNEQ",
+      "EX",
+      "NEX"
+     ]
+    },
+    "filterType": {
+     "type": "string",
+     "description": "Internal name for criterion such as pmsByName, pmsByDC, storageByPMCluster"
+    },
+    "caseSensitive": {
+     "type": "boolean",
+     "description": "Whether the regex is case sensitive"
+    },
+    "entityType": {
+     "type": "string",
+     "description": "The entity type which this filter should be applied on"
+    },
+    "singleLine": {
+     "type": "boolean",
+     "description": "Whether the regex dot matches all characters including line break characters. Defaults to false."
+    }
+   },
+   "description": "Model used to filter Groups or Entities, every filter is built using a filterType + expType + expVal"
+  },
+  "#/definitions/GroupApiDTO": {
+   "type": "object",
+   "discriminator": "groupClassName",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "membersCount": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Number of members of the Group"
+    },
+    "entitiesCount": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Number of entities of the Group"
+    },
+    "costPrice": {
+     "type": "number",
+     "format": "float",
+     "description": "Cost of the Group per Hour: sum of the costs of the member entities"
+    },
+    "groupType": {
+     "type": "string",
+     "description": "The type of service entities comprising the group"
+    },
+    "severity": {
+     "type": "string",
+     "description": "Calculated using the highest severity of the member entities",
+     "enum": [
+      "UNKNOWN",
+      "NORMAL",
+      "MINOR",
+      "MAJOR",
+      "CRITICAL"
+     ]
+    },
+    "state": {
+     "type": "string",
+     "description": "Calculated using the state of the member entities",
+     "enum": [
+      "UNKNOWN",
+      "ACTIVE"
+     ]
+    },
+    "environmentType": {
+     "type": "string",
+     "description": "Environment type",
+     "enum": [
+      "HYBRID",
+      "CLOUD",
+      "ONPREM",
+      "UNKNOWN"
+     ]
+    },
+    "scope": {
+     "type": "array",
+     "description": "Scope within which the criteria have to be applied to the list of specific entity type",
+     "items": {
+      "type": "string"
+     }
+    },
+    "isStatic": {
+     "type": "boolean",
+     "description": "True if group is static"
+    },
+    "logicalOperator": {
+     "type": "string",
+     "description": "Logical operator to be applied across all the criteria used to create dynamic group.It can take values 'AND', 'OR', 'XOR'"
+    },
+    "criteriaList": {
+     "type": "array",
+     "description": "Criteria list of elements, expression type, expression value, seType - needed to create a dynamic group",
+     "items": {
+      "$ref": "#/definitions/FilterApiDTO"
+     }
+    },
+    "memberUuidList": {
+     "type": "array",
+     "description": "Uuid list for members of the group - if group is static",
+     "items": {
+      "type": "string"
+     }
+    },
+    "realtimeMarketReference": {
+     "description": "In case of a Plan Market Group, this contains the original group from the Real Time Market",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "stats": {
+     "type": "array",
+     "description": "Collected monitoring statistics",
+     "items": {
+      "$ref": "#/definitions/StatSnapshotApiDTO"
+     }
+    },
+    "temporary": {
+     "type": "boolean",
+     "description": "The Group is only valid for a limited period of time, it will be removed automatically"
+    },
+    "activeEntitiesCount": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The active entities count of a group"
+    },
+    "cloudType": {
+     "type": "string",
+     "description": "Type of the Cloud if environmentType = CLOUD.[DEPRECATED - Use: targetType",
+     "enum": [
+      "AWS",
+      "AZURE",
+      "GCP",
+      "HYBRID",
+      "UNKNOWN",
+      "OCI"
+     ]
+    },
+    "source": {
+     "description": "The Source of the Group",
+     "$ref": "#/definitions/TargetApiDTO"
+    },
+    "memberTypes": {
+     "type": "array",
+     "description": "The types for immediate members of the group.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "entityTypes": {
+     "type": "array",
+     "description": "The types of entities contained in the group. This includes types of entities in nested levels of the group if the group is nested.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "aspects": {
+     "type": "object",
+     "description": "Additional info about the Group categorized as Aspects",
+     "additionalProperties": {
+      "$ref": "#/definitions/EntityAspect"
+     }
+    },
+    "vendorIds": {
+     "type": "object",
+     "description": "The mapping of target identifier to vendor-provided identity of this group, if the group is discovered",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "groupOrigin": {
+     "type": "string",
+     "description": "Origin of entities and groups",
+     "enum": [
+      "DISCOVERED",
+      "USER",
+      "SYSTEM"
+     ]
+    },
+    "targetType": {
+     "type": "string",
+     "description": "Target type of group entities.  TargetType UNKNOWN if multiple target types"
+    },
+    "groupClassName": {
+     "type": "string"
+    }
+   },
+   "description": "Model to describe a Group: a collection of Entities. Subclasses include BillingFamilyApiDTO and ResourceGroupApiDTO."
+  },
+  "#/definitions/InputFieldApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string",
+     "description": "Name of the field, used for field identification."
+    },
+    "value": {
+     "type": "string",
+     "description": "Field value. Used if field holds primitive value (String, number or boolean"
+    },
+    "defaultValue": {
+     "type": "string",
+     "description": "Default value of the field"
+    },
+    "isMandatory": {
+     "type": "boolean",
+     "description": "Whether the field is mandatory. Valid targets must have all the mandatory fields set."
+    },
+    "isSecret": {
+     "type": "boolean",
+     "description": "Whether the field is secret. This means, that field value is stored in an encrypted value and not shown in any logs."
+    },
+    "isMultiline": {
+     "type": "boolean",
+     "description": "Whether the field can have multiline values. Can be only true when the valueType field is set to STRING."
+    },
+    "isTargetDisplayName": {
+     "type": "boolean",
+     "description": "Whether the field is used as a target display name."
+    },
+    "valueType": {
+     "type": "string",
+     "description": "Type of the value this field holds",
+     "enum": [
+      "STRING",
+      "BOOLEAN",
+      "NUMERIC",
+      "INTEGER",
+      "LIST",
+      "OBJECT",
+      "GROUP_SCOPE",
+      "SECRET"
+     ]
+    },
+    "specificValueType": {
+     "type": "string",
+     "description": "A specific Type of the value that can't be described in valueType"
+    },
+    "description": {
+     "type": "string",
+     "description": "Additional information about what the input to the field should be"
+    },
+    "verificationRegex": {
+     "type": "string",
+     "description": "The regex pattern that needs to be satisfied for the input field text"
+    },
+    "groupProperties": {
+     "type": "array",
+     "description": "Group scope structure, filled if this field represents group scope value",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "allowedValues": {
+     "type": "array",
+     "description": "Potential values for this field. If nonempty, value must be one of the choices in the list.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "dependencyKey": {
+     "type": "string",
+     "description": "A key of a dependency account value field. If this value is not set, field is declared without any dependencies. If an annotated account value field has a dependency it means that it's presence is logically driven by the dependency field. \n This field is expected to be available ONLY when field specified by {@code dependencyKey} has value {@code dependencyValue}. If this field is not available because of unmet dependency, this field will not be validated and stored in target configuration data. If a dependency for this field is unmet value of this field will be null"
+    },
+    "dependencyValue": {
+     "type": "string",
+     "description": "Value of a field of account values referenced by {@code dependencyKey} to enable (activate) the annotated field. Value is specified using a regular expression. Specifying just a string will also work correctly. \nIf a referenced account value field is a boolean field, only \"true\" or \"false\" are supported as values.\n If a referenced account value is an enumeration ({@code allowedValues} is specified) this value is only restricted to contain a subset of the allowed values united using a pipe {@code one|two|four}."
+    }
+   },
+   "description": "Basic information of an entity"
+  },
+  "#/definitions/Link": {
+   "type": "object",
+   "properties": {
+    "rel": {
+     "readOnly": true,
+     "$ref": "#/definitions/LinkRelation"
+    },
+    "href": {
+     "type": "string",
+     "readOnly": true
+    },
+    "hreflang": {
+     "type": "string",
+     "readOnly": true
+    },
+    "media": {
+     "type": "string",
+     "readOnly": true
+    },
+    "title": {
+     "type": "string",
+     "readOnly": true
+    },
+    "type": {
+     "type": "string",
+     "readOnly": true
+    },
+    "deprecation": {
+     "type": "string",
+     "readOnly": true
+    },
+    "profile": {
+     "type": "string",
+     "readOnly": true
+    },
+    "name": {
+     "type": "string",
+     "readOnly": true
+    }
+   }
+  },
+  "#/definitions/LinkRelation": {
+   "type": "object"
+  },
+  "#/definitions/LogEntryApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "logActionTime": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "targetSE": {
+     "type": "string"
+    },
+    "targetUuid": {
+     "type": "string"
+    },
+    "currentSE": {
+     "type": "string"
+    },
+    "currentSEUuid": {
+     "type": "string"
+    },
+    "newSE": {
+     "type": "string"
+    },
+    "newSEUuid": {
+     "type": "string"
+    },
+    "category": {
+     "type": "string"
+    },
+    "subCategory": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "shortDescription": {
+     "type": "string"
+    },
+    "state": {
+     "type": "string"
+    },
+    "severity": {
+     "type": "string"
+    },
+    "count": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "user": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    },
+    "importance": {
+     "type": "number",
+     "format": "float"
+    },
+    "reasonCommodities": {
+     "type": "array",
+     "description": "The distinct set of commodities that were the reason for the action. Not all actions are driven by commodities. So its possible that this can be an empty list.",
+     "uniqueItems": true,
+     "items": {
+      "type": "string"
+     }
+    },
+    "reasonCommodityRelationType": {
+     "type": "string",
+     "description": "Relation type (bought/sold) of the reason commodity",
+     "enum": [
+      "sold",
+      "bought"
+     ]
+    },
+    "logDBId": {
+     "type": "integer",
+     "format": "int64"
+    }
+   },
+   "description": "Basic information of an entity"
+  },
+  "#/definitions/NameValueInputDTO": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Parameter type. For vCenter, this can be a name or id. For all other target types, this must be an id."
+    },
+    "value": {
+     "type": "string"
+    }
+   },
+   "description": "Deployment Profile provider parameters"
+  },
+  "#/definitions/PatchedTargetDataApiDTO": {
+   "type": "object",
+   "required": [
+    "patchedFields",
+    "probeType"
+   ],
+   "properties": {
+    "probeType": {
+     "type": "string",
+     "description": "Probe type of the patched target."
+    },
+    "patchedFields": {
+     "type": "array",
+     "description": "Patched target fields.",
+     "items": {
+      "$ref": "#/definitions/PatchedTargetFieldApiDTO"
+     }
+    }
+   },
+   "description": "Model to describe a patched target data."
+  },
+  "#/definitions/PatchedTargetFieldApiDTO": {
+   "type": "object",
+   "properties": {
+    "fieldName": {
+     "type": "string",
+     "description": "Patched field name."
+    },
+    "fieldValue": {
+     "type": "string",
+     "description": "Patched field value."
+    }
+   },
+   "description": "Model to describe a field in patched target data."
+  },
+  "#/definitions/PermissionApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string",
+     "description": "Name of the permission"
+    },
+    "id": {
+     "type": "integer",
+     "format": "int64",
+     "description": "Id of the permission"
+    },
+    "permissionSpace": {
+     "type": "string",
+     "description": "Permission space"
+    },
+    "operation": {
+     "type": "string",
+     "description": "Permission operation"
+    }
+   },
+   "description": "Model to describe a User Permission, it describe the permissions of an user over the Ops. Manager capabilities"
+  },
+  "#/definitions/PolicyApiDTO": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string",
+     "description": "Placement Policy Type",
+     "enum": [
+      "AT_MOST_N",
+      "BIND_TO_GROUP",
+      "BIND_TO_COMPLEMENTARY_GROUP",
+      "MUST_RUN_TOGETHER",
+      "AT_MOST_N_BOUND",
+      "MERGE",
+      "BIND_TO_GROUP_AND_LICENSE",
+      "MUST_NOT_RUN_TOGETHER",
+      "EXCLUSIVE_BIND_TO_GROUP"
+     ]
+    },
+    "name": {
+     "type": "string",
+     "description": "Name of the policy"
+    },
+    "enabled": {
+     "type": "boolean",
+     "description": "Shows if the policy is enabled"
+    },
+    "capacity": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Indicate the max workload entities at the same time per placement entites, used when type is AT_MOST_N_BOUND"
+    },
+    "commodityType": {
+     "type": "string",
+     "description": "Commodity type used for the policy"
+    },
+    "mergeType": {
+     "type": "string",
+     "description": "Type of Group that is merged, used only when type is MERGE",
+     "enum": [
+      "Cluster",
+      "StorageCluster",
+      "DataCenter",
+      "DesktopPool"
+     ]
+    },
+    "consumerGroup": {
+     "description": "Consumer Group, used when type is any but MERGE",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "providerGroup": {
+     "description": "Provider Group, used when type is any but MERGE",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "mergeGroups": {
+     "type": "array",
+     "description": "List of Groups to merge, used when type is MERGE",
+     "items": {
+      "$ref": "#/definitions/BaseApiDTO"
+     }
+    },
+    "providerEntityType": {
+     "type": "string",
+     "description": "The entity type for the provider. This property is only applicable when policy type is set to MUST_RUN_TOGETHER or MUST_NOT_RUN_TOGETHER. When policy type is set to MUST_RUN_TOGETHER or MUST_NOT_RUN_TOGETHER, this field  should be set with type of provider where members of consumer group must run or must not run together on it depending on the policy type.",
+     "enum": [
+      "Application",
+      "ApplicationComponent",
+      "ApplicationServer",
+      "AvailabilityZone",
+      "BusinessAccount",
+      "BusinessApplication",
+      "BusinessTransaction",
+      "BusinessUser",
+      "Chassis",
+      "CloudService",
+      "ComputeTier",
+      "Container",
+      "ContainerPod",
+      "ContainerSpec",
+      "Database",
+      "DatabaseServer",
+      "DatabaseServerTier",
+      "DatabaseTier",
+      "DataCenter",
+      "DesktopPool",
+      "DiskArray",
+      "DPod",
+      "HCIPhysicalMachine",
+      "HypervisorServer",
+      "Internet",
+      "IOModule",
+      "LoadBalancer",
+      "LogicalPool",
+      "Namespace",
+      "Network",
+      "Numa",
+      "PhysicalMachine",
+      "ProcessorPool",
+      "Project",
+      "Region",
+      "Repository",
+      "ReservedInstance",
+      "Service",
+      "ServiceProvider",
+      "Storage",
+      "StorageController",
+      "StorageVolumeController",
+      "StorageTier",
+      "Switch",
+      "Unknown",
+      "ViewPod",
+      "VirtualApplication",
+      "VirtualDataCenter",
+      "VirtualMachine",
+      "VirtualVolume",
+      "VPod",
+      "WebServer",
+      "WorkloadController",
+      "ContainerPlatformCluster",
+      "CloudCommitment",
+      "ApplicationComponentSpec",
+      "VirtualMachineSpec",
+      "DocumentCollection",
+      "NodeGroup",
+      "PowerVMPhysicalMachine",
+      "DataWarehouse",
+      "DataWarehouseTier",
+      "ClusterEntity",
+      "DatabaseServerCluster",
+      "DataLakehouse",
+      "GuestVirtualMachine",
+      "Image"
+     ]
+    },
+    "enableCreateResourcePool": {
+     "type": "boolean",
+     "description": "Enable create resource pool during cross VM moves, used when type is any but MERGE.When enabled resource pool, of which VM is part of at source , is created in destination if it does not exists in destination during a cross cluster or vcenter VM move.By default this is disabled(false)"
+    }
+   },
+   "description": "Model to describe a Workload policy, used to manage the entities in the Environment. e.g. Restrict the number of VMs that can use a given datastore, Limit VM mobility by restricting a collection of VMs to a specified cluster or group of hosts, Expand VM mobility by merging a number of clusters, Keep workload running on hosts that have the required licenses"
+  },
+  "#/definitions/ReservedInstanceApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "template": {
+     "description": "Related template",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "platform": {
+     "type": "string",
+     "description": "Platform name",
+     "enum": [
+      "UNKNOWN",
+      "LINUX",
+      "RHEL",
+      "SUSE",
+      "WINDOWS",
+      "WINDOWS_WITH_SQL_STANDARD",
+      "WINDOWS_WITH_SQL_WEB",
+      "WINDOWS_WITH_SQL_SERVER_ENTERPRISE",
+      "LINUX_WITH_SQL_STANDARD",
+      "LINUX_WITH_SQL_WEB",
+      "LINUX_WITH_SQL_SERVER_ENTERPRISE"
+     ]
+    },
+    "type": {
+     "type": "string",
+     "description": "Reserved instance type",
+     "enum": [
+      "STANDARD",
+      "CONVERTIBLE"
+     ]
+    },
+    "location": {
+     "description": "Location, either a zone or a data center if zone is not available",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "accountId": {
+     "type": "string",
+     "description": "Account ID"
+    },
+    "accountDisplayName": {
+     "type": "string",
+     "description": "Account display name"
+    },
+    "targetId": {
+     "type": "string",
+     "description": "The associated target ID of the account"
+    },
+    "masterAccountId": {
+     "type": "string",
+     "description": "Master account ID"
+    },
+    "term": {
+     "description": "Term, unit is Year",
+     "$ref": "#/definitions/StatApiDTO"
+    },
+    "payment": {
+     "type": "string",
+     "description": "Payment option",
+     "enum": [
+      "ALL_UPFRONT",
+      "PARTIAL_UPFRONT",
+      "NO_UPFRONT"
+     ]
+    },
+    "onDemandPrice": {
+     "description": "On-demand price, saving is RI price minus on-demand price",
+     "$ref": "#/definitions/StatApiDTO"
+    },
+    "costPrice": {
+     "description": "Total monthly cost",
+     "$ref": "#/definitions/StatApiDTO"
+    },
+    "coupons": {
+     "description": "Total coupons and used coupons, utilization = numOfCouponsUsed / numOfCoupons",
+     "$ref": "#/definitions/StatApiDTO"
+    },
+    "totalCoupons": {
+     "type": "number",
+     "format": "float",
+     "description": "Total coupons provided by the cbtp the vm matched with"
+    },
+    "expDate": {
+     "type": "string",
+     "description": "Expiration date"
+    },
+    "instanceCount": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Number of reserved instance with the same type, template, platform etc.."
+    },
+    "tenancy": {
+     "type": "string",
+     "description": "Tenancy",
+     "enum": [
+      "DEFAULT",
+      "DEDICATED",
+      "HOST"
+     ]
+    },
+    "upFrontCost": {
+     "type": "number",
+     "format": "double",
+     "description": "Up front cost"
+    },
+    "actualHourlyCost": {
+     "type": "number",
+     "format": "double",
+     "description": "Actual hourly cost"
+    },
+    "effectiveHourlyCost": {
+     "type": "number",
+     "format": "double",
+     "description": "Effective hourly cost"
+    },
+    "isExpired": {
+     "type": "boolean",
+     "description": "Whether the RI be expired by a date provided"
+    },
+    "expDateEpochTime": {
+     "type": "integer",
+     "format": "int64",
+     "description": "Expiration Date in epoch time"
+    },
+    "cloudType": {
+     "type": "string",
+     "description": "Cloud Type",
+     "enum": [
+      "AWS",
+      "AZURE",
+      "GCP",
+      "HYBRID",
+      "UNKNOWN",
+      "OCI"
+     ]
+    },
+    "scopeType": {
+     "type": "string",
+     "description": "Whether the RI scope is Single or Shared (Azure)",
+     "enum": [
+      "SINGLE",
+      "SHARED",
+      "RESOURCE_GROUP",
+      "UNKNOWN"
+     ]
+    },
+    "appliedScopes": {
+     "type": "array",
+     "description": "List of applied scope UUIDs - only provided when scope is Single or Resource_Group (Azure)",
+     "items": {
+      "type": "string"
+     }
+    },
+    "expandedAppliedScopes": {
+     "type": "array",
+     "description": "List of applied scopes with additional information about each scope",
+     "items": {
+      "$ref": "#/definitions/BaseApiDTO"
+     }
+    },
+    "orderID": {
+     "type": "string",
+     "description": "The Order ID of the RI (Azure)"
+    },
+    "trueID": {
+     "type": "string",
+     "description": "The ID of the RI"
+    },
+    "coveredEntityCount": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Count of workload entities covered by the reserved instance"
+    },
+    "undiscoveredAccountsCoveredCount": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Count of undiscovered accounts covered by the reserved instance"
+    },
+    "toBuy": {
+     "type": "boolean"
+    },
+    "sizeFlexible": {
+     "type": "boolean"
+    }
+   },
+   "description": "Model to describe a Reserved Instance"
+  },
+  "#/definitions/ResourceApiDTO": {
+   "type": "object",
+   "properties": {
+    "stats": {
+     "type": "array",
+     "description": "Statistics, e.g. Number of CPU, Memory size, Disk size, ...",
+     "items": {
+      "$ref": "#/definitions/StatApiDTO"
+     }
+    },
+    "provider": {
+     "description": "Entity provider",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "type": {
+     "type": "string",
+     "description": "Type of the resource"
+    },
+    "template": {
+     "type": "string",
+     "description": "Template used to fulfill the resources"
+    },
+    "relatedResources": {
+     "type": "array",
+     "description": "ID of resources related to this resource",
+     "items": {
+      "type": "string"
+     }
+    },
+    "linkedResources": {
+     "type": "array",
+     "description": "resources related to this resource. For now, this will only contain the cluster",
+     "items": {
+      "$ref": "#/definitions/BaseApiDTO"
+     }
+    }
+   },
+   "description": "Model to describe the Resources of a Template"
+  },
+  "#/definitions/RoleApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "name": {
+     "type": "string",
+     "description": "Name of the role"
+    },
+    "description": {
+     "type": "string",
+     "description": "Description of the role"
+    },
+    "createdBy": {
+     "type": "string",
+     "description": "User who created the role"
+    },
+    "createdTime": {
+     "type": "string",
+     "format": "date-time",
+     "description": "Role created time"
+    },
+    "lastUpdatedBy": {
+     "type": "string",
+     "description": "User who made the last update"
+    },
+    "lastUpdatedTime": {
+     "type": "string",
+     "format": "date-time",
+     "description": "Last updated time"
+    },
+    "permissions": {
+     "type": "array",
+     "description": "Permissions in the Role",
+     "items": {
+      "$ref": "#/definitions/PermissionApiDTO"
+     }
+    }
+   },
+   "description": "Model to describe a User Role, it describe the permissions of an user over the Ops. Manager capabilities"
+  },
+  "#/definitions/ServiceEntityApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "environmentType": {
+     "type": "string",
+     "description": "Environment type",
+     "enum": [
+      "CLOUD",
+      "ONPREM",
+      "HYBRID"
+     ]
+    },
+    "discoveredBy": {
+     "description": "Target that discovered the entity",
+     "$ref": "#/definitions/TargetApiDTO"
+    },
+    "vendorIds": {
+     "type": "object",
+     "description": "The mapping of target identifier to vendor-provided identity of this entity on the remote target",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "priceIndex": {
+     "type": "number",
+     "format": "float",
+     "description": "Price index of the Entity"
+    },
+    "state": {
+     "type": "string",
+     "description": "State",
+     "enum": [
+      "IDLE",
+      "RESOURCE_ALLOCATION",
+      "LAUNCH",
+      "ACTIVE",
+      "RESOURCE_RELEASE",
+      "SUSPEND",
+      "SUSPEND_PENDING",
+      "TERMINATE_PENDING",
+      "NOT_MONITORED",
+      "MAINTENANCE",
+      "FAILOVER",
+      "UNKNOWN",
+      "EVACUATED",
+      "QUEUED",
+      "NOT_FOUND"
+     ]
+    },
+    "severity": {
+     "type": "string",
+     "description": "Highest severity of the Actions related to this entity",
+     "enum": [
+      "UNKNOWN",
+      "NORMAL",
+      "MINOR",
+      "MAJOR",
+      "CRITICAL"
+     ]
+    },
+    "unplacementDetails": {
+     "description": "Additional information provided for unplaced entities in a plan",
+     "$ref": "#/definitions/UnplacementDetailsApiDTO"
+    },
+    "placedOn": {
+     "type": "string",
+     "description": "The comma-separated classNames of entities successfully placed on, used for Unplaced entities in a Plan Market - [DEPRECATED - EOL: 8.20.1 - Use: unplacementDetails.placedOn]"
+    },
+    "notPlacedOn": {
+     "type": "string",
+     "description": "The comma-separated classNames of entities could not be placed on, used for Unplaced entities in a Plan Market - [DEPRECATED - EOL: 8.20.1 - Use: unplacementDetails.reasons]"
+    },
+    "unplacedExplanation": {
+     "type": "string",
+     "description": "The reason(s) the entity could not be placed - [DEPRECATED - EOL: 8.20.1 - Use: unplacementDetails.reasons]"
+    },
+    "costPrice": {
+     "type": "number",
+     "format": "float",
+     "description": "Cost price per Hour"
+    },
+    "severityBreakdown": {
+     "type": "object",
+     "description": "A Map of severity along with their count. E.g. {CRITICAL: 1, NORMAL: 10}",
+     "additionalProperties": {
+      "type": "integer",
+      "format": "int64"
+     }
+    },
+    "remoteId": {
+     "type": "string",
+     "description": "The identifier of this instance on the remote target from which it was discovered. [DEPRECATED - EOL: 8.20.1 - Use: vendorIds]"
+    },
+    "realtimeMarketReference": {
+     "description": "In case of a Plan Market Entity, this contains the original entity from the Real Time Market",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "providers": {
+     "type": "array",
+     "description": "List of Providers",
+     "items": {
+      "$ref": "#/definitions/BaseApiDTO"
+     }
+    },
+    "consumers": {
+     "type": "array",
+     "description": "List of Consumers",
+     "items": {
+      "$ref": "#/definitions/BaseApiDTO"
+     }
+    },
+    "template": {
+     "description": "Related Template",
+     "$ref": "#/definitions/TemplateApiDTO"
+    },
+    "numRelatedVMs": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Number of related VMs"
+    },
+    "connectedEntities": {
+     "type": "array",
+     "description": "Limited list of connected entities relevant to the service entity. This will not contain all connected entities.",
+     "items": {
+      "$ref": "#/definitions/BaseApiDTO"
+     }
+    },
+    "aspects": {
+     "type": "object",
+     "description": "Additional info about the Entity categorized as Aspects",
+     "additionalProperties": {
+      "$ref": "#/definitions/EntityAspect"
+     }
+    },
+    "tags": {
+     "type": "object",
+     "description": "Tags are the metadata defined in name/value pairs. Each name can have multiple values.",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "onDemandRateBefore": {
+     "type": "number",
+     "format": "float",
+     "description": "On-demand rate before actions"
+    },
+    "onDemandRateAfter": {
+     "type": "number",
+     "format": "float",
+     "description": "On-demand rate after actions"
+    },
+    "entityCosts": {
+     "type": "array",
+     "description": "Cost info for the entity",
+     "items": {
+      "$ref": "#/definitions/EntityCostApiDTO"
+     }
+    },
+    "controllable": {
+     "type": "boolean"
+    }
+   },
+   "description": "Model to describe an Entity, e.g. Virtual Machine, Physical Machine, Storage"
+  },
+  "#/definitions/StatApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string",
+     "description": "Name"
+    },
+    "capacity": {
+     "description": "Capacity values, used for Commodities stats",
+     "$ref": "#/definitions/StatValueApiDTO"
+    },
+    "reserved": {
+     "description": "Reserved values, used for Commodities stats",
+     "$ref": "#/definitions/StatValueApiDTO"
+    },
+    "relatedEntityType": {
+     "type": "string",
+     "description": "E.G.virtual machine"
+    },
+    "filters": {
+     "type": "array",
+     "description": "describe the grouping options used to generate the output",
+     "items": {
+      "$ref": "#/definitions/StatFilterApiDTO"
+     }
+    },
+    "relatedEntity": {
+     "description": "Provider or Consumer of the Statistic, 'relatedEntity' and 'numRelatedEntities' are mutually exclusive",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "numRelatedEntities": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Number of providers or consumers for this statistic, 'relatedEntity' and 'numRelatedEntities' are mutually exclusive"
+    },
+    "units": {
+     "type": "string",
+     "description": "Units, used for Commodities stats. E.G. $/h"
+    },
+    "values": {
+     "description": "Contains Average, Min, Max, Total",
+     "$ref": "#/definitions/StatValueApiDTO"
+    },
+    "value": {
+     "type": "number",
+     "format": "float",
+     "description": "Simple value, equal to values.avg."
+    },
+    "commoditySource": {
+     "description": "Source for a commodity's capacity and usage, used for Commodities stats",
+     "$ref": "#/definitions/StatCommoditySourceApiDTO"
+    },
+    "histUtilizations": {
+     "type": "array",
+     "description": "Commodity historical utilization values",
+     "items": {
+      "$ref": "#/definitions/StatHistUtilizationApiDTO"
+     }
+    }
+   },
+   "description": "Model to describe a Statistic"
+  },
+  "#/definitions/StatCommoditySourceApiDTO": {
+   "type": "object",
+   "properties": {
+    "capacityCommoditySource": {
+     "type": "string",
+     "description": "Commodity source for capacity"
+    },
+    "usedCommoditySource": {
+     "type": "string",
+     "description": "Commodity source for usage"
+    },
+    "capacitySourceIndex": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Commodity source operation index for capacity"
+    },
+    "usedSourceIndex": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Commodity source operation index for usage"
+    }
+   },
+   "description": "Model to describe commodity source for a single statistic, e.g. commodity source for VCPU (capacity and usage)"
+  },
+  "#/definitions/StatFilterApiDTO": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "type": "string",
+     "description": "type of the filter, E.G: actionTypes, category, ..."
+    },
+    "value": {
+     "type": "string",
+     "description": "value of the filter"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "display name of the value, E.G: displayName if 'value' is an oid or an enum"
+    }
+   },
+   "description": "Model to describe the filter applied to a Statistic"
+  },
+  "#/definitions/StatHistUtilizationApiDTO": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "type": "string",
+     "description": "Historical utilization type"
+    },
+    "usage": {
+     "type": "number",
+     "format": "float",
+     "description": "Historical usage"
+    },
+    "capacity": {
+     "type": "number",
+     "format": "float",
+     "description": "Historical capacity"
+    },
+    "resizeMaxScalingObservationPeriod": {
+     "type": "number",
+     "format": "float",
+     "description": "Resize max scaling observation period. Affects on amount of data points considered for action generation process. Value in days."
+    },
+    "resizeScalingAggressiveness": {
+     "type": "number",
+     "format": "float",
+     "description": "Resize scaling aggressiveness. Describes how aggressively Turbonomic will resize in response of resource utilization. Value in percents. 100% least aggressive, 95% most aggressive."
+    }
+   },
+   "description": "Model to describe a historical utilization statistic, e.g. the P95 vCPU or P95 vMEM of a VM over (up to) NN days observation period."
+  },
+  "#/definitions/StatSnapshotApiDTO": {
+   "type": "object",
+   "required": [
+    "statistics"
+   ],
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "date": {
+     "type": "string",
+     "description": "When the statistics were recorded"
+    },
+    "statistics": {
+     "type": "array",
+     "description": "List of statistics, e.g. Price Index, Commodities values, Cost price, Number of VMs in a Group, ...",
+     "items": {
+      "$ref": "#/definitions/StatApiDTO"
+     }
+    },
+    "epoch": {
+     "type": "string",
+     "description": "An indicator of whether the snapshot represents historical, projected or plan data. Should be used in conjunction with the date field to understand the context of this stat snapshot.",
+     "enum": [
+      "HISTORICAL",
+      "CURRENT",
+      "PROJECTED",
+      "PLAN_SOURCE",
+      "PLAN_PROJECTED"
+     ]
+    }
+   },
+   "description": "Model to describe the Statistics of a snapshot, contains a list of Statistics for a moment in time"
+  },
+  "#/definitions/StatValueApiDTO": {
+   "type": "object",
+   "properties": {
+    "max": {
+     "type": "number",
+     "format": "float",
+     "description": "Max value"
+    },
+    "min": {
+     "type": "number",
+     "format": "float",
+     "description": "Min value"
+    },
+    "avg": {
+     "type": "number",
+     "format": "float",
+     "description": "Average value"
+    },
+    "total": {
+     "type": "number",
+     "format": "float",
+     "description": "Total value - sum of average values in a group"
+    },
+    "totalMax": {
+     "type": "number",
+     "format": "float",
+     "description": "Total max value - sum of max values in a group"
+    },
+    "totalMin": {
+     "type": "number",
+     "format": "float",
+     "description": "Total min value - sum of min values in a group"
+    }
+   },
+   "description": "Model to describe a single statistic, e.g. the CPU of a PM Group"
+  },
+  "#/definitions/SupplychainApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "seMap": {
+     "type": "object",
+     "description": "Model to describe the type of Entity associated with a SupplyChainEntry",
+     "additionalProperties": {
+      "$ref": "#/definitions/SupplychainEntryDTO"
+     }
+    }
+   },
+   "description": "Model to describe the Supply Chain: the Environment is described as a chain between Producers and Consumers"
+  },
+  "#/definitions/SupplychainEntryDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "depth": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Number to indicate the level of depth of the Entity type in the Supply Chain"
+    },
+    "entitiesCount": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Number of entity in this level of depth"
+    },
+    "healthSummary": {
+     "type": "object",
+     "description": "Entities count by Severity",
+     "additionalProperties": {
+      "type": "integer",
+      "format": "int32"
+     }
+    },
+    "stateSummary": {
+     "type": "object",
+     "description": "Entities count by State",
+     "additionalProperties": {
+      "type": "integer",
+      "format": "int32"
+     }
+    },
+    "connectedProviderTypes": {
+     "type": "array",
+     "description": "List of provider types connected to this level of depth",
+     "uniqueItems": true,
+     "items": {
+      "type": "string"
+     }
+    },
+    "connectedConsumerTypes": {
+     "type": "array",
+     "description": "List of consumer types connected to this level of depth",
+     "uniqueItems": true,
+     "items": {
+      "type": "string"
+     }
+    },
+    "instances": {
+     "type": "object",
+     "description": "List of entities in this level of depth",
+     "additionalProperties": {
+      "$ref": "#/definitions/ServiceEntityApiDTO"
+     }
+    }
+   },
+   "description": "Model to describe a Supply Chain Entry"
+  },
+  "#/definitions/TargetApiDTO": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "category": {
+     "type": "string",
+     "description": "Probe category."
+    },
+    "isProbeRegistered": {
+     "type": "boolean",
+     "description": "Indicator that is used to determine whether the associated probe is running and registered with the system"
+    },
+    "uiCategory": {
+     "type": "string",
+     "description": "Probe UI category."
+    },
+    "identifyingFields": {
+     "type": "array",
+     "description": "Array of field names used to differentiate probes of the same category. Most typically either the name/address field, or a combination of address and port.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "inputFields": {
+     "type": "array",
+     "description": "List of all InputFieldApiDTO objects for the target, analogous to the target addition form fields in the GUI.",
+     "items": {
+      "$ref": "#/definitions/InputFieldApiDTO"
+     }
+    },
+    "lastValidated": {
+     "type": "string",
+     "description": "Date of the last validation - [DEPRECATED - Use: healthSummary.timeOfLastSuccessfulDiscovery]"
+    },
+    "status": {
+     "type": "string",
+     "description": "Description of the status of the most recent Validation Operation - [DEPRECATED - Use: healthSummary.healthState]"
+    },
+    "derivedTargets": {
+     "type": "array",
+     "description": "Targets derived (created by discovery of) from this target. Populated depending on the TargetRelationship parameter.",
+     "items": {
+      "$ref": "#/definitions/TargetApiDTO"
+     }
+    },
+    "patchedTargets": {
+     "type": "array",
+     "description": "Targets patched by this target",
+     "items": {
+      "$ref": "#/definitions/PatchedTargetDataApiDTO"
+     }
+    },
+    "parentTargets": {
+     "type": "array",
+     "description": "Targets that created this target. Populated depending on the TargetRelationship parameter.",
+     "items": {
+      "$ref": "#/definitions/TargetApiDTO"
+     }
+    },
+    "type": {
+     "type": "string",
+     "description": "Probe type. Turbonomic ships with the following probe types:  AppDynamics, Dynatrace, Datadog, Apptio Cloudability, Arista, AWS, Azure, Cisco UCS Manager, HP OneView, HPE 3PAR, Hyper-V, IBM PowerVM, Instana, JVM, MySQL, NetApp, Nutanix, OpenStack, Oracle, Pure, SQLServer, Tomcat, vCenter, VMM, WebLogic, WebSphere, WMI, XenServer, "
+    },
+    "subType": {
+     "type": "string",
+     "description": "Target subType."
+    },
+    "readonly": {
+     "type": "boolean",
+     "description": "Whether the target cannot be changed through public APIs."
+    },
+    "health": {
+     "description": "A summary of the overall health of the target. Only returned if 'detail_level' is 'HEALTH' or 'HEALTH_DETAILS'",
+     "$ref": "#/definitions/TargetHealthApiDTO"
+    },
+    "lastTargetOperationStages": {
+     "type": "array",
+     "description": "The status at each stage of the most recent validation or discovery, which ever was more recent. Only returned if 'detail_level' is 'HEALTH_DETAILS'",
+     "items": {
+      "$ref": "#/definitions/TargetOperationStageApiDTO"
+     }
+    },
+    "healthSummary": {
+     "description": "The health summary of the target.",
+     "$ref": "#/definitions/TargetHealthSummaryApiDTO"
+    },
+    "discoveryMode": {
+     "type": "string",
+     "description": "The discovery mode for the target.",
+     "enum": [
+      "ACTIVE",
+      "PAUSED"
+     ]
+    }
+   },
+   "description": "Model to describe a Target. Targets are used to discover the components to create a connected virtual environment"
+  },
+  "#/definitions/TargetErrorDetailsApiDTO": {
+   "type": "object",
+   "required": [
+    "targetErrorDetailsClass"
+   ],
+   "discriminator": "targetErrorDetailsClass",
+   "properties": {
+    "targetErrorDetailsClass": {
+     "type": "string"
+    }
+   },
+   "description": "Additional details related to a target error."
+  },
+  "#/definitions/TargetHealthApiDTO": {
+   "type": "object",
+   "required": [
+    "healthCategory",
+    "healthClassDiscriminator",
+    "rollupState",
+    "targetName",
+    "uuid"
+   ],
+   "properties": {
+    "errorText": {
+     "type": "string",
+     "description": "Error text (if there's any)."
+    },
+    "healthCategory": {
+     "type": "string",
+     "description": "The type of the health checks that are done.",
+     "enum": [
+      "TARGET",
+      "ACTION",
+      "COMPONENT"
+     ]
+    },
+    "healthClassDiscriminator": {
+     "type": "string",
+     "description": "Health type discriminator. Describes which subclass of BaseHealthApiDTO is returned."
+    },
+    "uuid": {
+     "type": "string",
+     "description": "UUID of the target."
+    },
+    "targetName": {
+     "type": "string",
+     "description": "Target display name."
+    },
+    "rollupState": {
+     "type": "string",
+     "description": "The health state of the target including its derived targets.",
+     "enum": [
+      "CRITICAL",
+      "MAJOR",
+      "MINOR",
+      "NORMAL"
+     ]
+    },
+    "timeOfFirstFailure": {
+     "type": "string",
+     "description": "Time of first failure of validation/discovery (if the target is in failed state; ISO-8601 formatted String)."
+    },
+    "targetErrorDetails": {
+     "type": "array",
+     "description": "Error details related to a target. Supports multiple errors details.",
+     "items": {
+      "$ref": "#/definitions/TargetErrorDetailsApiDTO"
+     }
+    },
+    "targetStatusSubcategory": {
+     "type": "string",
+     "enum": [
+      "DISCOVERY",
+      "VALIDATION",
+      "DUPLICATION",
+      "DELAYED_DATA"
+     ]
+    },
+    "healthState": {
+     "type": "string",
+     "enum": [
+      "CRITICAL",
+      "MAJOR",
+      "MINOR",
+      "NORMAL"
+     ]
+    }
+   },
+   "description": "A DTO that describes the health of a single target."
+  },
+  "#/definitions/TargetHealthSummaryApiDTO": {
+   "type": "object",
+   "required": [
+    "healthState",
+    "rollupState"
+   ],
+   "properties": {
+    "healthState": {
+     "type": "string",
+     "description": "The target health state.",
+     "enum": [
+      "CRITICAL",
+      "MAJOR",
+      "MINOR",
+      "NORMAL"
+     ]
+    },
+    "rollupState": {
+     "type": "string",
+     "description": "The health state of the target including its derived targets.",
+     "enum": [
+      "CRITICAL",
+      "MAJOR",
+      "MINOR",
+      "NORMAL"
+     ]
+    },
+    "timeOfLastSuccessfulDiscovery": {
+     "type": "string",
+     "description": "The last time a successful discovery finished on the target in ISO-8601 Format (YYYY-MM-DDTHH:MM:SSZ). For example 2021-07-07T20:33:49Z"
+    }
+   },
+   "description": "A DTO that describes target health."
+  },
+  "#/definitions/TargetOperationStageApiDTO": {
+   "type": "object",
+   "properties": {
+    "description": {
+     "type": "string",
+     "description": "The description of what this stage is doing (ideally in less that 70 characters). Example of description are \"validating credentials\" or \"retrieving business applications\"."
+    },
+    "status": {
+     "description": "Holds all the information of this particular instance of the discovery or validation stage.",
+     "$ref": "#/definitions/TargetOperationStageStatusApiDTO"
+    },
+    "subStages": {
+     "type": "array",
+     "description": "List with the subStages of he current stage.",
+     "items": {
+      "$ref": "#/definitions/TargetOperationStageApiDTO"
+     }
+    },
+    "optional": {
+     "type": "boolean",
+     "description": "Is stage marked as optional."
+    }
+   },
+   "description": "Holds all information related to a stage of discovery or validation."
+  },
+  "#/definitions/TargetOperationStageStatusApiDTO": {
+   "type": "object",
+   "properties": {
+    "state": {
+     "type": "string",
+     "description": "The state of this stage at the end of the discovery or validation.",
+     "enum": [
+      "DID_NOT_RUN",
+      "SUCCESS",
+      "FAILURE",
+      "MAJOR"
+     ]
+    },
+    "summary": {
+     "type": "string",
+     "description": "The short message (ideally 70 characters or less) explaining the stage status. Example of such messages are \"invalid credentials\" or \"4 business application retrieved\"."
+    },
+    "fullExplanation": {
+     "type": "string",
+     "description": "The full message explaining the stage status. This explanation may include the instructions\n or hints on how to address issue if there is one."
+    }
+   },
+   "description": "Holds all the information of this particular instance of the discovery or validation stage."
+  },
+  "#/definitions/TemplateApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "price": {
+     "type": "number",
+     "format": "float",
+     "description": "The estimated cost of the template. Used for Physical Machine and Storage templates where the hardware cost is known."
+    },
+    "model": {
+     "type": "string",
+     "description": "The model of the entire Physical Machine system."
+    },
+    "cpuModel": {
+     "type": "string",
+     "description": "The model of the CPU in the Physical Machine. "
+    },
+    "vendor": {
+     "type": "string",
+     "description": "Vendor of the templated entity"
+    },
+    "description": {
+     "type": "string",
+     "description": "Description"
+    },
+    "image": {
+     "type": "string",
+     "description": "Container Profile image"
+    },
+    "imageTag": {
+     "type": "string",
+     "description": "(UNUSED) Container Profile image tag"
+    },
+    "cmdWithArgs": {
+     "type": "string",
+     "description": "(UNUSED) Container command with Arguments"
+    },
+    "dbEngine": {
+     "type": "string",
+     "description": "Database engine, used for Database templates"
+    },
+    "dbEdition": {
+     "type": "string",
+     "description": "Database edition, used for Database templates"
+    },
+    "computeResources": {
+     "type": "array",
+     "description": "ResourceApiDTO describing the compute resources. Max 1 per template.",
+     "items": {
+      "$ref": "#/definitions/ResourceApiDTO"
+     }
+    },
+    "extraSpecs": {
+     "type": "array",
+     "description": "ExtraSpecApiDTO describing the extra specs.",
+     "items": {
+      "$ref": "#/definitions/ExtraSpecApiDTO"
+     }
+    },
+    "storageResources": {
+     "type": "array",
+     "description": "ResourceApiDTO describing the storage resources",
+     "items": {
+      "$ref": "#/definitions/ResourceApiDTO"
+     }
+    },
+    "networkResources": {
+     "type": "array",
+     "description": "ResourceApiDTO describing the network resources",
+     "items": {
+      "$ref": "#/definitions/ResourceApiDTO"
+     }
+    },
+    "infrastructureResources": {
+     "type": "array",
+     "description": "ResourceApiDTO describing the infrastructure resources. Max 1 per template",
+     "items": {
+      "$ref": "#/definitions/ResourceApiDTO"
+     }
+    },
+    "deploymentProfile": {
+     "description": "Deployment profile associated with the template",
+     "$ref": "#/definitions/DeploymentProfileApiDTO"
+    },
+    "discovered": {
+     "type": "boolean",
+     "description": "Indicates if the template is discovered or manually created",
+     "enum": [
+      true,
+      false
+     ]
+    },
+    "family": {
+     "type": "string",
+     "description": "For cloud templates, the instance family."
+    },
+    "enableMatch": {
+     "type": "boolean",
+     "description": "Add to Infrastructure Cost Policy. Infrastructure Cost policies group hardware devices according to their cost"
+    }
+   },
+   "description": "Model to describe a Template: contains the resources used to Deploy a VM or to Add Workload/Supply in a Plan"
+  },
+  "#/definitions/TerraformAzureBlobBackendApiDTO": {
+   "type": "object",
+   "properties": {
+    "storageAccountName": {
+     "type": "string",
+     "description": "Azure storage account name"
+    },
+    "containerName": {
+     "type": "string",
+     "description": "Azure blob container name"
+    }
+   },
+   "description": "Model to describe terraform Azure Blob Storage backend config."
+  },
+  "#/definitions/TerraformGcsBackendApiDTO": {
+   "type": "object",
+   "properties": {
+    "bucket": {
+     "type": "string",
+     "description": "GCS bucket"
+    },
+    "prefix": {
+     "type": "string",
+     "description": "GCS prefix"
+    }
+   },
+   "description": "Model to describe terraform GCS backend config."
+  },
+  "#/definitions/TerraformHcpBackendApiDTO": {
+   "type": "object",
+   "properties": {
+    "organization": {
+     "type": "string",
+     "description": "HCP organization"
+    },
+    "hostname": {
+     "type": "string",
+     "description": "HCP hostname"
+    },
+    "workspace": {
+     "type": "string",
+     "description": "HCP Workspace"
+    },
+    "projectName": {
+     "type": "string",
+     "description": "HCP Project Name"
+    },
+    "projectUrl": {
+     "type": "string",
+     "description": "HCP Project Url"
+    }
+   },
+   "description": "Model to describe terraform HCP backend config."
+  },
+  "#/definitions/TerraformS3BackendApiDTO": {
+   "type": "object",
+   "properties": {
+    "bucket": {
+     "type": "string",
+     "description": "S3 bucket"
+    },
+    "region": {
+     "type": "string",
+     "description": "S3 region"
+    }
+   },
+   "description": "Model to describe terraform s3 backend config."
+  },
+  "#/definitions/TerraformStateFileLocationApiDTO": {
+   "type": "object",
+   "properties": {
+    "repositoryName": {
+     "type": "string",
+     "description": "The name of repository"
+    },
+    "repositoryUrl": {
+     "type": "string",
+     "description": "The url of repository."
+    },
+    "repositoryVendorId": {
+     "type": "string",
+     "description": "The vendor id of repository"
+    },
+    "keys": {
+     "type": "array",
+     "description": "The state file location paths.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "resourceCount": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The count of Terraform resources in the repository"
+    }
+   },
+   "description": "Model to describe terraform state file locations."
+  },
+  "#/definitions/TerraformStateFileSpecApiDTO": {
+   "type": "object",
+   "properties": {
+    "s3Config": {
+     "description": "S3 Config",
+     "$ref": "#/definitions/TerraformS3BackendApiDTO"
+    },
+    "repositoryStateFileLinks": {
+     "type": "array",
+     "description": "Links of repositories to various state file locations",
+     "items": {
+      "$ref": "#/definitions/TerraformStateFileLocationApiDTO"
+     }
+    },
+    "hcpConfig": {
+     "description": "HCP Config",
+     "$ref": "#/definitions/TerraformHcpBackendApiDTO"
+    },
+    "gcsConfig": {
+     "description": "GCS Config",
+     "$ref": "#/definitions/TerraformGcsBackendApiDTO"
+    },
+    "azureBlobConfig": {
+     "description": "Azure Blob Config",
+     "$ref": "#/definitions/TerraformAzureBlobBackendApiDTO"
+    },
+    "backendType": {
+     "type": "string",
+     "description": "Backend Type",
+     "enum": [
+      "S3",
+      "HCP",
+      "TFE",
+      "GCS",
+      "AZURE_BLOB"
+     ]
+    }
+   },
+   "description": "Model to describe terraform state file attributes from Repositories"
+  },
+  "#/definitions/UnplacementDetailsApiDTO": {
+   "type": "object",
+   "required": [
+    "reasons"
+   ],
+   "properties": {
+    "reasons": {
+     "type": "array",
+     "description": "Detailed information about why the entity could not be placed",
+     "items": {
+      "$ref": "#/definitions/UnplacementReasonApiDTO"
+     }
+    },
+    "placedOn": {
+     "type": "array",
+     "description": "For Unplaced entities in a Plan Market, the providers that this entity was able to place on",
+     "items": {
+      "$ref": "#/definitions/BaseApiDTO"
+     }
+    }
+   },
+   "description": "Additional information provided for entities in a plan that are unplaced"
+  },
+  "#/definitions/UnplacementReasonApiDTO": {
+   "type": "object",
+   "properties": {
+    "failedResources": {
+     "type": "array",
+     "description": "A list of resources that caused the entity not to be placed",
+     "items": {
+      "$ref": "#/definitions/FailedResourceApiDTO"
+     }
+    },
+    "resourceOwner": {
+     "description": "The entity owning the resources that caused unplacement, if different than this entity. For example, a volume that caused a VM to be unplaced.",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "providerType": {
+     "type": "string",
+     "description": "The entity type that sells the commodities that caused unplacement.",
+     "enum": [
+      "Application",
+      "ApplicationComponent",
+      "ApplicationServer",
+      "AvailabilityZone",
+      "BusinessAccount",
+      "BusinessApplication",
+      "BusinessTransaction",
+      "BusinessUser",
+      "Chassis",
+      "CloudService",
+      "ComputeTier",
+      "Container",
+      "ContainerPod",
+      "ContainerSpec",
+      "Database",
+      "DatabaseServer",
+      "DatabaseServerTier",
+      "DatabaseTier",
+      "DataCenter",
+      "DesktopPool",
+      "DiskArray",
+      "DPod",
+      "HCIPhysicalMachine",
+      "HypervisorServer",
+      "Internet",
+      "IOModule",
+      "LoadBalancer",
+      "LogicalPool",
+      "Namespace",
+      "Network",
+      "Numa",
+      "PhysicalMachine",
+      "ProcessorPool",
+      "Project",
+      "Region",
+      "Repository",
+      "ReservedInstance",
+      "Service",
+      "ServiceProvider",
+      "Storage",
+      "StorageController",
+      "StorageVolumeController",
+      "StorageTier",
+      "Switch",
+      "Unknown",
+      "ViewPod",
+      "VirtualApplication",
+      "VirtualDataCenter",
+      "VirtualMachine",
+      "VirtualVolume",
+      "VPod",
+      "WebServer",
+      "WorkloadController",
+      "ContainerPlatformCluster",
+      "CloudCommitment",
+      "ApplicationComponentSpec",
+      "VirtualMachineSpec",
+      "DocumentCollection",
+      "NodeGroup",
+      "PowerVMPhysicalMachine",
+      "DataWarehouse",
+      "DataWarehouseTier",
+      "ClusterEntity",
+      "DatabaseServerCluster",
+      "DataLakehouse",
+      "GuestVirtualMachine",
+      "Image"
+     ]
+    },
+    "closestSeller": {
+     "description": "The seller that came closest to satisfying the commodities. This information is not always available.",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "placementProblem": {
+     "type": "string",
+     "description": "Categorizes the reason which caused unplacement",
+     "enum": [
+      "COSTS_NOT_FOUND",
+      "NOT_CONTROLLABLE",
+      "UNSATISFIED_COMMODITIES"
+     ]
+    }
+   },
+   "description": "Details to describe why an entity could not be placed"
+  },
+  "#/definitions/UserApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "username": {
+     "type": "string",
+     "description": "Username"
+    },
+    "password": {
+     "type": "string",
+     "description": "Encoded password"
+    },
+    "roles": {
+     "type": "array",
+     "description": "Roles assigned to the user.",
+     "items": {
+      "$ref": "#/definitions/RoleApiDTO"
+     }
+    },
+    "loginProvider": {
+     "type": "string",
+     "description": "Provider for the login",
+     "enum": [
+      "Local",
+      "LDAP"
+     ]
+    },
+    "type": {
+     "type": "string",
+     "description": "type",
+     "enum": [
+      "DedicatedCustomer",
+      "SharedCustomer"
+     ]
+    },
+    "scope": {
+     "type": "array",
+     "description": "List of scopes that the User is allowed to see",
+     "items": {
+      "$ref": "#/definitions/GroupApiDTO"
+     }
+    },
+    "atdScope": {
+     "type": "array",
+     "description": "List of Application Topology Definitions that the User is allowed to see",
+     "items": {
+      "$ref": "#/definitions/BaseApiDTO"
+     }
+    },
+    "features": {
+     "type": "array",
+     "description": "List of features that the user is allowed to see",
+     "items": {
+      "type": "string"
+     }
+    },
+    "authToken": {
+     "type": "string",
+     "description": "The secured user token. [DEPRECATED - EOL: 8.20.1]"
+    },
+    "permissions": {
+     "type": "array",
+     "description": "Permissions assigned to the user.",
+     "items": {
+      "$ref": "#/definitions/PermissionApiDTO"
+     }
+    },
+    "showSharedUserSC": {
+     "type": "boolean"
+    }
+   },
+   "description": "Model to describe an User"
+  },
+  "#/definitions/VcsInfoApiDTO": {
+   "type": "object",
+   "properties": {
+    "organizationName": {
+     "type": "string",
+     "description": "Organization name"
+    },
+    "organizationUrl": {
+     "type": "string",
+     "description": "Organization address"
+    },
+    "type": {
+     "type": "string",
+     "description": "VCS target type",
+     "enum": [
+      "GitHub",
+      "GitLab",
+      "AzureDevOps"
+     ]
+    }
+   },
+   "description": "Model to describe Vcs-specific metadata."
+  },
+  "#/definitions/VirtualDiskApiDTO": {
+   "type": "object",
+   "properties": {
+    "links": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/Link"
+     }
+    },
+    "uuid": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A user readable name of the api object.\nCannot be blank.\nThe UTF-8 encoding must be at most 255 bytes."
+    },
+    "className": {
+     "type": "string"
+    },
+    "tier": {
+     "type": "string",
+     "description": "The tier of the Virtual Disk"
+    },
+    "actions": {
+     "type": "array",
+     "description": "The related action: Move or Delete",
+     "items": {
+      "$ref": "#/definitions/ActionApiDTO"
+     }
+    },
+    "stats": {
+     "type": "array",
+     "description": "The related statistics for this virtual disk",
+     "items": {
+      "$ref": "#/definitions/StatApiDTO"
+     }
+    },
+    "attachedVirtualMachine": {
+     "description": "The Virtual Machine if the disk is attached",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "provider": {
+     "description": "The Storage provider",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "dataCenter": {
+     "description": "The DataCenter where the VirtualDisk resides",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "environmentType": {
+     "type": "string",
+     "description": "Environment type",
+     "enum": [
+      "CLOUD",
+      "ONPREM",
+      "HYBRID"
+     ]
+    },
+    "lastModified": {
+     "type": "integer",
+     "format": "int64",
+     "description": "Last Modified"
+    },
+    "businessAccount": {
+     "description": "Business Account",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "resourceGroup": {
+     "description": "Resource Group",
+     "$ref": "#/definitions/BaseApiDTO"
+    },
+    "creationTime": {
+     "type": "string",
+     "description": "Creation time"
+    },
+    "skuName": {
+     "type": "string",
+     "description": "Sku name"
+    },
+    "snapshotId": {
+     "type": "string",
+     "description": "Snapshot id"
+    },
+    "encryption": {
+     "type": "string",
+     "description": "Encryption"
+    },
+    "attachmentState": {
+     "type": "string",
+     "description": "Attachment state",
+     "enum": [
+      "AVAILABLE",
+      "IN_USE",
+      "UNKNOWN"
+     ]
+    },
+    "diskRole": {
+     "type": "string",
+     "description": "Disk Role",
+     "enum": [
+      "OS Disk",
+      "Data Disk",
+      "Temporary Disk",
+      "Unknown"
+     ]
+    },
+    "name": {
+     "type": "string",
+     "description": "Name"
+    },
+    "ephemeral": {
+     "type": "string",
+     "description": "Ephemeral"
+    },
+    "lastAttachedVm": {
+     "type": "string",
+     "description": "Name of the VM this volume was last attached to."
+    },
+    "numDaysUnattached": {
+     "type": "string",
+     "description": "Number of days ago this volume was last attached."
+    },
+    "hourlyBilledOps": {
+     "type": "number",
+     "format": "double",
+     "description": "Average number of billed operations per hour."
+    },
+    "creationTimeStamp": {
+     "type": "integer",
+     "format": "int64",
+     "description": "Timestamp in milliseconds for the creation of the virtual disk."
+    },
+    "attachedVMStorageCompatibility": {
+     "type": "string",
+     "description": "Storage compatibility for virtualDisks's attached VM(s). The compatibility will affect scale analysis for the volume. If an attached VM is not PREMIUM compatible, the volume will never scale to a premium StorageTier",
+     "enum": [
+      "PREMIUM",
+      "STANDARD"
+     ]
+    },
+    "storageUsageType": {
+     "type": "string",
+     "description": "Usage type for the volume, i.e., what the volume is used for.",
+     "enum": [
+      "SITE_RECOVERY",
+      "BACKUP",
+      "STANDARD"
+     ]
+    },
+    "resourceId": {
+     "type": "string",
+     "description": "Resource identifier of the volume. For example, the resource id in Azure, the ARN in AWS, or the full resource name in GCP."
+    },
+    "redundancyType": {
+     "type": "string",
+     "description": "Specifies the redundancy type for the volume"
+    },
+    "iacInfo": {
+     "description": "Iac configuration for the Virtual Volume.",
+     "$ref": "#/definitions/EntityIacApiDTO"
+    },
+    "isPerformanceTuned": {
+     "type": "string",
+     "description": "Specifies if automatic performance tuning is active for the volume."
+    },
+    "defaultPerformance": {
+     "type": "string",
+     "description": "Specifies the default performance level of this volume based on the provider's performance unit (VPU)."
+    }
+   },
+   "description": "Model to describe a Virtual Disk"
+  }
+ }
+}

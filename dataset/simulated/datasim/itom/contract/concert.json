@@ -1,0 +1,5562 @@
+{
+ "source": "ITOM data-model-graphql src/mesh/concert/openapi-v2.json",
+ "info": {
+  "title": "IBM Concert API",
+  "version": "3.0.0-20260525-2312"
+ },
+ "operations": {
+  "list_applications_v2": {
+   "method": "GET",
+   "path": "/core/api/v2/applications",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/ApplicationV2Collection"
+   }
+  },
+  "get_application_v2": {
+   "method": "GET",
+   "path": "/core/api/v2/applications/{application_id}",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/ApplicationV2"
+   }
+  },
+  "list_application_versions": {
+   "method": "GET",
+   "path": "/core/api/v2/applications/{application_id}/versions",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/ApplicationV2VersionCollection"
+   }
+  },
+  "get_application_version": {
+   "method": "GET",
+   "path": "/core/api/v2/applications/{application_id}/versions/{application_release_id}",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/ApplicationV2Version"
+   }
+  },
+  "list_application_version_deployments": {
+   "method": "GET",
+   "path": "/core/api/v2/applications/{application_id}/versions/{application_release_id}/deployments",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/DeploymentCollection"
+   }
+  },
+  "list_application_version_components": {
+   "method": "GET",
+   "path": "/core/api/v2/applications/{application_id}/versions/{application_release_id}/components",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/ApplicationComponentV2Collection"
+   }
+  },
+  "list_application_version_cve_findings": {
+   "method": "GET",
+   "path": "/core/api/v2/applications/{application_id}/versions/{application_release_id}/cve_findings",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/VulnerabilityFindingCollection"
+   }
+  },
+  "list_application_exposures_v2": {
+   "method": "GET",
+   "path": "/core/api/v2/applications/{application_id}/versions/{application_release_id}/exposures",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/ExposuresCollection"
+   }
+  },
+  "list_all_applications": {
+   "method": "GET",
+   "path": "/core/api/v1/applications",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/ApplicationCollection"
+   }
+  },
+  "list_application_environments": {
+   "method": "GET",
+   "path": "/core/api/v1/applications/{application_id}/environments",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/EnvironmentCollection"
+   }
+  },
+  "list_application_exposures": {
+   "method": "GET",
+   "path": "/core/api/v1/applications/{application_id}/exposures",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/ExposuresCollection"
+   }
+  },
+  "list_environment_deployments": {
+   "method": "GET",
+   "path": "/core/api/v2/environments/{environment_id}/deployments",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/DeploymentCollection"
+   }
+  },
+  "list_build_artifact_cves": {
+   "method": "GET",
+   "path": "/core/api/v1/build_artifacts/{build_artifact_id}/cves",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/VulnerabilityCollection"
+   }
+  },
+  "list_certificates": {
+   "method": "GET",
+   "path": "/core/api/v1/certificates",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/CertificateCollection"
+   }
+  },
+  "get_cve_highlights": {
+   "method": "GET",
+   "path": "/core/api/v1/vulnerability/cve_highlights",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/VulnerabilitiesCveHighlightSummary"
+   }
+  },
+  "search_infrastructure_components": {
+   "method": "POST",
+   "path": "/ingestion/api/v1/infrastructure/search",
+   "status": 201,
+   "schema": {
+    "$ref": "#/components/schemas/InfrastructureSearchResponse"
+   }
+  },
+  "search_actions": {
+   "method": "POST",
+   "path": "/ingestion/api/v1/actions/search",
+   "status": 201,
+   "schema": {
+    "$ref": "#/components/schemas/ActionSearchResponse"
+   }
+  },
+  "get_scores": {
+   "method": "GET",
+   "path": "/ingestion/api/v1/scores",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/ScoresResponse"
+   }
+  },
+  "listPostures": {
+   "method": "GET",
+   "path": "/resilience/assessment/api/v1/posture",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/PaginatedPostureResponse"
+   }
+  }
+ },
+ "schemas": {
+  "#/components/schemas/Action": {
+   "description": "Remediation action object",
+   "properties": {
+    "actions_identifier": {
+     "description": "Unique identifier for action",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "target_component_type": {
+     "description": "Data type of target component",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "target_component_identifier": {
+     "description": "Unique identifier to access the target component",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "target_component_metadata": {
+     "$ref": "#/components/schemas/TargetComponentMetadata"
+    },
+    "action_category": {
+     "description": "Action Category",
+     "enum": [
+      "recommendation",
+      "auto_remediation",
+      "assisted_remediation"
+     ],
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^(recommendation|auto_remediation|assisted_remediation)$",
+     "type": "string"
+    },
+    "action_type": {
+     "description": "Type of remediation action",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "action_subtype": {
+     "description": "Sub-type of the remediation action",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "action_details": {
+     "description": "Action details",
+     "maxLength": 1000000000,
+     "minLength": 1,
+     "pattern": "^[\\s\\S]*$",
+     "type": "string"
+    },
+    "status": {
+     "description": "Status of the action",
+     "enum": [
+      "created",
+      "approval_awaiting",
+      "awaiting_input",
+      "awaiting_verification",
+      "approved",
+      "partially_processed",
+      "rejected",
+      "success",
+      "scheduled",
+      "in_progress",
+      "failed",
+      "closed",
+      "cancelled"
+     ],
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^(created|approval_awaiting|awaiting_input|awaiting_verification|approved|partially_processed|rejected|success|scheduled|in_progress|failed|closed|cancelled)$",
+     "type": "string"
+    },
+    "comments": {
+     "description": "Additional comments on the action",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "action_expected_outcome": {
+     "description": "Expected outcome from the remediation action",
+     "maxLength": 1000000000,
+     "minLength": 1,
+     "pattern": "^[\\s\\S]*$",
+     "type": "string"
+    },
+    "risk_type": {
+     "description": "The type of risk the action handles",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "risk_details": {
+     "description": "More details of the risk",
+     "maxLength": 1000000000,
+     "minLength": 1,
+     "pattern": "^[\\s\\S]*$",
+     "type": "string"
+    },
+    "create_date": {
+     "description": "Action created date",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_update_date": {
+     "description": "Action last updated date",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "is_archived": {
+     "description": "Whether the action is archived",
+     "type": "boolean"
+    },
+    "archived_date": {
+     "description": "Date of archival",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "history": {
+     "description": "Action history",
+     "maxLength": 1000000000,
+     "minLength": 1,
+     "pattern": "^[\\s\\S]*$",
+     "type": "string"
+    },
+    "application_name": {
+     "description": "Name of the application associated with an action",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "application_version": {
+     "description": "Version of the application associated with an application",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "app_release_id": {
+     "description": "App release ID",
+     "format": "uuid",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "nfr_types": {
+     "description": "NFR types",
+     "items": {
+      "description": "NFR type",
+      "maxLength": 255,
+      "minLength": 0,
+      "pattern": "^.*$",
+      "type": "string"
+     },
+     "maxItems": 100000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "role": {
+     "description": "User role to determine access",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "action_category",
+    "is_archived",
+    "nfr_types",
+    "status"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/ActionSearchResponse": {
+   "description": "Response of action search",
+   "properties": {
+    "pagination": {
+     "$ref": "#/components/schemas/IngestionPagination"
+    },
+    "actions": {
+     "description": "List of actions",
+     "items": {
+      "$ref": "#/components/schemas/Action"
+     },
+     "maxItems": 10000000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "actions"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/AppEnvironment": {
+   "description": "Environment body",
+   "properties": {
+    "id": {
+     "description": "ID for the Environment.",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of the Environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "type": {
+     "description": "Type of the Environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "platform_k8": {
+     "description": "platform_k8 of the Environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "region": {
+     "description": "Region of the Environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "auth_user_role": {
+     "description": "Role of the auth user for the entity",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "tags": {
+     "description": "Tags of Environment",
+     "items": {
+      "$ref": "#/components/schemas/TagsPrototype"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "description": {
+     "description": "Description of Environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_., ]+$",
+     "type": "string"
+    },
+    "last_updated_on": {
+     "description": "last modified date",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_by": {
+     "description": "Environment last updated by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "purpose": {
+     "description": "Purpose of the Environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "last_updated_by",
+    "name",
+    "tags"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/Application": {
+   "description": "Application scheme definition",
+   "properties": {
+    "id": {
+     "description": "ID of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "latest": {
+     "description": "Current state of the application",
+     "type": "boolean"
+    },
+    "status": {
+     "description": "Status of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "auth_user_role": {
+     "description": "Role of the auth user for the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "version": {
+     "description": "The version of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "application_release_id": {
+     "description": "Release ID of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "total_versions": {
+     "description": "Total versions of the application",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "tags": {
+     "description": "The tags of the application",
+     "items": {
+      "$ref": "#/components/schemas/TagsPrototype"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "description": {
+     "description": "The description of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "created_on": {
+     "description": "The application created time",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "created_by": {
+     "description": "Application created by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "last_updated_on": {
+     "description": "The last updated time of the application",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_by": {
+     "description": "Application last updated by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "last_modified_by": {
+     "description": "Application last updated by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "criticality": {
+     "description": "The criticality of the application",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "data_impact_risk": {
+     "description": "Data impact risk of the application",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "business_name": {
+     "description": "Business name of application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "revenue_per_hour": {
+     "description": "Application revenue per hour",
+     "format": "float",
+     "type": "number"
+    },
+    "business_units": {
+     "$ref": "#/components/schemas/Units"
+    },
+    "business_id": {
+     "description": "Business id of application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "sample": {
+     "description": "Application belongs to sample data",
+     "type": "boolean"
+    },
+    "has_edit_access": {
+     "description": "User has edit access to application",
+     "type": "boolean"
+    },
+    "resilience_status": {
+     "description": "The resilience is enabled / disabled on the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "properties": {
+     "$ref": "#/components/schemas/ApplicationReleaseProperties"
+    },
+    "associations": {
+     "$ref": "#/components/schemas/ApplicationAssociationsInfo"
+    }
+   },
+   "required": [
+    "business_units",
+    "criticality",
+    "data_impact_risk",
+    "id",
+    "latest",
+    "properties",
+    "sample",
+    "tags"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/ApplicationAssociationsInfo": {
+   "description": "Application Associations",
+   "properties": {
+    "environments": {
+     "description": "Array of environments of an application",
+     "items": {
+      "$ref": "#/components/schemas/AppEnvironment"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "build_artifacts": {
+     "description": "Array of build artifacts of an application",
+     "items": {
+      "$ref": "#/components/schemas/BuildArtifact"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "source_repos": {
+     "description": "Array of repos of an application",
+     "items": {
+      "$ref": "#/components/schemas/SourceRepo"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "resources": {
+     "description": "Array of resources of an application",
+     "items": {
+      "$ref": "#/components/schemas/Runtime"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "releases": {
+     "description": "Releases of the application",
+     "items": {
+      "$ref": "#/components/schemas/Release"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "build_artifacts",
+    "environments",
+    "releases",
+    "resources",
+    "source_repos"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/ApplicationCollection": {
+   "description": "Get all vulnerabilities for one application",
+   "properties": {
+    "pagination": {
+     "$ref": "#/components/schemas/CorePagination"
+    },
+    "applications": {
+     "description": "Get list of application vulnerablilities",
+     "items": {
+      "$ref": "#/components/schemas/Application"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "applications"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/ApplicationComponentBuildArtifact": {
+   "properties": {
+    "build_artifact_id": {
+     "description": "Id of the build artifact",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "build_artifact_name": {
+     "description": "Name of the build artifact",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "build_artifact_type": {
+     "description": "Type of the build artifact",
+     "enum": [
+      "code",
+      "image",
+      "library"
+     ],
+     "type": "string"
+    },
+    "build_artifact_instance_id": {
+     "description": "Id of the build artifact instance",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "build_artifact_instance_name": {
+     "description": "Name of the build artifact instance",
+     "maxLength": 256,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.:/]+$",
+     "type": "string"
+    },
+    "build_artifact_instance_image_tag": {
+     "description": "Image tag of the build artifact instance (image type)",
+     "maxLength": 256,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "build_artifact_instance_image_digest": {
+     "description": "Image digest of the build artifact instance (image type)",
+     "maxLength": 256,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.:]+$",
+     "type": "string"
+    },
+    "build_artifact_instance_library_version": {
+     "description": "Library version of the build artifact instance (library type)",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "build_artifact_instance_library_url": {
+     "description": "Library URL of the build artifact instance (library type)",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.:/]+$",
+     "type": "string"
+    },
+    "build_artifact_instance_library_purl": {
+     "description": "Library PURL of the build artifact instance (library type)",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.:/+@]+$",
+     "type": "string"
+    },
+    "build_artifact_instance_library_filename": {
+     "description": "Library filename of the build artifact instance (library type)",
+     "maxLength": 256,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "build_artifact_instance_library_scope": {
+     "description": "Library scope of the build artifact instance (library type)",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "build_artifact_type"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/ApplicationComponentSourceRepo": {
+   "properties": {
+    "source_repo_id": {
+     "description": "Id of the source repo",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "source_repo_name": {
+     "description": "Name of the source repo",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "source_repo_instance_id": {
+     "description": "Id of the source repo instance",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "source_repo_instance_name": {
+     "description": "Name of the source repo instance",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "source_repo_instance_repo_url": {
+     "description": "Repo URL of the source repo instance",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.:/]+$",
+     "type": "string"
+    },
+    "source_repo_instance_branch": {
+     "description": "Branch of the source repo instance",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_./]+$",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/ApplicationComponentV2": {
+   "properties": {
+    "name": {
+     "description": "Name of the component within the application.",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "internal": {
+     "description": "Whether this is an internal component.",
+     "type": "boolean"
+    },
+    "source_repos": {
+     "description": "Source repositories associated with this component.",
+     "items": {
+      "$ref": "#/components/schemas/ApplicationComponentSourceRepo"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "build_artifacts": {
+     "description": "Build artifacts associated with this component.",
+     "items": {
+      "$ref": "#/components/schemas/ApplicationComponentBuildArtifact"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "build_artifacts",
+    "internal",
+    "name",
+    "source_repos"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/ApplicationComponentV2Collection": {
+   "description": "Get all components of an application version",
+   "properties": {
+    "pagination": {
+     "$ref": "#/components/schemas/CorePagination"
+    },
+    "components": {
+     "description": "List of components for the given application version.",
+     "items": {
+      "$ref": "#/components/schemas/ApplicationComponentV2"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "components"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/ApplicationReleaseProperties": {
+   "description": "Application release properties",
+   "properties": {
+    "revenue": {
+     "description": "Application revenue per hour",
+     "format": "float",
+     "type": "number"
+    },
+    "additional_properties": {
+     "description": "Additional properties for an application. Set a field to null to delete it.",
+     "maxLength": 4096,
+     "minLength": 0,
+     "pattern": "^$|^\\[\\s*(\\{\"name\"\\s*:\\s*\"[^\"]+\"\\s*,\\s*\"value\"\\s*:\\s*\"[^\"]+\"\\s*\\}\\s*,?\\s*)*\\]$",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/ApplicationScores": {
+   "description": "Application-level scores across multiple domains",
+   "properties": {
+    "developer_risk_score": {
+     "description": "Overall developer risk score (0-100)",
+     "format": "float",
+     "maximum": 100,
+     "minimum": 0,
+     "nullable": true,
+     "type": "number"
+    },
+    "package_risk_score": {
+     "description": "Package risk score (0-100)",
+     "format": "float",
+     "maximum": 100,
+     "minimum": 0,
+     "nullable": true,
+     "type": "number"
+    },
+    "exposure_risk_score": {
+     "description": "Exposure risk score (0-100)",
+     "format": "float",
+     "maximum": 100,
+     "minimum": 0,
+     "nullable": true,
+     "type": "number"
+    },
+    "vulnerability_risk_score": {
+     "description": "Vulnerability risk score (0-100)",
+     "format": "float",
+     "maximum": 100,
+     "minimum": 0,
+     "nullable": true,
+     "type": "number"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/ApplicationV2": {
+   "description": "Application scheme definition",
+   "properties": {
+    "id": {
+     "description": "ID of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "latest": {
+     "description": "Indicates if this is the latest version of the application",
+     "type": "boolean"
+    },
+    "status": {
+     "description": "Status of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "auth_user_role": {
+     "description": "Role of the auth user for the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "version": {
+     "description": "The version of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "application_release_id": {
+     "description": "Release ID of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "total_versions": {
+     "description": "Total number of versions for this application",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "tags": {
+     "description": "The tags of the application",
+     "items": {
+      "$ref": "#/components/schemas/TagsPrototype"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "description": {
+     "description": "The description of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "created_on": {
+     "description": "The application created time",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "created_by": {
+     "description": "Application created by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "last_updated_on": {
+     "description": "The last updated time of the application",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_by": {
+     "description": "Application last updated by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "criticality": {
+     "description": "The criticality of the application",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "data_sensitivity": {
+     "description": "Data sensitivity of the application",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "sample": {
+     "description": "Application belongs to sample data",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "id",
+    "latest",
+    "sample",
+    "tags"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/ApplicationV2Collection": {
+   "description": "Get all vulnerabilities for one application",
+   "properties": {
+    "pagination": {
+     "$ref": "#/components/schemas/CorePagination"
+    },
+    "applications": {
+     "description": "Get list of application vulnerablilities",
+     "items": {
+      "$ref": "#/components/schemas/ApplicationV2"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "applications"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/ApplicationV2Version": {
+   "description": "Application scheme definition",
+   "properties": {
+    "id": {
+     "description": "Release ID of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "application_id": {
+     "description": "ID of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "latest": {
+     "description": "Indicates whether this is the latest version of the application",
+     "type": "boolean"
+    },
+    "status": {
+     "description": "Status of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "auth_user_role": {
+     "description": "The authenticated user's access role for this application (e.g., admin, editor, viewer)",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "version": {
+     "description": "The version of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "application_release_id": {
+     "description": "Release ID of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "tags": {
+     "description": "The tags of the application",
+     "items": {
+      "$ref": "#/components/schemas/TagsPrototype"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "description": {
+     "description": "The description of the application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "created_on": {
+     "description": "The application created time",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "created_by": {
+     "description": "Application created by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "last_updated_on": {
+     "description": "The last updated time of the application",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_by": {
+     "description": "Application last updated by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "criticality": {
+     "description": "The criticality of the application",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "data_sensitivity": {
+     "description": "Data sensitivity of the application",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "business_name": {
+     "description": "Business name of application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "revenue": {
+     "description": "Estimated revenue generated by this application per hour (in USD)",
+     "format": "float",
+     "type": "number"
+    },
+    "sample": {
+     "description": "Application belongs to sample data",
+     "type": "boolean"
+    },
+    "deployment_count": {
+     "description": "Count deployments of the application",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "build_artifact_count": {
+     "description": "Total build artifact count for application",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "source_repo_count": {
+     "description": "Total source repo count for application",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "component_count": {
+     "description": "Total component count for application",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "business_units": {
+     "$ref": "#/components/schemas/BusinessUnitsV2"
+    },
+    "properties": {
+     "description": "Additional custom properties for the application in JSON array format with name-value pairs",
+     "maxLength": 4096,
+     "minLength": 0,
+     "pattern": "^$|^\\[\\s*(\\{\"name\"\\s*:\\s*\"[^\"]+\"\\s*,\\s*\"value\"\\s*:\\s*\"[^\"]+\"\\s*\\}\\s*,?\\s*)*\\]$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "latest",
+    "sample",
+    "tags"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/ApplicationV2VersionCollection": {
+   "description": "Get all vulnerabilities for one application",
+   "properties": {
+    "pagination": {
+     "$ref": "#/components/schemas/CorePagination"
+    },
+    "versions": {
+     "description": "Get list of application vulnerablilities",
+     "items": {
+      "$ref": "#/components/schemas/ApplicationV2Version"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "versions"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/AssessmentCustomDetails": {
+   "description": "Custom details of the assessment",
+   "properties": {
+    "effort": {
+     "description": "effort",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "comments": {
+     "description": "comments",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "guidance": {
+     "description": "guidance",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "complexity": {
+     "description": "complexity",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/AssociatedBuildArtifacts": {
+   "description": "Build Artifacts",
+   "properties": {
+    "id": {
+     "description": "id of associated component",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "name of associated component",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "base64_encoded_name": {
+     "description": "Base64 encoded image name of the build artifact",
+     "maxLength": 200,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.//= ]+$",
+     "type": "string"
+    },
+    "tag": {
+     "description": "tag of associated component",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "digest": {
+     "description": "digest of associated component",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "type": {
+     "description": "type of associated component",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/AssociationID": {
+   "description": "association id",
+   "properties": {
+    "id": {
+     "description": "id of associated component",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/BuildArtifact": {
+   "description": "Image details",
+   "properties": {
+    "id": {
+     "description": "Image Id",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of the image",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.//]+$",
+     "type": "string"
+    },
+    "image_tag": {
+     "description": "image tag",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "digest": {
+     "description": "image digest",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "cyclonedx_link": {
+     "description": "image cyclonedx_link",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "type": {
+     "description": "type of the artfact",
+     "enum": [
+      "image",
+      "library"
+     ],
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "version": {
+     "description": "version of library",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "purl": {
+     "description": "purl of library",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "file_name": {
+     "description": "filename of library",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "url": {
+     "description": "url of library",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "base64_encoded_name": {
+     "description": "Base64 encoded image name of the build artifact",
+     "maxLength": 200,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.//= ]+$",
+     "type": "string"
+    },
+    "scope": {
+     "description": "scope of library",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "tags": {
+     "description": "Tags of the image",
+     "items": {
+      "$ref": "#/components/schemas/TagsPrototype"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "data_impact_risk": {
+     "description": "data impact risk of image",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_on": {
+     "description": "image last updated time",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_by": {
+     "description": "image was Last updated by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "uri": {
+     "description": "URI of the image",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_:/@.]+$",
+     "type": "string"
+    },
+    "created_on": {
+     "description": "image created time",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "bom_ref": {
+     "description": "bom reference link",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.://]+$",
+     "type": "string"
+    },
+    "golden_master": {
+     "description": "To differentiate a image as golden master image or micro service images",
+     "type": "boolean"
+    },
+    "component_name": {
+     "description": "component name",
+     "maxLength": 1000,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_:/@.]+$",
+     "type": "string"
+    },
+    "component_version": {
+     "description": "component version",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "associations": {
+     "$ref": "#/components/schemas/BuildArtifactAssociations"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "tags",
+    "type"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/BuildArtifactAssociations": {
+   "description": "List of associations of a build artifact",
+   "properties": {
+    "source_repos": {
+     "description": "associated repositories",
+     "items": {
+      "$ref": "#/components/schemas/AssociationID"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "environments": {
+     "description": "associated environments",
+     "items": {
+      "$ref": "#/components/schemas/AssociationID"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "applications": {
+     "description": "associated applications",
+     "items": {
+      "$ref": "#/components/schemas/Release"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "access_points": {
+     "description": "associated access points",
+     "items": {
+      "$ref": "#/components/schemas/AssociationID"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "access_points",
+    "applications",
+    "environments",
+    "source_repos"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/BusinessUnitsV2": {
+   "description": "Business units associated with the application",
+   "properties": {
+    "id": {
+     "description": "ID of the business unit",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of the business unit",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "phone": {
+     "description": "Phone number of the business unit",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "email": {
+     "description": "Email address of the business unit",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_@.]+$",
+     "type": "string"
+    },
+    "properties": {
+     "description": "Additional properties for the business unit",
+     "items": {
+      "$ref": "#/components/schemas/PropertyDetail"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "properties"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/CertificateCollection": {
+   "description": "Get all Environment certificates",
+   "properties": {
+    "pagination": {
+     "$ref": "#/components/schemas/CorePagination"
+    },
+    "certificates": {
+     "description": "Get list of certificates.",
+     "items": {
+      "$ref": "#/components/schemas/CertificateSummary"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "certificates"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/CertificateEnvironment": {
+   "description": "Environement associated to the certificate",
+   "properties": {
+    "id": {
+     "description": "Unique identifier for the environment",
+     "format": "uuid",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of the environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/CertificateSummary": {
+   "description": "Environment Certificate detail",
+   "properties": {
+    "id": {
+     "description": "ID of the Certificate",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "owner": {
+     "description": "Owner of the Certificate",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.@]+$",
+     "type": "string"
+    },
+    "subject": {
+     "description": "Subject of the Certificate",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_=]+$",
+     "type": "string"
+    },
+    "issuer": {
+     "description": "Issuer of the Certificate",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_=]+$",
+     "type": "string"
+    },
+    "serial_number": {
+     "description": "Serial number of the Certificate",
+     "maxLength": 255,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "certificate_type": {
+     "description": "Type of the Certificate.",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_//]+$",
+     "type": "string"
+    },
+    "validity_start_date": {
+     "description": "The validity start date of the Certificate",
+     "format": "int64",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "validity_end_date": {
+     "description": "The validity end date of the Certificate",
+     "format": "int64",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "auth_user_role": {
+     "description": "Role of the auth user for the entity",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "dns_names": {
+     "description": "Dns name of the Certificate.",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.,]+$",
+     "type": "string"
+    },
+    "namespaces": {
+     "description": "Namespaces of the Certificate.",
+     "items": {
+      "description": "namespaces",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-]+$",
+      "type": "string"
+     },
+     "maxItems": 10000,
+     "minItems": 1,
+     "type": "array"
+    },
+    "last_updated_on": {
+     "description": "The last updated time of the Certificate",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_by": {
+     "description": "Certificate last updated by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "is_archived": {
+     "description": "Archived or not",
+     "type": "boolean"
+    },
+    "metadata": {
+     "description": "certificate metadata",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\/\\-_:.[\\]\\{\\}\"\", ]+$",
+     "type": "string"
+    },
+    "additional_data": {
+     "description": "certificate additional data",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\/\\-_:.[\\]\\{\\}\"\", ]+$",
+     "type": "string"
+    },
+    "status": {
+     "description": "States if certificate is valid or expired",
+     "maxLength": 8,
+     "minLength": 5,
+     "pattern": "^(VALID|EXPIRED)$",
+     "type": "string"
+    },
+    "environment": {
+     "$ref": "#/components/schemas/CertificateEnvironment"
+    },
+    "issues": {
+     "description": "Array of issues",
+     "items": {
+      "$ref": "#/components/schemas/CoreIssue"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "access_points": {
+     "description": "associated access points",
+     "items": {
+      "$ref": "#/components/schemas/CertificatesassociationsAccesspointDetails"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "with_open_tickets": {
+     "description": "certificate has openticket or not",
+     "type": "boolean"
+    },
+    "cluster_name": {
+     "description": "Name of the cluster",
+     "maxLength": 1000,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.@]+$",
+     "type": "string"
+    },
+    "secret_key": {
+     "description": "Secret Key associated to the certificate",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-_.@]+$",
+     "type": "string"
+    },
+    "table_data": {
+     "description": "Table data in additional data of certificates",
+     "items": {
+      "$ref": "#/components/schemas/GenericObject"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "access_points",
+    "id",
+    "is_archived",
+    "issues",
+    "namespaces",
+    "table_data"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/CertificatesassociationsAccesspointDetails": {
+   "description": "Vulnerability Definition",
+   "properties": {
+    "id": {
+     "description": "Access point ID",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "host_name": {
+     "description": "Host name",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "is_public": {
+     "description": "Public or priavte access point",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "is_public"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/Components": {
+   "description": "Infrastructure object",
+   "properties": {
+    "id": {
+     "description": "Unique identifier for infrastructure",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of infrastructure",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "type": {
+     "description": "Type of infrastructure",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "sub_type": {
+     "description": "Sub-type of infrastructure",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "provider": {
+     "description": "Infrastructure provider",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "reference_id": {
+     "description": "Infrastructure reference id",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "link2lz": {
+     "description": "Link to LZ",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "namespace": {
+     "description": "Namespace in the cluster",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "api_server": {
+     "description": "Value of api_server",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "ipv4_address": {
+     "description": "Host IPV4 address",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "ipv6_address": {
+     "description": "Host IPV6 address",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "is_archived": {
+     "description": "Whether the action is archived",
+     "type": "boolean"
+    },
+    "system_tags": {
+     "description": "System tags",
+     "items": {
+      "description": "System tags",
+      "maxLength": 255,
+      "minLength": 0,
+      "pattern": "^.*$",
+      "type": "string"
+     },
+     "maxItems": 100000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "tags": {
+     "description": "Tags",
+     "items": {
+      "description": "Tags",
+      "maxLength": 255,
+      "minLength": 0,
+      "pattern": "^.*$",
+      "type": "string"
+     },
+     "maxItems": 100000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "metadata": {
+     "description": "Metadata name and values",
+     "maxLength": 2000,
+     "minLength": 0,
+     "pattern": "^[\\s\\S]*$",
+     "type": "string"
+    },
+    "additional_data": {
+     "description": "Action history",
+     "maxLength": 2000,
+     "minLength": 0,
+     "pattern": "^[\\s\\S]*$",
+     "type": "string"
+    },
+    "archived_on": {
+     "description": "Archived date of infrastructure",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "archived_by": {
+     "description": "Archived by",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "created_on": {
+     "description": "Created date of infrastructure",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "created_by": {
+     "description": "Created by",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "last_updated_on": {
+     "description": "Last updated date of infrastructure",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_by": {
+     "description": "Last updated by",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "is_archived",
+    "system_tags",
+    "tags"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/CoreIssue": {
+   "description": "link to the issue",
+   "properties": {
+    "id": {
+     "description": "id of the finding",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "id_type": {
+     "description": "Type of Id",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "opened_on": {
+     "description": "time of the issue creation",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "fixed_on": {
+     "description": "time of the issue was fixed on",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "comment": {
+     "description": "comment on the issue",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "status": {
+     "description": "status of the issue",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "last_updated_on": {
+     "description": " last updated time of issue",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_by": {
+     "description": "Last updated user of issue",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "issue_link": {
+     "$ref": "#/components/schemas/IssueLink"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/CorePagination": {
+   "description": "Pagination Object",
+   "properties": {
+    "total_count": {
+     "description": "current page",
+     "format": "int32",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "total_pages": {
+     "description": "current page",
+     "format": "int32",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "page_size": {
+     "description": "current page",
+     "format": "int32",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "page_number": {
+     "description": "current page",
+     "format": "int32",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "next_page": {
+     "description": "current page",
+     "format": "int32",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "previous_page": {
+     "description": "current page",
+     "format": "int32",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "page_number",
+    "page_size",
+    "total_count",
+    "total_pages"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/Deployment": {
+   "description": "Deployment details",
+   "properties": {
+    "id": {
+     "description": "Unique identifier (UUID) of the deployment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "Display name of the deployment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "environment_id": {
+     "description": "Unique identifier (UUID) of the environment that contains the deployment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "environment_name": {
+     "description": "Name of the environment that contains the deployment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "application_id": {
+     "description": "Unique identifier (UUID) of the application associated with the deployment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "application_release_id": {
+     "description": "Unique identifier (UUID) of the application release associated with the deployment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "application_name": {
+     "description": "Name of the application associated with the deployment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "application_version": {
+     "description": "Version of the application release associated with the deployment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "tags": {
+     "description": "Tags assigned to the deployment",
+     "items": {
+      "$ref": "#/components/schemas/TagsPrototype"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "deployment_number": {
+     "description": "Deployment number recorded for the deployment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "created_on": {
+     "description": "Unix timestamp when the deployment was created",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "created_by": {
+     "description": "User who created the deployment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "last_updated_on": {
+     "description": "Unix timestamp when the deployment was last updated",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_by": {
+     "description": "User who last updated the deployment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "application_id",
+    "created_by",
+    "created_on",
+    "id",
+    "last_updated_by",
+    "last_updated_on",
+    "name",
+    "tags"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/DeploymentCollection": {
+   "description": "Collection of deployments for a specific environment",
+   "properties": {
+    "deployments": {
+     "description": "Deployments associated with the specified environment",
+     "items": {
+      "$ref": "#/components/schemas/Deployment"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "pagination": {
+     "$ref": "#/components/schemas/CorePagination"
+    }
+   },
+   "required": [
+    "deployments"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/Environment": {
+   "description": "Environment body",
+   "properties": {
+    "id": {
+     "description": "ID for the Environment.",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of the Environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "type": {
+     "description": "Type of the Environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "region": {
+     "description": "Region of the Environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "purpose": {
+     "description": "Purpose of the Environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "tags": {
+     "description": "The tags of the environment",
+     "items": {
+      "$ref": "#/components/schemas/TagsPrototype"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "description": {
+     "description": "Description of Environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_., ]+$",
+     "type": "string"
+    },
+    "auth_user_role": {
+     "description": "Role of the auth user for the entity",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "created_on": {
+     "description": "Environment creation date",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "created_by": {
+     "description": "Environment created by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "last_updated_on": {
+     "description": "last modified date",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_by": {
+     "description": "Environment last updated by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "number_of_deployments": {
+     "description": "Number of deployments in this environment",
+     "format": "int32",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "number_of_hosts": {
+     "description": "Number of hosts in this environment",
+     "format": "int32",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "platform_k8": {
+     "description": "platform_k8 of the Environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "sample": {
+     "description": "Environment belongs to sample data",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "last_updated_by",
+    "name",
+    "purpose",
+    "sample",
+    "tags",
+    "type"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/EnvironmentAssociation": {
+   "description": "get associated environment id",
+   "properties": {
+    "environments": {
+     "description": "associated environments",
+     "items": {
+      "$ref": "#/components/schemas/WorkspaceEnvironment"
+     },
+     "maxItems": 10000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "build_artifacts": {
+     "description": "associated images and namespaces",
+     "items": {
+      "$ref": "#/components/schemas/RuntimeBuildArtifacts"
+     },
+     "maxItems": 10000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "build_artifacts",
+    "environments"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/EnvironmentCollection": {
+   "description": "Get all Environments",
+   "properties": {
+    "environments": {
+     "description": "Get list of environments.",
+     "items": {
+      "$ref": "#/components/schemas/Environment"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "pagination": {
+     "$ref": "#/components/schemas/CorePagination"
+    }
+   },
+   "required": [
+    "environments"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/ExposureAssociationsDetails": {
+   "description": "Exposure associations",
+   "properties": {
+    "source_repos": {
+     "description": "Array  of the repo Ids",
+     "items": {
+      "format": "uuid",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-_]+$",
+      "type": "string"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "applications": {
+     "description": "Array  of the application Ids",
+     "items": {
+      "format": "uuid",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-_]+$",
+      "type": "string"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "access_points": {
+     "description": "Array  of the access point Ids",
+     "items": {
+      "format": "uuid",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-_]+$",
+      "type": "string"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "environments": {
+     "description": "Array  of the environment Ids",
+     "items": {
+      "format": "uuid",
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-_]+$",
+      "type": "string"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "access_points",
+    "applications",
+    "environments",
+    "source_repos"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/ExposureAssociationsDetailsInfo": {
+   "description": "Exposure associations Info",
+   "properties": {
+    "source_repos": {
+     "description": "source_repos info",
+     "items": {
+      "$ref": "#/components/schemas/ExposuresAssociationsSourceRepoInfo"
+     },
+     "maxItems": 10000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "applications": {
+     "description": "applications info",
+     "items": {
+      "$ref": "#/components/schemas/ExposuresAssociationsAppInfo"
+     },
+     "maxItems": 10000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "access_points": {
+     "description": "access_points info",
+     "items": {
+      "$ref": "#/components/schemas/ExposuresAssociationsAccessPointsInfo"
+     },
+     "maxItems": 10000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "environments": {
+     "description": "environments info",
+     "items": {
+      "$ref": "#/components/schemas/ExposuresAssociationsEnvInfo"
+     },
+     "maxItems": 10000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "access_points",
+    "applications",
+    "environments",
+    "source_repos"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/Exposures": {
+   "description": "Exposure finding from security scans (SAST/DAST)",
+   "properties": {
+    "id": {
+     "description": "Unique identifier of the exposure finding",
+     "maxLength": 100,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "tool_names": {
+     "description": "Names of security scanning tools that detected this exposure (populated in assessments endpoint only)",
+     "items": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\- ]+$",
+      "type": "string"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "tool_version": {
+     "description": "Version of the security scanning tool (populated in assessments endpoint only)",
+     "maxLength": 1000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "rule_id": {
+     "description": "Unique identifier of the security rule that detected this exposure",
+     "maxLength": 1000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "rule_name": {
+     "description": "Name of the security rule that detected this exposure",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "base64_encoded_rule_name": {
+     "description": "Base64 encoded rule name of the exposure",
+     "maxLength": 200,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.//= ]+$",
+     "type": "string"
+    },
+    "severity": {
+     "description": "Severity level of the exposure (e.g., HIGH, MEDIUM, LOW)",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "priority": {
+     "description": "Priority assigned to the exposure for remediation",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\- ]+$",
+     "type": "string"
+    },
+    "exposure_object_id": {
+     "description": "Identifier of the object where the exposure was found",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "exposure_object_attr1": {
+     "description": "Additional attribute 1 of the exposure object (populated in assessments endpoint only)",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "exposure_object_attr2": {
+     "description": "Additional attribute 2 of the exposure object (populated in assessments endpoint only)",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "exposure_object_attr3": {
+     "description": "Additional attribute 3 of the exposure object (populated in assessments endpoint only)",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "exposure_path": {
+     "description": "File path or location where the exposure was detected",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^\\/[a-zA-Z0-9\\-\\/]+$",
+     "type": "string"
+    },
+    "description": {
+     "description": "Detailed description of the exposure",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ .]+$",
+     "type": "string"
+    },
+    "count": {
+     "description": "Count of exposure occurrences (populated in assessments endpoint only)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "solution": {
+     "description": "Recommended solution or remediation steps for the exposure",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "cwe_id": {
+     "description": "Common Weakness Enumeration (CWE) identifier (populated in assessments endpoint only)",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "wasc_id": {
+     "description": "Web Application Security Consortium (WASC) identifier (populated in assessments endpoint only)",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "status": {
+     "description": "Current status of the exposure finding",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "other_info": {
+     "description": "Additional information about the exposure",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "additional_data": {
+     "description": "Additional metadata about the exposure in JSON format",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\/\\-_:.[\\]\\{\\}\"\", ]+$",
+     "type": "string"
+    },
+    "score": {
+     "description": "Numerical score representing the severity or risk of the exposure",
+     "format": "float",
+     "type": "number"
+    },
+    "scan_type": {
+     "description": "Type of security scan that detected the exposure (e.g., static_code_scan, dynamic_scan)",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "latest_deferred_date": {
+     "description": "Latest date when the exposure was deferred (Unix epoch, populated in assessments endpoint only)",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "age": {
+     "description": "Number of days since the exposure was first detected",
+     "format": "int32",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "occurrence_count": {
+     "description": "Number of times this exposure has been detected",
+     "format": "int32",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "exposure_type": {
+     "description": "Category or type of the exposure",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "last_updated_by": {
+     "description": "User who last updated the exposure record",
+     "maxLength": 1000,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "created_on": {
+     "description": "Timestamp when the exposure was first created (Unix epoch)",
+     "format": "int64",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_on": {
+     "description": "Timestamp when the exposure was last modified (Unix epoch)",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "is_archived": {
+     "description": "Indicates whether the exposure has been archived",
+     "type": "boolean"
+    },
+    "assessment_status": {
+     "description": "Status of the exposure assessment (e.g., Open, Closed)",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "assessment_id": {
+     "description": "Unique identifier of the assessment associated with this exposure",
+     "maxLength": 100,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "auth_user_role": {
+     "description": "Role of the authenticated user viewing this exposure",
+     "maxLength": 10000,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "associations": {
+     "$ref": "#/components/schemas/ExposureAssociationsDetails"
+    },
+    "issues": {
+     "description": "Array of issues or tickets associated with this exposure",
+     "items": {
+      "$ref": "#/components/schemas/CoreIssue"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "total_findings": {
+     "description": "Total findings count for this exposure rule",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "total_assessments": {
+     "description": "Total assessments count for this exposure rule",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "priority_1_findings": {
+     "description": "Priority 1 findings count",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "priority_2_findings": {
+     "description": "Priority 2 findings count",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "priority_3_findings": {
+     "description": "Priority 3 findings count",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "deprioritized_findings": {
+     "description": "Deprioritized findings count",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "open_tickets": {
+     "description": "Open tickets count for this exposure rule",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "highest_finding_priority": {
+     "description": "Highest priority among all findings for this exposure rule",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "latest_finding_scan_date": {
+     "description": "Scan date of the latest finding (Unix epoch)",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "public_access_point_count": {
+     "description": "Count of impacted public access points",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "with_solution": {
+     "description": "Count of exposures with available solutions",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "risk_score": {
+     "description": "Calculated risk score for the exposure based on multiple factors",
+     "format": "double",
+     "type": "number"
+    },
+    "associations_info": {
+     "$ref": "#/components/schemas/ExposureAssociationsDetailsInfo"
+    }
+   },
+   "required": [
+    "issues",
+    "tool_names"
+   ],
+   "title": "exposure",
+   "type": "object"
+  },
+  "#/components/schemas/ExposuresAssociationsAccessPointsInfo": {
+   "description": "Exposure Association access points details",
+   "properties": {
+    "id": {
+     "description": "the id of the access point",
+     "maxLength": 100,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "the name of the access point",
+     "maxLength": 100,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-:]+$",
+     "type": "string"
+    },
+    "url": {
+     "description": "the url of the access point",
+     "maxLength": 500,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-.//:]+$",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/ExposuresAssociationsAppInfo": {
+   "description": "Exposure Association Application details",
+   "properties": {
+    "id": {
+     "description": "the id of the application",
+     "maxLength": 100,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "the name of the application",
+     "maxLength": 100,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "version": {
+     "description": "the version of the apllication",
+     "maxLength": 100,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-.]+$",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/ExposuresAssociationsEnvInfo": {
+   "description": "Exposure Association environment details",
+   "properties": {
+    "id": {
+     "description": "the id of the environment",
+     "maxLength": 100,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "the name of the environment",
+     "maxLength": 100,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/ExposuresAssociationsSourceRepoInfo": {
+   "description": "Exposure Association Source repo details",
+   "properties": {
+    "id": {
+     "description": "the id of the source repo",
+     "maxLength": 100,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "the name of the source repo",
+     "maxLength": 100,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "repo_url": {
+     "description": "the url of the source repo",
+     "maxLength": 100,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-:/.]+$",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/ExposuresCollection": {
+   "description": "list of all exposures",
+   "properties": {
+    "pagination": {
+     "$ref": "#/components/schemas/CorePagination"
+    },
+    "exposures": {
+     "description": "secrets list",
+     "items": {
+      "$ref": "#/components/schemas/Exposures"
+     },
+     "maxItems": 10000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "exposures"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/GenericObject": {
+   "additionalProperties": {
+    "maxLength": 128,
+    "minLength": 1,
+    "pattern": "^[a-zA-Z0-9\\-_? ]+$",
+    "type": "string"
+   },
+   "description": "Generic object response",
+   "type": "object"
+  },
+  "#/components/schemas/GraderPaginationResponse": {
+   "type": "object",
+   "properties": {
+    "total_count": {
+     "type": "integer",
+     "description": "Total number of items available."
+    },
+    "total_pages": {
+     "type": "integer",
+     "description": "Total number of pages"
+    },
+    "page_size": {
+     "type": "integer",
+     "description": "Number of items per page."
+    },
+    "page_number": {
+     "type": "integer",
+     "description": "current page"
+    }
+   }
+  },
+  "#/components/schemas/HistoryDetails": {
+   "description": "history body",
+   "properties": {
+    "updated_by": {
+     "description": "last updated by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "comment": {
+     "description": "comments",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "timestamp": {
+     "description": "timestamp",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "state": {
+     "description": "state",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "deferred_date": {
+     "description": "deferred date",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/InfrastructureSearchResponse": {
+   "description": "Response of infrastructure search",
+   "properties": {
+    "pagination": {
+     "$ref": "#/components/schemas/IngestionPagination"
+    },
+    "components": {
+     "description": "List of infrastructure components",
+     "items": {
+      "$ref": "#/components/schemas/Components"
+     },
+     "maxItems": 10000000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "components"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/IngestionPagination": {
+   "description": "Pagination details",
+   "properties": {
+    "total_records": {
+     "description": "Total number of records matching the filter criteria",
+     "maximum": 1000000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "total_pages": {
+     "description": "Total number of pages",
+     "maximum": 1000,
+     "minimum": 1,
+     "type": "integer"
+    },
+    "current_page": {
+     "description": "Current page number",
+     "maximum": 1000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "page_size": {
+     "description": "Number of records per page",
+     "maximum": 1000,
+     "minimum": 0,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "current_page",
+    "page_size",
+    "total_pages",
+    "total_records"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/IssueLink": {
+   "description": "issue link",
+   "properties": {
+    "issue_id": {
+     "description": "Issue Id",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "system": {
+     "description": "system",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "url": {
+     "description": "url",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.://]+$",
+     "type": "string"
+    },
+    "labels": {
+     "description": "Array of labels",
+     "items": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-_]+$",
+      "type": "string"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "system_status": {
+     "description": "System Status",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "assignees": {
+     "description": "Array of Assignees",
+     "items": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+      "type": "string"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "has_issue_updated": {
+     "description": "Represents if the issue is updated",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "assignees",
+    "labels"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/PaginatedPostureResponse": {
+   "type": "object",
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/PostureResponse"
+     }
+    },
+    "pagination": {
+     "$ref": "#/components/schemas/GraderPaginationResponse"
+    }
+   }
+  },
+  "#/components/schemas/Posture": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "comments": {
+     "type": "string"
+    },
+    "profile_name": {
+     "type": "string"
+    },
+    "target_type": {
+     "type": "string"
+    },
+    "target_name": {
+     "type": "string"
+    },
+    "assessment_period": {
+     "description": "- Valid assessment periods are \"minute\", \"hour\", \"day\", \"week\", \"month\", \"quarter\", \"latest\", \"5 minute\", \"5 day\" etc.\n- All the periods are based on UTC\n  - Minute - A one-minute period from the top of a minute to the end of a minute, for example from 1:01 PM to 1:02 PM\n  - Hour - A one-hour period from the top of an hour to the end of an hour, for example from 1:00 PM to 2:00 PM\n  - Day - A 24-hour period starting at 12:00 AM (midnight) of one day and ending at 12:00 AM (midnight) of the following day\n  - Week - A 7-day period starting at 12:00AM(midnight) of Monday and ending at 12:00AM(midnight) of following Monday\n  - Month - A one-month period starting at 12:00 AM (midnight) of the first day of the month and ending at 12:00 AM (midnight) of the day of the following month\n  - Quarter - A three-month period starting at 12:00 AM (midnight) of the first day of January, April, July, or October and ending at 12:00 AM (midnight) of the first day of the first month of the following quarter\n  - Latest - The time period from the first recorded timestamp to latest\n  - 2 Hour - A two-hour period from the top of an hour to the end of the next hour, for example from 1:00 PM to 3:00 PM\n  - 3 Day - A 3 day period starting at 12:00 AM (midnight) of one day and ending at 12:00 AM (midnight) of the third day (2 May to 4 May)\n- Similarly it works for all other assessment periods\n- For 'latest', each request will create a new assessment using the latest metric values available in the entire timeframe.\n"
+    }
+   },
+   "required": [
+    "name",
+    "profile_name",
+    "target_name",
+    "target_type"
+   ]
+  },
+  "#/components/schemas/PostureRecord": {
+   "type": "object",
+   "properties": {
+    "app_release_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "env_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "app_deployment_id": {
+     "type": "string",
+     "format": "uuid"
+    },
+    "app_deployment_name": {
+     "type": "string"
+    },
+    "is_sample": {
+     "type": "boolean"
+    },
+    "creation_ts": {
+     "type": "string",
+     "format": "date-time",
+     "description": "Time when Posture was created, set to the current time.",
+     "readOnly": true
+    },
+    "created_by": {
+     "type": "string",
+     "description": "User who created the Posture."
+    },
+    "last_assessed_on": {
+     "type": "string",
+     "format": "date-time",
+     "description": "Time when last assessment was done.",
+     "readOnly": true
+    },
+    "last_assessed_score": {
+     "type": "number",
+     "description": "Score for last assessment"
+    },
+    "score_delta": {
+     "type": "number",
+     "description": "Delta score from previous assessment (current score - previous score)."
+    },
+    "expected_score": {
+     "type": "number",
+     "description": "Target score for the assessment"
+    },
+    "best_score": {
+     "type": "number",
+     "description": "Best score out of all assessments"
+    },
+    "worst_score": {
+     "type": "number",
+     "description": "Worst score out of all assessments"
+    },
+    "average_score": {
+     "type": "number",
+     "description": "Average score of all assessments"
+    },
+    "last_assessed_recommendations": {
+     "type": "string",
+     "description": "Recommendations based on latest assessment"
+    },
+    "last_assessed_risk": {
+     "type": "string",
+     "description": "Risk of the latest completed assessments"
+    },
+    "last_assessed_cost": {
+     "type": "number",
+     "description": "Cost of the latest completed assessments"
+    }
+   }
+  },
+  "#/components/schemas/PostureResponse": {
+   "allOf": [
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "app_release_version": {
+       "type": "string"
+      },
+      "app_name": {
+       "type": "string"
+      },
+      "auth_user_role": {
+       "type": "string"
+      },
+      "env_name": {
+       "type": "string"
+      },
+      "is_primary": {
+       "type": "boolean",
+       "description": "Indicates if this posture is the primary posture for the application deployment",
+       "readOnly": true
+      }
+     }
+    },
+    {
+     "$ref": "#/components/schemas/Posture"
+    },
+    {
+     "$ref": "#/components/schemas/PostureRecord"
+    }
+   ]
+  },
+  "#/components/schemas/PropertyDetail": {
+   "description": "Key value object",
+   "properties": {
+    "name": {
+     "description": "Key of the property",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "value": {
+     "description": "Value of the property",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_:.\\/ ]+$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/Release": {
+   "description": "Application release association list",
+   "properties": {
+    "id": {
+     "description": "Association id",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "version": {
+     "description": "Release version",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/RepositoryAssociations": {
+   "description": "List of associations of a repository",
+   "properties": {
+    "build_artifacts": {
+     "description": "associated build artifacts",
+     "items": {
+      "$ref": "#/components/schemas/AssociationID"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "build_artifacts"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/RepositoryScoreData": {
+   "description": "Repository-level score data",
+   "properties": {
+    "repo_id": {
+     "description": "UUID of the repository",
+     "format": "uuid",
+     "type": "string"
+    },
+    "repo_name": {
+     "description": "Name of the repository",
+     "maxLength": 255,
+     "minLength": 1,
+     "type": "string"
+    },
+    "scores": {
+     "$ref": "#/components/schemas/RepositoryScores"
+    }
+   },
+   "required": [
+    "repo_id",
+    "repo_name",
+    "scores"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/RepositoryScores": {
+   "description": "Repository-level scores across multiple domains",
+   "properties": {
+    "developer_risk_score": {
+     "description": "Repository developer risk score (0-100)",
+     "format": "float",
+     "maximum": 100,
+     "minimum": 0,
+     "nullable": true,
+     "type": "number"
+    },
+    "vulnerability_risk_score": {
+     "description": "Repository vulnerability risk score (0-100)",
+     "format": "float",
+     "maximum": 100,
+     "minimum": 0,
+     "nullable": true,
+     "type": "number"
+    },
+    "exposure_risk_score": {
+     "description": "Repository exposure risk score (0-100)",
+     "format": "float",
+     "maximum": 100,
+     "minimum": 0,
+     "nullable": true,
+     "type": "number"
+    },
+    "package_risk_score": {
+     "description": "Repository package risk score (0-100)",
+     "format": "float",
+     "maximum": 100,
+     "minimum": 0,
+     "nullable": true,
+     "type": "number"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/ResourceNamespace": {
+   "properties": {
+    "namespace": {
+     "description": "Name of the Kubernetes namespace",
+     "maxLength": 256,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-]+$",
+     "type": "string"
+    },
+    "labels": {
+     "description": "List of labels associated with the namespace",
+     "items": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-_]+$",
+      "type": "string"
+     },
+     "maxItems": 100,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "labels"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/Runtime": {
+   "description": "Runtime body",
+   "properties": {
+    "id": {
+     "description": "ID for the Runtime.",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of the Runtime",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "type": {
+     "description": "Type of the Runtime",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "sub_type": {
+     "description": "Sub Type of the Runtime",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "provider": {
+     "description": "Provider of the Runtime",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "reference_id": {
+     "description": "Reference_id of the Runtime",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.://*]+$",
+     "type": "string"
+    },
+    "link2lz": {
+     "description": "link2lz of the Runtime",
+     "maxLength": 256,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.//]+$",
+     "type": "string"
+    },
+    "tags": {
+     "description": "tags of Runtime",
+     "maxLength": 256,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "namespace": {
+     "description": "Namespace of the Runtime",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "api_server": {
+     "description": "Api server of the Runtime",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.://]+$",
+     "type": "string"
+    },
+    "ipv4_address": {
+     "description": "ipv4 address the Runtime",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "ipv6_address": {
+     "description": "ipv6 address of the Runtime",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "is_archived": {
+     "description": "Archived or not",
+     "type": "boolean"
+    },
+    "additional_data": {
+     "description": "additional data of runtimes",
+     "maxLength": 10000,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\/\\-_:.[\\]\\{\\}\"\", ]+$",
+     "type": "string"
+    },
+    "last_updated_on": {
+     "description": "last modified date",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_by": {
+     "description": "Runtime last updated by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "bomref": {
+     "description": "bomref",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_:]+$",
+     "type": "string"
+    },
+    "metadata": {
+     "description": "metadata of runtimes",
+     "maxLength": 10000,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\/\\-_:.[\\]\\{\\}\"\", ]+$",
+     "type": "string"
+    },
+    "namespaces": {
+     "description": "List of namespaces in the runtime component",
+     "items": {
+      "$ref": "#/components/schemas/ResourceNamespace"
+     },
+     "maxItems": 100,
+     "minItems": 0,
+     "type": "array"
+    },
+    "associations": {
+     "$ref": "#/components/schemas/EnvironmentAssociation"
+    }
+   },
+   "required": [
+    "last_updated_by",
+    "name",
+    "namespaces"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/RuntimeBuildArtifacts": {
+   "description": "get associated images and namespace resources",
+   "properties": {
+    "id": {
+     "description": "Image Id",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of the image",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.//]+$",
+     "type": "string"
+    },
+    "image_tag": {
+     "description": "image tag",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "digest": {
+     "description": "image digest",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "cyclonedx_link": {
+     "description": "image cyclonedx_link",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "type": {
+     "description": "type of the artfact",
+     "enum": [
+      "image",
+      "library"
+     ],
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "version": {
+     "description": "version of library",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "purl": {
+     "description": "purl of library",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "file_name": {
+     "description": "filename of library",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "url": {
+     "description": "url of library",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "scope": {
+     "description": "scope of library",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "tags": {
+     "description": "Tags of the image",
+     "items": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-_]+$",
+      "type": "string"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "data_impact_risk": {
+     "description": "data impact risk of image",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_on": {
+     "description": "image last updated time",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_by": {
+     "description": "image was Last updated by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "uri": {
+     "description": "URI of the image",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_:/@.]+$",
+     "type": "string"
+    },
+    "bom_ref": {
+     "description": "bom reference link",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.://]+$",
+     "type": "string"
+    },
+    "namespace": {
+     "description": "associated namespace",
+     "items": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-_]+$",
+      "type": "string"
+     },
+     "maxItems": 10000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "namespace",
+    "tags",
+    "type"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/ScoresResponse": {
+   "description": "Scores response containing application and repository scores across multiple domains",
+   "properties": {
+    "application_releases_id": {
+     "description": "UUID for the specific application release",
+     "format": "uuid",
+     "type": "string"
+    },
+    "scores": {
+     "$ref": "#/components/schemas/ApplicationScores"
+    },
+    "repos": {
+     "description": "Array of repository score data",
+     "items": {
+      "$ref": "#/components/schemas/RepositoryScoreData"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "repos"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/SourceRepo": {
+   "description": "repository body",
+   "properties": {
+    "id": {
+     "description": "Repository ID",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "repo_url": {
+     "description": "Repository URL",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.://]+$",
+     "type": "string"
+    },
+    "base64_encoded_repo_url": {
+     "description": "base64 Repository URL",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.://]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of the repository",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "commit_sha": {
+     "description": "commit_sha",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "branch": {
+     "description": "branch of repository",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "cyclonedx_link": {
+     "description": "cyclonedx_link of repository",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.://]+$",
+     "type": "string"
+    },
+    "tags": {
+     "description": "Tags of the repository",
+     "items": {
+      "$ref": "#/components/schemas/TagsPrototype"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "last_updated_on": {
+     "description": "repository last updated time",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_by": {
+     "description": "Repository was Last updated by",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "created_on": {
+     "description": "repository created time",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "associations": {
+     "$ref": "#/components/schemas/RepositoryAssociations"
+    }
+   },
+   "required": [
+    "id",
+    "last_updated_by",
+    "last_updated_on",
+    "name",
+    "repo_url",
+    "tags"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/TagsPrototype": {
+   "description": "Tags prototype definition",
+   "properties": {
+    "name": {
+     "description": "Name of the tag (used as primary key)",
+     "maxLength": 255,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "color": {
+     "description": "Color of the tag in hexadecimal format",
+     "maxLength": 255,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_# ]+$",
+     "type": "string"
+    },
+    "description": {
+     "description": "Description of the tag",
+     "maxLength": 255,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "color",
+    "name"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/TargetComponentMetadata": {
+   "description": "Target Component Metadata",
+   "properties": {
+    "os": {
+     "description": "OS Target Component Metadata",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "image": {
+     "description": "Image Target Component Metadata",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "kubernetes": {
+     "description": "K8s Target Component Metadata",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "repository": {
+     "description": "Repository Target Component Metadata",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "webserver": {
+     "description": "Webserver Target Component Metadata",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "vios": {
+     "description": "VIOS Target Component Metadata",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "fw": {
+     "description": "FW Target Component Metadata",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "hmc": {
+     "description": "HMC Target Component Metadata",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "io": {
+     "description": "IO Target Component Metadata",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "aix": {
+     "description": "AIX Target Component Metadata",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "redhat": {
+     "description": "RHEL Target Component Metadata",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "sles": {
+     "description": "SLES Target Component Metadata",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "ibmi": {
+     "description": "SLES Target Component Metadata",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "repo_name": {
+     "description": "Repository name",
+     "maxLength": 255,
+     "minLength": 0,
+     "nullable": true,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "repo_branch": {
+     "description": "Repository branch",
+     "maxLength": 255,
+     "minLength": 0,
+     "nullable": true,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "image_name": {
+     "description": "Image name",
+     "maxLength": 255,
+     "minLength": 0,
+     "nullable": true,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "image_tag": {
+     "description": "Image tag",
+     "maxLength": 255,
+     "minLength": 0,
+     "nullable": true,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "type": {
+     "description": "Image tag",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "asg": {
+     "description": "ASG Target Component Metadata",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "commit_sha": {
+     "description": "Repository commit_sha",
+     "maxLength": 255,
+     "minLength": 0,
+     "nullable": true,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "image_digest": {
+     "description": "Image digest",
+     "maxLength": 255,
+     "minLength": 0,
+     "nullable": true,
+     "pattern": "^.*$",
+     "type": "string"
+    },
+    "database": {
+     "description": "Database target component metadata",
+     "maxLength": 255,
+     "minLength": 0,
+     "pattern": "^.*$",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/Units": {
+   "description": "Units scheme definition",
+   "properties": {
+    "id": {
+     "description": "ID of the Unit",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of the Unit",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "phone": {
+     "description": "Phone number of the business",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_+]+$",
+     "type": "string"
+    },
+    "email": {
+     "description": "Email of the business",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.@]+$",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/VulnerabilitiesCveHighlightSummary": {
+   "description": "Vulnerability CVE highlights definition. The fields returned depend on the query parameters used:\n\n**Default (no parameters):**\n- total_unique, total_findings, priority_1, with_exceptions_requested, with_unassessed_findings, with_open_tickets\n\n**dimension=developer:**\n- total_unique, priority_1, priority_2, priority_3, deprioritized, prioritized_findings\n\n**dimension=container_security:**\n- total_unique, priority_1, priority_2, priority_3, deprioritized, total_impacted_applications\n\n**level=cves:**\n- total_unique_cves, total_findings\n\n**level=scans:**\n- total_app_cves, total_host_cves\n\n**level=findings:**\n- open_findings, exception_requested_findings, with_open_tickets\n",
+   "properties": {
+    "total_unique": {
+     "description": "Total unique CVEs (returned by: default, dimension=developer, dimension=container_security)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "total_findings": {
+     "description": "Total findings (returned by: default, level=cves)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "total_impacted_applications": {
+     "description": "Number of total impacted applications (returned by: dimension=container_security)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "priority_1": {
+     "description": "Count of priority 1 CVEs (returned by: default, dimension=developer, dimension=container_security)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "priority_2": {
+     "description": "Count of priority 2 CVEs (returned by: dimension=developer, dimension=container_security)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "priority_3": {
+     "description": "Count of priority 3 CVEs (returned by: dimension=developer, dimension=container_security)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "deprioritized": {
+     "description": "Count of deprioritized CVEs (returned by: dimension=developer, dimension=container_security)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "prioritized_findings": {
+     "description": "Prioritized findings - sum of priority 1, 2, and 3 (returned by: dimension=developer)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "with_exceptions_requested": {
+     "description": "Count of CVEs with exceptions requested (returned by: default)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "with_unassessed_findings": {
+     "description": "Count of CVEs with unassessed findings (returned by: default)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "with_open_tickets": {
+     "description": "Count of CVEs with open tickets (returned by: default, level=findings)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "total_unique_cves": {
+     "description": "Total unique CVEs (returned by: level=cves)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "total_app_cves": {
+     "description": "Total application CVEs from image and source repo scans (returned by: level=scans)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "total_host_cves": {
+     "description": "Total host CVEs from host scans (returned by: level=scans)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "open_findings": {
+     "description": "Open findings count (returned by: level=findings)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "exception_requested_findings": {
+     "description": "Exception requested findings count (returned by: level=findings)",
+     "format": "int32",
+     "maximum": 10000,
+     "minimum": 0,
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/Vulnerability": {
+   "description": "Vulnerability Definition",
+   "properties": {
+    "cve": {
+     "description": "CVE",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "cvss": {
+     "description": "cvss Score",
+     "format": "float",
+     "type": "number"
+    },
+    "highest_finding_risk_score": {
+     "description": "x_force_threat_score of cve",
+     "format": "float",
+     "maximum": 10,
+     "minimum": 0,
+     "type": "number"
+    },
+    "custom_score": {
+     "description": "custom score",
+     "format": "float",
+     "type": "number"
+    },
+    "has_unassessed_findings": {
+     "description": "has unassessed findings",
+     "type": "boolean"
+    },
+    "unassessed_findings": {
+     "description": "unassessed findings",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "has_exceptions_requested": {
+     "description": "has exceptions requested",
+     "type": "boolean"
+    },
+    "exceptions_requested_count": {
+     "description": "exception requested status",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "total_findings": {
+     "description": "total findings count",
+     "format": "int64",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "impacted_applications": {
+     "description": "Total impacted applications per CVE",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "impacted_environments": {
+     "description": "Total impacted environments per CVE",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "priority_1_findings": {
+     "description": "priority_1 findings count",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "priority_2_findings": {
+     "description": "priority_2 findings count",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "priority_3_findings": {
+     "description": "priority_3 findings count",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "deprioritized_findings": {
+     "description": "deprioritized findings count",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "has_open_tickets": {
+     "description": "has exceptions requested",
+     "type": "boolean"
+    },
+    "open_tickets": {
+     "description": "open tickets count of cve",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "highest_finding_priority": {
+     "description": "priority",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "severity": {
+     "description": "severity of cve",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "package_name": {
+     "description": "package_name of cve ",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "package_version": {
+     "description": "package version of cve ",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "package_type": {
+     "description": "package_type of cve",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "description": {
+     "description": "Vulnerability description",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_., ]+$",
+     "type": "string"
+    },
+    "vector": {
+     "description": "vector of CVE",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.://]+$",
+     "type": "string"
+    },
+    "component_id": {
+     "description": "Id of the component",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "component_type": {
+     "description": "Type of component",
+     "enum": [
+      "image",
+      "source_repo"
+     ],
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "vulnerability_findings_id": {
+     "description": "vulnerability findings id",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "state": {
+     "description": "state of the assessment",
+     "enum": [
+      "unassessed",
+      "assessment_in_progress",
+      "false_positive",
+      "exception_requested",
+      "exception_approved",
+      "mitigation_in_progress",
+      "mitigated"
+     ],
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "comment": {
+     "description": "comment given to cve assessment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "wx_details": {
+     "description": "watsonx details",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "wx_recommendation": {
+     "description": "WatsonX recomendation",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "aliases": {
+     "description": "Aliases of the cve",
+     "items": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^.*$",
+      "type": "string"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "related_cves": {
+     "description": "Related cves of the cve",
+     "items": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^.*$",
+      "type": "string"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "osv_response_message": {
+     "description": "Osv database response message",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "findings": {
+     "description": "Get list of vulnerability findings",
+     "items": {
+      "$ref": "#/components/schemas/VulnerabilityAssociationComponent"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "application_count": {
+     "description": "Impacted application count",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "access_point_count": {
+     "description": "Impacted access points count",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "exceptions_requested": {
+     "description": "exceptions requested count",
+     "format": "int32",
+     "maximum": 100000,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "ai_details": {
+     "description": "watsonx ai_details",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "ai_status": {
+     "description": "WatsonX ai_status",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "exploitability_factor": {
+     "description": "exploitability factor",
+     "format": "float",
+     "type": "number"
+    },
+    "associations": {
+     "$ref": "#/components/schemas/VulnerabilityAssociations"
+    }
+   },
+   "required": [
+    "aliases",
+    "component_type",
+    "custom_score",
+    "cve",
+    "cvss",
+    "deprioritized_findings",
+    "exceptions_requested",
+    "findings",
+    "has_exceptions_requested",
+    "has_open_tickets",
+    "has_unassessed_findings",
+    "highest_finding_priority",
+    "highest_finding_risk_score",
+    "impacted_applications",
+    "impacted_environments",
+    "open_tickets",
+    "osv_response_message",
+    "priority_1_findings",
+    "priority_2_findings",
+    "priority_3_findings",
+    "related_cves",
+    "state",
+    "total_findings",
+    "unassessed_findings",
+    "wx_details",
+    "wx_recommendation"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/VulnerabilityAssociationComponent": {
+   "description": "Get all vulnerability findings data",
+   "properties": {
+    "id": {
+     "description": "Vulnerability findings ID ",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "source_entity_id": {
+     "description": "Source entity Id",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "source_entity_name": {
+     "description": "Source entity Name",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_./]+$",
+     "type": "string"
+    },
+    "source_entity_type": {
+     "description": "Source entity Type",
+     "enum": [
+      "image",
+      "library",
+      "repository",
+      "resource"
+     ],
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "source_entity_attribute_1": {
+     "description": "Source entity version (digest/commit_sha/resource_reference_id)",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_./]+$",
+     "type": "string"
+    },
+    "source_entity_attribute_2": {
+     "description": "Source entity attribute (tag/branch)",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_./]+$",
+     "type": "string"
+    },
+    "risk_score": {
+     "description": "asessment risk score",
+     "format": "float",
+     "maximum": 10,
+     "minimum": 0,
+     "type": "number"
+    },
+    "custom_score": {
+     "description": "custom score",
+     "format": "float",
+     "type": "number"
+    },
+    "environmental_score": {
+     "description": "environmental score",
+     "format": "float",
+     "type": "number"
+    },
+    "age": {
+     "description": "age of the finding",
+     "format": "int32",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "occurrence_count": {
+     "description": "occurrence count of the finding",
+     "format": "int32",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "priority": {
+     "description": "priority",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "recommendation": {
+     "description": "recommendation on assessment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "fix_by": {
+     "description": "Fix by date of the finding",
+     "format": "int32",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "fixed_on": {
+     "description": "Fixed date of finding",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "package_type": {
+     "description": "package_type of cve",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "package_name": {
+     "description": "package_name of cve ",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "package_version": {
+     "description": "Package version",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "package_path": {
+     "description": "Package path",
+     "maxLength": 256,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.//]+$",
+     "type": "string"
+    },
+    "application_id": {
+     "description": "Application Id",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "application_name": {
+     "description": "Application name",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "application_version": {
+     "description": "Application release version",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "fixed_version": {
+     "description": "Fixed version",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "has_fix": {
+     "description": "Has fix or not",
+     "type": "boolean"
+    },
+    "issues": {
+     "description": "Array of issues",
+     "items": {
+      "$ref": "#/components/schemas/CoreIssue"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "assessment_custom_details": {
+     "$ref": "#/components/schemas/AssessmentCustomDetails"
+    },
+    "issue_opened_on": {
+     "description": "time of the issue creation ",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "issue_status": {
+     "description": "status of the assessment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "assessment_state": {
+     "description": "status of the assessment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "assessment_id": {
+     "description": "Assessment id",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "last_updated_on": {
+     "description": "workspace component last updated time",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_by": {
+     "description": "Last updated user of workspace component",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "auth_user_role": {
+     "description": "user role for the associated application",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_ ]+$",
+     "type": "string"
+    },
+    "comment": {
+     "description": "comment related the vulnerability",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "history": {
+     "description": "History of the vulnerability",
+     "items": {
+      "$ref": "#/components/schemas/HistoryDetails"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "package_id": {
+     "description": "Unique ID of the software package",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "scan_systems": {
+     "description": "scan systems",
+     "items": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-_]+$",
+      "type": "string"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "resource_reference_id": {
+     "description": "resource reference id",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.,]+$",
+     "type": "string"
+    },
+    "resource_name": {
+     "description": "name of the resource",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "resource_type": {
+     "description": "type of the resource",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "latest_deferred_date": {
+     "description": "latest deferred date",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "scan_type": {
+     "description": "scan type",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "environment_id": {
+     "deprecated": true,
+     "description": "environment id (deprecated - use environments array)",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "environment_name": {
+     "deprecated": true,
+     "description": "environment name (deprecated - use environments array)",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "environments": {
+     "description": "List of environments where this finding exists",
+     "items": {
+      "$ref": "#/components/schemas/VulnerabilityEnvironment"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "age",
+    "auth_user_role",
+    "fixed_version",
+    "has_fix",
+    "history",
+    "issues",
+    "scan_systems",
+    "source_entity_id",
+    "source_entity_type"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/VulnerabilityAssociations": {
+   "description": "List of associations of a vulnerability",
+   "properties": {
+    "build_artifacts": {
+     "description": "associated build artifacts",
+     "items": {
+      "$ref": "#/components/schemas/AssociatedBuildArtifacts"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "build_artifacts"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/VulnerabilityCollection": {
+   "description": "Get all vulnerabilities",
+   "properties": {
+    "pagination": {
+     "$ref": "#/components/schemas/CorePagination"
+    },
+    "cves": {
+     "description": "Get list of vulnerabilities.",
+     "items": {
+      "$ref": "#/components/schemas/Vulnerability"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "cves"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/VulnerabilityEnvironment": {
+   "description": "Environment information for vulnerability findings",
+   "properties": {
+    "environment_id": {
+     "description": "Environment ID",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "environment_name": {
+     "description": "Environment name",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/VulnerabilityFinding": {
+   "description": "Vulnerability Finding Definition",
+   "properties": {
+    "id": {
+     "description": "CVE findings id",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "cve": {
+     "description": "CVE",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "cvss_score": {
+     "description": "cvss score",
+     "format": "float",
+     "type": "number"
+    },
+    "priority": {
+     "description": "priority",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "risk_score": {
+     "description": "x_force_threat_score of cve",
+     "format": "float",
+     "maximum": 10,
+     "minimum": 0,
+     "type": "number"
+    },
+    "custom_score": {
+     "description": "custom score",
+     "format": "float",
+     "maximum": 10,
+     "minimum": 0,
+     "type": "number"
+    },
+    "occurrence_count": {
+     "description": "occurrence count of the finding",
+     "format": "int32",
+     "maximum": 2147483647,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "package_type": {
+     "description": "Package type",
+     "maxLength": 256,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_./]+$",
+     "type": "string"
+    },
+    "package_name": {
+     "description": "Package name",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_./@]+$",
+     "type": "string"
+    },
+    "package_path": {
+     "description": "Package path",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_./:@\\\\\\ ]+$",
+     "type": "string"
+    },
+    "package_version": {
+     "description": "Package version",
+     "maxLength": 256,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "scan_object_id": {
+     "description": "Scan object ID (e.g., image name)",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_./:@]+$",
+     "type": "string"
+    },
+    "scan_object_attr1": {
+     "description": "Scan object attribute 1 (e.g., image tag)",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_./:@]+$",
+     "type": "string"
+    },
+    "scan_object_attr2": {
+     "description": "Scan object attribute 2 (e.g., image digest)",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.:@]+$",
+     "type": "string"
+    },
+    "scan_object_attr3": {
+     "description": "Scan object attribute 3",
+     "maxLength": 512,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_./:@]+$",
+     "type": "string"
+    },
+    "scan_type": {
+     "description": "scan type",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "scan_systems": {
+     "description": "Scan systems array",
+     "items": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+      "type": "string"
+     },
+     "maxItems": 100,
+     "minItems": 0,
+     "type": "array"
+    },
+    "application_id": {
+     "description": "Application ID",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "application_release_id": {
+     "description": "Application Release ID",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "application_name": {
+     "description": "Application name",
+     "maxLength": 256,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "version": {
+     "description": "Application or artifact version",
+     "maxLength": 256,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "environment_id": {
+     "description": "Environment ID",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "assessment_id": {
+     "description": "Assessment ID",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "assessment_state": {
+     "description": "Assessment Status",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "auth_user_role": {
+     "description": "Authenticated user role",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "environmental_score": {
+     "description": "Environmental score for the CVE",
+     "format": "float",
+     "maximum": 10,
+     "minimum": 0,
+     "type": "number"
+    },
+    "assessment_custom_details": {
+     "$ref": "#/components/schemas/AssessmentCustomDetails"
+    },
+    "has_fix": {
+     "description": "Whether a fix is available",
+     "type": "boolean"
+    },
+    "issues": {
+     "description": "Array of issues",
+     "items": {
+      "$ref": "#/components/schemas/CoreIssue"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "fixed_version": {
+     "description": "Version with the fix",
+     "maxLength": 256,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.]+$",
+     "type": "string"
+    },
+    "scan_date": {
+     "description": "Scan date (epoch timestamp)",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "created_date": {
+     "description": "Created date (epoch timestamp)",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "updated_date": {
+     "description": "Updated date (epoch timestamp)",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "created_by": {
+     "description": "Created by user",
+     "maxLength": 256,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.@]+$",
+     "type": "string"
+    },
+    "last_updated_by": {
+     "description": "Last updated by user",
+     "maxLength": 256,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.@]+$",
+     "type": "string"
+    },
+    "age": {
+     "description": "Age of the CVE finding in days (calculated as now - created_date)",
+     "format": "int32",
+     "maximum": 36500,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "archived_date": {
+     "description": "Archived date (epoch timestamp)",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "is_archived": {
+     "description": "Is archived flag",
+     "type": "boolean"
+    },
+    "history": {
+     "description": "History of the vulnerability finding",
+     "items": {
+      "$ref": "#/components/schemas/VulnerabilityFindingHistory"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "cve",
+    "cvss_score",
+    "fixed_version",
+    "has_fix",
+    "history",
+    "issues",
+    "priority",
+    "risk_score",
+    "scan_systems"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/VulnerabilityFindingCollection": {
+   "description": "Get list of CVE findings",
+   "properties": {
+    "pagination": {
+     "$ref": "#/components/schemas/CorePagination"
+    },
+    "cve_findings": {
+     "description": "Get list of vulnerabilities.",
+     "items": {
+      "$ref": "#/components/schemas/VulnerabilityFinding"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    }
+   },
+   "required": [
+    "cve_findings"
+   ],
+   "type": "object"
+  },
+  "#/components/schemas/VulnerabilityFindingHistory": {
+   "description": "History details for vulnerability findings",
+   "properties": {
+    "updated_by": {
+     "description": "User who made the update",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_.@]+$",
+     "type": "string"
+    },
+    "comment": {
+     "description": "Comment about the change",
+     "maxLength": 1024,
+     "minLength": 0,
+     "pattern": "^[a-zA-Z0-9\\-_. ,;:()]+$",
+     "type": "string"
+    },
+    "timestamp": {
+     "description": "Timestamp of the change",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "state": {
+     "description": "State at the time of change",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+     "type": "string"
+    },
+    "deferred_date": {
+     "description": "Deferred date if applicable",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "#/components/schemas/WorkspaceEnvironment": {
+   "description": "environment body",
+   "properties": {
+    "id": {
+     "description": "ID for the environment.",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "name": {
+     "description": "Name of the environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "type": {
+     "description": "Type of the environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "description": {
+     "description": "Org of environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "tags": {
+     "description": "Tags of the environment",
+     "items": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9\\-_]+$",
+      "type": "string"
+     },
+     "maxItems": 1000,
+     "minItems": 0,
+     "type": "array"
+    },
+    "last_updated_on": {
+     "description": "environment last updated time",
+     "format": "int64",
+     "maximum": 9223372036854775807,
+     "minimum": 0,
+     "type": "integer"
+    },
+    "last_updated_by": {
+     "description": "Last updated user of environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "region": {
+     "description": "Region of the Environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "purpose": {
+     "description": "Purpose of the Environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "platform_k8": {
+     "description": "platform_k8 of the Environment",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    },
+    "auth_user_role": {
+     "description": "Role of the auth user for the entity",
+     "maxLength": 128,
+     "minLength": 1,
+     "pattern": "^[a-zA-Z0-9\\-_]+$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "tags"
+   ],
+   "type": "object"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{"type": "evaluate", "utterance": "Compare trace sampling methods at a 30% sampling rate", "sampling_rate": 0.3, "method": null, "service": null, "window_seconds": null}
+{"type": "evaluate", "utterance": "Evaluate all the sampling methods for sampling rate 0.4 and window 60", "sampling_rate": 0.4, "method": null, "service": null, "window_seconds": 60}
+{"type": "evaluate", "utterance": "Which sampling method should I use if I can only keep 20% of traces?", "sampling_rate": 0.2, "method": null, "service": null, "window_seconds": null}
+{"type": "evaluate", "utterance": "How do the sampling strategies compare at 10 percent?", "sampling_rate": 0.1, "method": null, "service": null, "window_seconds": null}
+{"type": "evaluate", "utterance": "Compare sampling methods for the flagd service at 25%", "sampling_rate": 0.25, "method": null, "service": "flagd", "window_seconds": null}
+{"type": "evaluate", "utterance": "Evaluate trace sampling for fraud-detection at a rate of 0.5", "sampling_rate": 0.5, "method": null, "service": "fraud-detection", "window_seconds": null}
+{"type": "evaluate", "utterance": "If we keep half of our traces, which pruning method loses the least?", "sampling_rate": 0.5, "method": null, "service": null, "window_seconds": null}
+{"type": "evaluate", "utterance": "Compare the sampling methods on the last 60 seconds of traces at 30%", "sampling_rate": 0.3, "method": null, "service": null, "window_seconds": 60}
+{"type": "evaluate", "utterance": "Score every sampling method for the accounting service at 15%", "sampling_rate": 0.15, "method": null, "service": "accounting", "window_seconds": null}
+{"type": "evaluate", "utterance": "What is the best way to cut our trace volume down to 40%?", "sampling_rate": 0.4, "method": null, "service": null, "window_seconds": null}
+{"type": "apply", "utterance": "Apply errors first sampling at 10%", "sampling_rate": 0.1, "method": "error_first", "service": null, "window_seconds": null}
+{"type": "apply", "utterance": "Apply random sampling at 0.3", "sampling_rate": 0.3, "method": "random", "service": null, "window_seconds": null}
+{"type": "apply", "utterance": "Use head sampling at 20%", "sampling_rate": 0.2, "method": "random", "service": null, "window_seconds": null}
+{"type": "apply", "utterance": "Prune the traces with tail-based sampling at 25%", "sampling_rate": 0.25, "method": "error_first", "service": null, "window_seconds": null}
+{"type": "apply", "utterance": "Apply latency-based sampling at 30%", "sampling_rate": 0.3, "method": "errors_and_slow", "service": null, "window_seconds": null}
+{"type": "apply", "utterance": "Apply errors and slow first sampling at 40% for the flagd service", "sampling_rate": 0.4, "method": "errors_and_slow", "service": "flagd", "window_seconds": null}
+{"type": "apply", "utterance": "Run every endpoint sampling at 20%", "sampling_rate": 0.2, "method": "every_endpoint", "service": null, "window_seconds": null}
+{"type": "apply", "utterance": "Keep at least one trace per endpoint and sample down to 10%", "sampling_rate": 0.1, "method": "every_endpoint", "service": null, "window_seconds": null}
+{"type": "apply", "utterance": "Apply probabilistic sampling at 50 percent to load-generator", "sampling_rate": 0.5, "method": "random", "service": "load-generator", "window_seconds": null}
+{"type": "apply", "utterance": "Sample the frontend-proxy traces with errors first at 30%", "sampling_rate": 0.3, "method": "error_first", "service": "frontend-proxy", "window_seconds": null}
+{"type": "apply_best", "utterance": "Apply the best sampling method at 30%", "sampling_rate": 0.3, "method": "best", "service": null, "window_seconds": null}
+{"type": "apply_best", "utterance": "Go ahead and apply the recommended sampling at 20%", "sampling_rate": 0.2, "method": "best", "service": null, "window_seconds": null}
+{"type": "apply_best", "utterance": "Use whichever sampling method is best at 10% for fraud-detection", "sampling_rate": 0.1, "method": "best", "service": "fraud-detection", "window_seconds": null}
+{"type": "apply_best", "utterance": "Apply the best pruning policy to keep 40% of traces", "sampling_rate": 0.4, "method": "best", "service": null, "window_seconds": null}
+{"type": "apply_best", "utterance": "Pick the best method at 0.25 and apply it", "sampling_rate": 0.25, "method": "best", "service": null, "window_seconds": null}
+{"type": "cost", "utterance": "get allocation cost for last 24 hours", "sampling_rate": null, "method": null, "service": null, "window_seconds": null}
+{"type": "cost", "utterance": "get cloud cost for last 24 hours", "sampling_rate": null, "method": null, "service": null, "window_seconds": null}
+{"type": "cost", "utterance": "How much did the Kubernetes namespaces cost yesterday?", "sampling_rate": null, "method": null, "service": null, "window_seconds": null}
+{"type": "cost", "utterance": "What is our observability spend this month?", "sampling_rate": null, "method": null, "service": null, "window_seconds": null}
+{"type": "cost", "utterance": "Show the cost of each cluster", "sampling_rate": null, "method": null, "service": null, "window_seconds": null}

@@ -1,0 +1,302 @@
+{
+ "cves": [
+  {
+   "cve": "CVE-2015-5652",
+   "risk_score": 72
+  },
+  {
+   "cve": "CVE-2015-5652",
+   "risk_score": 72
+  },
+  {
+   "cve": "CVE-2015-5652",
+   "risk_score": 72
+  },
+  {
+   "cve": "CVE-2018-1000802",
+   "risk_score": 22
+  },
+  {
+   "cve": "CVE-2019-13404",
+   "risk_score": 23
+  },
+  {
+   "cve": "CVE-2020-2604",
+   "risk_score": 10
+  },
+  {
+   "cve": "CVE-2020-2803",
+   "risk_score": 1
+  },
+  {
+   "cve": "CVE-2020-2803",
+   "risk_score": 1
+  },
+  {
+   "cve": "CVE-2020-2805",
+   "risk_score": 1
+  },
+  {
+   "cve": "CVE-2020-2805",
+   "risk_score": 1
+  },
+  {
+   "cve": "CVE-2020-36518",
+   "risk_score": 1
+  },
+  {
+   "cve": "CVE-2020-36518",
+   "risk_score": 1
+  },
+  {
+   "cve": "CVE-2021-20264",
+   "risk_score": 23
+  },
+  {
+   "cve": "CVE-2021-3918",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2021-3918",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2021-43616",
+   "risk_score": 34
+  },
+  {
+   "cve": "CVE-2021-43616",
+   "risk_score": 34
+  },
+  {
+   "cve": "CVE-2021-46877",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2021-46877",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2022-21476",
+   "risk_score": 1
+  },
+  {
+   "cve": "CVE-2022-21476",
+   "risk_score": 1
+  },
+  {
+   "cve": "CVE-2022-23521",
+   "risk_score": 20
+  },
+  {
+   "cve": "CVE-2022-23539",
+   "risk_score": 4
+  },
+  {
+   "cve": "CVE-2022-23540",
+   "risk_score": 5
+  },
+  {
+   "cve": "CVE-2022-24999",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2022-24999",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2022-2564",
+   "risk_score": 13
+  },
+  {
+   "cve": "CVE-2022-2564",
+   "risk_score": 13
+  },
+  {
+   "cve": "CVE-2022-25883",
+   "risk_score": 3
+  },
+  {
+   "cve": "CVE-2022-25883",
+   "risk_score": 3
+  },
+  {
+   "cve": "CVE-2022-26488",
+   "risk_score": 27
+  },
+  {
+   "cve": "CVE-2022-26488",
+   "risk_score": 27
+  },
+  {
+   "cve": "CVE-2022-34169",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2022-34169",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2022-34169",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2022-3517",
+   "risk_score": 1
+  },
+  {
+   "cve": "CVE-2022-3517",
+   "risk_score": 1
+  },
+  {
+   "cve": "CVE-2022-35255",
+   "risk_score": 3
+  },
+  {
+   "cve": "CVE-2022-38900",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2022-41903",
+   "risk_score": 10
+  },
+  {
+   "cve": "CVE-2022-42003",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2022-42003",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2022-42004",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2022-42004",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2022-47629",
+   "risk_score": 23
+  },
+  {
+   "cve": "CVE-2023-0286",
+   "risk_score": 1
+  },
+  {
+   "cve": "CVE-2023-0286",
+   "risk_score": 1
+  },
+  {
+   "cve": "CVE-2023-24329",
+   "risk_score": 11
+  },
+  {
+   "cve": "CVE-2023-2491",
+   "risk_score": 20
+  },
+  {
+   "cve": "CVE-2023-25652",
+   "risk_score": 10
+  },
+  {
+   "cve": "CVE-2023-26136",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2023-26136",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2023-26136",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2023-28617",
+   "risk_score": 25
+  },
+  {
+   "cve": "CVE-2023-29007",
+   "risk_score": 21
+  },
+  {
+   "cve": "CVE-2023-32002",
+   "risk_score": 3
+  },
+  {
+   "cve": "CVE-2023-32002",
+   "risk_score": 3
+  },
+  {
+   "cve": "CVE-2023-32067",
+   "risk_score": 2
+  },
+  {
+   "cve": "CVE-2023-3696",
+   "risk_score": 14
+  },
+  {
+   "cve": "CVE-2023-3696",
+   "risk_score": 14
+  },
+  {
+   "cve": "CVE-2023-38408",
+   "risk_score": 35
+  },
+  {
+   "cve": "CVE-2023-3899",
+   "risk_score": 20
+  },
+  {
+   "cve": "CVE-2023-39331",
+   "risk_score": 10
+  },
+  {
+   "cve": "CVE-2023-39332",
+   "risk_score": 4
+  },
+  {
+   "cve": "CVE-2023-40217",
+   "risk_score": 8
+  },
+  {
+   "cve": "CVE-2023-44487",
+   "risk_score": 8
+  },
+  {
+   "cve": "CVE-2023-44487",
+   "risk_score": 8
+  },
+  {
+   "cve": "CVE-2023-44487",
+   "risk_score": 8
+  },
+  {
+   "cve": "CVE-2023-4911",
+   "risk_score": 17
+  },
+  {
+   "cve": "CVE-2023-4911",
+   "risk_score": 17
+  },
+  {
+   "cve": "CVE-2023-4911",
+   "risk_score": 17
+  },
+  {
+   "cve": "PRISMA-2023-0067",
+   "risk_score": 4
+  },
+  {
+   "cve": "PRISMA-2023-0067",
+   "risk_score": 4
+  },
+  {
+   "cve": "PRISMA-2023-0067",
+   "risk_score": 4
+  }
+ ],
+ "highest_risk": "CVE-2015-5652",
+ "most_impact": "CVE-2023-40217"
+}

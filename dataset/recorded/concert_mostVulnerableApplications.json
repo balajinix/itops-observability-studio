@@ -1,0 +1,54 @@
+{
+ "applications": [
+  {
+   "id": "295c79d2-7d81-4596-92ae-7b70a91251af",
+   "name": "All Services",
+   "priority_1_findings": null,
+   "priority_2_findings": 30,
+   "priority_3_findings": 340
+  },
+  {
+   "id": "65059c40-d3a2-4c92-89a5-a207fcf5e7cd",
+   "name": "Quote of the Day",
+   "priority_1_findings": null,
+   "priority_2_findings": 30,
+   "priority_3_findings": 340
+  },
+  {
+   "id": "0434d1b9-8fa9-40ed-8101-ad02f3a6610d",
+   "name": "Simple LLM",
+   "priority_1_findings": null,
+   "priority_2_findings": 22,
+   "priority_3_findings": 274
+  },
+  {
+   "id": "0ad775c0-e55c-452c-bd80-6453627d4bf1",
+   "name": "bravoapp",
+   "priority_1_findings": 1,
+   "priority_2_findings": 14,
+   "priority_3_findings": 28
+  },
+  {
+   "id": "cdbaf18e-1519-49fb-959e-05288c9efe05",
+   "name": "virtuosoapp",
+   "priority_1_findings": 3,
+   "priority_2_findings": 3,
+   "priority_3_findings": 11
+  },
+  {
+   "id": "7319035d-1c15-493f-b3a6-2963cfe3939e",
+   "name": "allegroapp",
+   "priority_1_findings": null,
+   "priority_2_findings": null,
+   "priority_3_findings": 16
+  }
+ ],
+ "most_priority_1_findings": {
+  "id": "cdbaf18e-1519-49fb-959e-05288c9efe05",
+  "name": "virtuosoapp"
+ },
+ "most_total_findings": {
+  "id": "295c79d2-7d81-4596-92ae-7b70a91251af",
+  "name": "All Services"
+ }
+}

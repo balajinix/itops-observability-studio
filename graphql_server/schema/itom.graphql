@@ -1,0 +1,315 @@
+# The ITOM estate, served by datasim-itom (datasim/itom in the datasim repository).
+#
+# One generated world seen through Turbonomic, Concert, Instana and Kubernetes: two
+# Kubernetes clusters (k3s-main and ocp-east), four database VMs, and three applications
+# (robot-shop, airline and green-airline). The same pod, container image and host appear
+# in every product, so questions can join them. Generated from a fixed seed. It holds no
+# customer data and no real person, and every name is under itom-lab.example.com.
+# Every answer from these fields is labelled "simulated" in extensions.solisDataSource.
+#
+# The resolvers (src/itom.mjs) call datasim-itom's product APIs: Turbonomic's REST API,
+# Concert's core, ingestion and resilience APIs, Instana's REST API and each cluster's
+# Kubernetes API. Text filters match case-insensitive substrings.
+
+"A Turbonomic entity: a container, pod, workload, namespace, node, VM, host, storage, application and so on."
+type itom_TurboEntity {
+  uuid: ID!
+  "Name, for a container `namespace/pod/container`, for a pod `namespace/pod`."
+  displayName: String
+  "Entity type, for example `Container`, `ContainerPod`, `WorkloadController`, `VirtualMachine`, `BusinessApplication`."
+  className: String
+  "ACTIVE, IDLE and so on."
+  state: String
+  "NORMAL, MINOR, MAJOR or CRITICAL."
+  severity: String
+  environmentType: String
+  priceIndex: Float
+  "The Turbonomic target that discovered the entity, for example `Kubernetes-k3s-main`."
+  discoveredBy: String
+  "The entities this one buys resources from (its pod, node, host and so on)."
+  providers: [itom_TurboEntity]
+  "The entities that buy resources from this one."
+  consumers: [itom_TurboEntity]
+  "Turbonomic's pending actions on this entity."
+  actions: [itom_TurboAction]
+}
+
+"A Turbonomic action: a recommendation to resize, scale, move, suspend or provision."
+type itom_TurboAction {
+  uuid: ID!
+  "RESIZE, SCALE, MOVE, SUSPEND, PROVISION and so on."
+  actionType: String
+  "READY, ACCEPTED, IN_PROGRESS, SUCCEEDED and so on. READY means pending."
+  actionState: String
+  "RECOMMEND, MANUAL or AUTOMATIC."
+  actionMode: String
+  "What the action does, in words."
+  details: String
+  "For example `Performance Assurance` or `Efficiency Improvement`."
+  category: String
+  "MINOR, MAJOR or CRITICAL."
+  severity: String
+  "Why the action is recommended."
+  reason: String
+  createTime: DateTime
+  "The entity the action is on."
+  target: itom_TurboEntity
+  "The target's Kubernetes namespace, when it is a container, pod or workload. Matches a Concert application's name for application namespaces."
+  namespace: String
+  "Saving in dollars per hour, when the action saves money."
+  savingsPerHour: Float
+}
+
+"A Concert application, with its versions."
+type itom_ConcertApplication {
+  id: ID!
+  "For example `robot-shop`, `airline`, `green-airline`."
+  name: String!
+  "The latest version."
+  version: String
+  status: String
+  description: String
+  "1 (highest) to 5."
+  criticality: Int
+  dataSensitivity: Int
+  totalVersions: Int
+  versions: [itom_ConcertVersion]
+  "CVE findings in the latest version's images."
+  cveFindings(priority: String, hasFix: Boolean, first: Int = 100): [itom_CveFinding]
+  "Exposures (DAST and other findings) in the latest version."
+  exposures(first: Int = 100): [itom_Exposure]
+  "Concert's resilience and remediation actions for this application."
+  actions(status: String): [itom_ConcertAction]
+  "Resilience postures of this application's deployments."
+  postures: [itom_ResiliencePosture]
+}
+
+"One version (release) of a Concert application."
+type itom_ConcertVersion {
+  id: ID!
+  version: String!
+  status: String
+  latest: Boolean
+  description: String
+  businessUnit: String
+  "Yearly revenue in dollars the business unit puts on the application."
+  revenue: Float
+  deploymentCount: Int
+  componentCount: Int
+  buildArtifactCount: Int
+  createdOn: DateTime
+  cveFindings(priority: String, hasFix: Boolean, first: Int = 100): [itom_CveFinding]
+  exposures(first: Int = 100): [itom_Exposure]
+}
+
+"A CVE found in a container image of an application version."
+type itom_CveFinding {
+  id: ID!
+  "For example `CVE-2021-23337`."
+  cve: String!
+  cvssScore: Float
+  riskScore: Float
+  "Priority 1 (highest) to Priority 5."
+  priority: String
+  "Open, Accepted, Fixed and so on."
+  assessmentState: String
+  hasFix: Boolean
+  fixedVersion: String
+  packageName: String
+  packageVersion: String
+  packageType: String
+  "The image the CVE was found in."
+  image: String
+  imageDigest: String
+  applicationName: String
+  version: String
+  scanDate: DateTime
+}
+
+"An exposure Concert holds for an application version, such as a DAST finding."
+type itom_Exposure {
+  id: ID!
+  ruleName: String
+  description: String
+  "HIGH, MEDIUM or LOW."
+  severity: String
+  priority: String
+  status: String
+  scanType: String
+  exposureType: String
+  path: String
+  totalFindings: Int
+  tools: [String]
+}
+
+"A TLS certificate Concert tracks."
+type itom_Certificate {
+  id: ID!
+  subject: String
+  issuer: String
+  "VALID, EXPIRING, EXPIRED and so on."
+  status: String
+  certificateType: String
+  clusterName: String
+  dnsNames: String
+  environmentName: String
+  namespaces: [String]
+  owner: String
+  validFrom: DateTime
+  validTo: DateTime
+}
+
+"A Concert action: a recommended fix such as rebuilding an image on a patched base."
+type itom_ConcertAction {
+  id: ID!
+  applicationName: String
+  applicationVersion: String
+  "For example `recommendation`."
+  category: String
+  "For example `patch`."
+  type: String
+  "For example `image_rebuild`."
+  subtype: String
+  "created, in_progress, completed and so on."
+  status: String
+  description: String
+  "For example `vulnerability`."
+  riskType: String
+  nfrTypes: [String]
+  "The image the action is on."
+  image: String
+  imageTag: String
+  createdAt: DateTime
+}
+
+"Concert's resilience assessment of one application deployment."
+type itom_ResiliencePosture {
+  id: ID!
+  name: String
+  applicationName: String
+  applicationVersion: String
+  deploymentName: String
+  environmentName: String
+  "The score of the latest assessment, from 0 to 100."
+  lastAssessedScore: Float
+  expectedScore: Float
+  averageScore: Float
+  "low, medium or high."
+  lastAssessedRisk: String
+  recommendations: String
+  lastAssessedOn: DateTime
+}
+
+"An Instana application perspective."
+type itom_InstanaApplication {
+  id: ID!
+  label: String!
+  boundaryScope: String
+  "The services in the perspective."
+  services: [itom_InstanaService]
+}
+
+"An Instana service."
+type itom_InstanaService {
+  id: ID!
+  label: String!
+  types: [String]
+  technologies: [String]
+}
+
+"An Instana event: an issue, incident or change."
+type itom_InstanaEvent {
+  eventId: ID!
+  "issue, incident or change."
+  type: String
+  "open or closed."
+  state: String
+  problem: String
+  "10 critical, 5 warning, -1 for a change."
+  severity: Int
+  detail: String
+  start: DateTime
+  end: DateTime
+  entityType: String
+  entityLabel: String
+  cluster: String
+  serviceId: String
+  applicationId: String
+}
+
+"An Instana service level objective."
+type itom_Slo {
+  id: ID!
+  name: String
+  "Target, for example 0.995."
+  target: Float
+  "For example `availability` or `latency`."
+  blueprint: String
+  threshold: Float
+  timeWindowDays: Int
+  applicationId: String
+  tags: [String]
+}
+
+"Kinds of Kubernetes object the estate holds."
+enum itom_K8sKind {
+  namespaces
+  nodes
+  pods
+  services
+  persistentvolumeclaims
+  persistentvolumes
+  deployments
+  replicasets
+  statefulsets
+  daemonsets
+}
+
+"A Kubernetes cluster of the ITOM estate."
+type itom_Cluster {
+  "k3s-main or ocp-east."
+  name: String!
+  objects(kind: itom_K8sKind!, namespace: String, name: String, first: Int = 100): [itom_K8sObject]
+}
+
+"A Kubernetes object, with its spec and status."
+type itom_K8sObject {
+  kind: String
+  name: String
+  namespace: String
+  uid: String
+  labels: JSON
+  "For a pod, the node it runs on."
+  nodeName: String
+  "For a pod, its phase, such as Running or Pending."
+  phase: String
+  ownerKind: String
+  ownerName: String
+  spec: JSON
+  status: JSON
+}
+
+extend type Query {
+  "Turbonomic entities in the ITOM estate, optionally filtered by entity type (className) and name."
+  itom_turbo_entities(types: [String], name: String, first: Int = 100): [itom_TurboEntity]
+  "Turbonomic's pending actions (resize, scale, suspend, provision) across the ITOM estate, optionally filtered by action type, severity, Kubernetes namespace or target name."
+  itom_turbo_actions(actionType: String, severity: String, namespace: String, targetName: String, first: Int = 100): [itom_TurboAction]
+  "Concert applications in the ITOM estate (robot-shop, airline, green-airline), with versions, CVE findings, exposures, actions and resilience postures."
+  itom_concert_applications(name: String): [itom_ConcertApplication]
+  "CVE findings (vulnerabilities) in the latest version of each Concert application, optionally filtered by application, CVE id, priority and whether a fix exists."
+  itom_concert_cve_findings(applicationName: String, cve: String, priority: String, hasFix: Boolean, first: Int = 100): [itom_CveFinding]
+  "TLS certificates Concert tracks in the ITOM estate, optionally filtered by status or cluster."
+  itom_concert_certificates(status: String, clusterName: String): [itom_Certificate]
+  "Concert's recommended actions (patches, image rebuilds) across the ITOM estate, optionally filtered by application and status."
+  itom_concert_actions(applicationName: String, status: String): [itom_ConcertAction]
+  "Concert's resilience postures (scores and risk) of application deployments, optionally filtered by application."
+  itom_concert_postures(applicationName: String): [itom_ResiliencePosture]
+  "Instana application perspectives in the ITOM estate, with their services."
+  itom_instana_applications(name: String): [itom_InstanaApplication]
+  "Instana events (issues, incidents and deployment changes) in the ITOM estate, optionally filtered by type, state, cluster and minimum severity."
+  itom_instana_events(type: String, state: String, cluster: String, minSeverity: Int, first: Int = 100): [itom_InstanaEvent]
+  "Instana service level objectives in the ITOM estate."
+  itom_instana_slos: [itom_Slo]
+  "The Kubernetes clusters of the ITOM estate (k3s-main and ocp-east), with their objects."
+  itom_clusters(name: String): [itom_Cluster]
+}

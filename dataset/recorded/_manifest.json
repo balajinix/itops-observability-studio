@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-11-27T14:58:47.708Z",
+  "inputs": [
+    "solis-dal-ai data/cache/query_cache (StepZen responses, 2025)",
+    "solis-dal-ai data/dataviz"
+  ],
+  "recordings": {
+    "turbo_marketActions": 7,
+    "turbo_entityActions": 1,
+    "instana_applications": 31,
+    "concert_vulnerabilitiesAffectingPublicAccessPoints": 1,
+    "concert_mostVulnerableApplications": 3,
+    "concert_cveFilters": 5
+  }
+}

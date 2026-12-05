@@ -1,0 +1,3612 @@
+"The `BigInt` scalar type represents non-fractional signed whole numeric values."
+scalar instana_BigInt
+"Floats that will have a value of 0 or more."
+scalar instana_NonNegativeFloat
+"The name of the group tag (e.g. `agent.tag` or `docker.label`)."
+scalar instana_callGroup_input_group_groupbyTag
+"If present, it's the 2nd level key part (e.g. `customKey` on `docker.label.customKey`)"
+scalar instana_callGroup_input_group_groupbyTagSecondLevelKey
+scalar instana_mutation_manuallyCloseEvent_endpointServiceId
+scalar instana_mutation_manuallyCloseEvent_entityId
+scalar instana_mutation_manuallyCloseEvent_id
+scalar instana_mutation_manuallyCloseEvent_metricAccessId
+scalar instana_mutation_manuallyCloseEvent_plugin
+scalar instana_mutation_manuallyCloseEvent_problem_fixSuggestion
+scalar instana_mutation_manuallyCloseEvent_problem_id
+scalar instana_mutation_manuallyCloseEvent_problem_problemText
+scalar instana_mutation_manuallyCloseEvent_state
+scalar instana_mutation_manuallyCloseEvent_type
+
+enum concert_ApplicationState {
+  ""
+  active
+  ""
+  idle
+}
+
+enum concert_ArtifactType {
+  ""
+  image
+  ""
+  library
+}
+
+enum concert_AssessmentState {
+  ""
+  assessment_in_progress
+  ""
+  false_positive
+  ""
+  exception_requested
+  ""
+  exception_approved
+  ""
+  mitigation_in_progress
+  ""
+  mitigated
+  ""
+  unassessed
+}
+
+enum concert_ComponentType {
+  ""
+  image
+  ""
+  source_repo
+}
+
+enum concert_FilterValueType {
+  ""
+  boolean
+  ""
+  string
+  ""
+  object
+}
+
+enum concert_SortDirection {
+  "Sort in descending order"
+  desc
+  "Sort in ascending order"
+  asc
+}
+
+enum concert_SourceEntityType {
+  ""
+  repository
+  ""
+  resource
+  ""
+  image
+  ""
+  library
+}
+
+enum instana_BoundaryScope {
+  ""
+  ALL
+  ""
+  INBOUND
+}
+
+enum instana_EntityType {
+  ""
+  ENDPOINT
+  ""
+  APPLICATION
+  ""
+  SERVICE
+}
+
+enum instana_LogicalOperator {
+  ""
+  AND
+  ""
+  OR
+}
+
+enum instana_ServiceType {
+  ""
+  BATCH
+  ""
+  HTTP
+  ""
+  SHELL
+  ""
+  SDK
+  ""
+  DATABASE
+  ""
+  RPC
+  ""
+  PAGE
+  ""
+  PAGE_RESOURCE
+  ""
+  UNDEFINED
+  ""
+  GRAPHQL
+  ""
+  OPENTELEMETRY
+  ""
+  INTERNAL
+  ""
+  MESSAGING
+  ""
+  EVENT
+}
+
+enum instana_SyntheticType {
+  ""
+  SYNTHETIC
+  ""
+  MIXED
+  ""
+  NON_SYNTHETIC
+}
+
+enum instana__query_topology_edges_items_relation {
+  ""
+  is
+  ""
+  to
+  ""
+  of20
+  ""
+  in
+  ""
+  of
+  ""
+  connected
+  ""
+  describes
+  ""
+  to20
+  ""
+  dummy
+  ""
+  parent
+}
+
+enum instana_callGroup_input_group_groupbyTagEntity {
+  ""
+  NOT_APPLICABLE
+  ""
+  DESTINATION
+  ""
+  SOURCE
+}
+
+enum instana_callGroup_input_metrics_items_aggregation {
+  ""
+  P25
+  ""
+  SUM
+  ""
+  SUM_POSITIVE
+  ""
+  P95
+  ""
+  P98
+  ""
+  P99
+  ""
+  P90
+  ""
+  MEAN
+  ""
+  P99_99
+  ""
+  DISTINCT_COUNT
+  ""
+  P99_9
+  ""
+  MIN
+  ""
+  INCREASE
+  ""
+  MAX
+  ""
+  PER_SECOND
+  ""
+  P50
+  ""
+  P75
+}
+
+enum instana_callGroup_input_order_direction {
+  ""
+  ASC
+  ""
+  DESC
+}
+
+enum instana_groupbyTagEntity {
+  ""
+  NOT_APPLICABLE
+  ""
+  DESTINATION
+  ""
+  SOURCE
+}
+
+enum instana_mutationInput_entities_input_metrics_items_aggregation {
+  ""
+  P90
+  ""
+  INCREASE
+  ""
+  P98
+  ""
+  SUM_POSITIVE
+  ""
+  P99_99
+  ""
+  MAX
+  ""
+  MEAN
+  ""
+  P25
+  ""
+  P95
+  ""
+  PER_SECOND
+  ""
+  P50
+  ""
+  P99_9
+  ""
+  P99
+  ""
+  SUM
+  ""
+  P75
+  ""
+  DISTINCT_COUNT
+  ""
+  MIN
+}
+
+enum instana_mutationInput_entities_input_metrics_items_crossSeriesAggregation {
+  ""
+  SUM_POSITIVE
+  ""
+  MEAN
+  ""
+  PER_SECOND
+  ""
+  P25
+  ""
+  SUM
+  ""
+  MIN
+  ""
+  P50
+  ""
+  P75
+  ""
+  P95
+  ""
+  P99
+  ""
+  P99_9
+  ""
+  P98
+  ""
+  DISTINCT_COUNT
+  ""
+  P90
+  ""
+  P99_99
+  ""
+  INCREASE
+  ""
+  MAX
+}
+
+enum instana_mutation_manuallyCloseEvent_entityType {
+  ""
+  Service20
+  ""
+  Endpoint20
+  ""
+  Website
+  ""
+  Synthetic
+  ""
+  MobileApp
+  ""
+  Log
+  ""
+  Entity10
+  ""
+  App20
+}
+
+enum instana_queryInput_getCallGroup_input_order_direction {
+  ""
+  ASC
+  ""
+  DESC
+}
+
+enum instana_tagFilterElementType_Input {
+  ""
+  EXPRESSION
+  ""
+  TAG_FILTER
+}
+
+enum instana_tagOperator_Input {
+  ""
+  LESS_OR_EQUAL_THAN
+  ""
+  EQUALS
+  ""
+  ENDS_WITH
+  ""
+  NOT_BLANK
+  ""
+  CONTAINS
+  ""
+  NOT_ENDS_WITH
+  ""
+  GREATER_OR_EQUAL_THAN
+  ""
+  STARTS_WITH
+  ""
+  GREATER_THAN
+  ""
+  NOT_EMPTY
+  ""
+  NOT_EQUAL
+  ""
+  IS_EMPTY
+  ""
+  NOT_STARTS_WITH
+  ""
+  LESS_THAN
+  ""
+  NOT_CONTAIN
+  ""
+  IS_BLANK
+}
+
+enum turbo_ActionMode {
+  ""
+  RECOMMEND
+  ""
+  EXTERNAL_APPROVAL
+  ""
+  MANUAL
+  ""
+  AUTOMATIC
+  ""
+  COLLECTION
+  ""
+  DISABLED
+}
+
+enum turbo_ActionSource {
+  ""
+  CLOUD_OPTIMIZER
+  ""
+  MARKET
+  ""
+  PARKING
+  ""
+  BUY_RI
+}
+
+enum turbo_ActionState {
+  ""
+  QUEUED
+  ""
+  IN_PROGRESS_NON_CRITICAL
+  ""
+  CLEARED
+  ""
+  PRE_IN_PROGRESS
+  ""
+  SUCCEEDED
+  ""
+  ACCOUNTING
+  ""
+  IN_PROGRESS
+  ""
+  REJECTED
+  ""
+  POST_IN_PROGRESS
+  ""
+  ACCEPTED
+  ""
+  DISABLED
+  ""
+  FAILED
+  ""
+  READY
+  ""
+  FAILING
+  ""
+  BEFORE_EXEC
+}
+
+enum turbo_ActionType {
+  ""
+  DELETE
+  ""
+  START
+  ""
+  SCALE
+  ""
+  ALLOCATE
+  ""
+  PROVISION
+  ""
+  RIGHT_SIZE
+  ""
+  SUSPEND
+  ""
+  RECONFIGURE
+  ""
+  RESIZE
+  ""
+  BUY_RI
+  ""
+  MOVE
+}
+
+enum turbo_DetailLevel {
+  ""
+  EXECUTION
+  ""
+  STANDARD
+}
+
+enum turbo_EnvironmentTypes {
+  ""
+  UNKNOWN
+  ""
+  HYBRID
+  ""
+  CLOUD
+  ""
+  ONPREM
+}
+
+enum turbo_GroupOrigin {
+  "SYSTEM groups are those created internally"
+  SYSTEM
+  "DISCOVERED groups are groups discovered by managed targets."
+  DISCOVERED
+  "USER groups are groups created within the product"
+  USER
+}
+
+enum turbo_OrderBy {
+  ""
+  EXECUTION_ERROR
+  ""
+  SEVERITY
+  ""
+  DISRUPTIVENESS
+  ""
+  FILE_SIZE
+  ""
+  RISK
+  ""
+  IDLE_TIME
+  ""
+  DATE_EXECUTED
+  ""
+  CREATION_DATE
+  ""
+  REVERSIBILITY
+  ""
+  IMPORTANCE
+  ""
+  NAME
+  ""
+  RISK_CATEGORY
+  ""
+  SAVINGS
+}
+
+enum turbo_QueryType {
+  ""
+  CONTAINS
+  ""
+  REGEX
+  ""
+  EXACT
+}
+
+enum turbo_ResizeAttribute {
+  ""
+  CAPACITY
+  ""
+  LIMIT
+  ""
+  RESERVATION
+}
+
+enum turbo_SearchOrderBy {
+  ""
+  UTILIZATION
+  ""
+  SEVERITY
+  ""
+  COST
+  ""
+  NAME
+}
+
+enum turbo_Severity {
+  ""
+  UNKNOWN
+  ""
+  NORMAL
+  ""
+  MINOR
+  ""
+  MAJOR
+  ""
+  CRITICAL
+}
+
+enum turbo_filterOperator {
+  ""
+  EQ
+  ""
+  NEQ
+}
+
+input concert_ApplicationAssociationsInfoPrototypeInput {
+  "Array of environments of an application"
+  environments: [String!]
+  "Array of build artifacts of an application"
+  build_artifacts: [String!]
+  "Array of repos of an application"
+  source_repos: [String!]
+}
+
+input concert_ApplicationPatchInput {
+  "The criticality of the application"
+  criticality: Int
+  "Data impact risk of the application"
+  data_impact_risk: Int
+  "Name of the application"
+  name: String
+  "The tags of the application"
+  tags: [concert_EntityTagsInput!]
+  "Application associations"
+  associations: concert_ApplicationAssociationsInfoPrototypeInput
+  "The version of the application"
+  version: String
+  "Application release properties"
+  properties: concert_ApplicationReleasePropertiesPrototypeInput
+  "Application belongs to sample data"
+  sample: Boolean
+  "The description of the application"
+  description: String
+}
+
+input concert_ApplicationPrototypeInput {
+  "The criticality of the application"
+  criticality: Int
+  "The tags of the application"
+  tags: [concert_EntityTagsInput!]
+  "Application release properties"
+  properties: concert_ApplicationReleasePropertiesPrototypeInput
+  "Application associations"
+  associations: concert_ApplicationAssociationsInfoPrototypeInput
+  "Data impact risk of the application"
+  data_impact_risk: Int
+  "The description of the application"
+  description: String
+  "Name of the application"
+  name: String!
+  "The version of the application"
+  version: String
+  "Application belongs to sample data"
+  sample: Boolean
+}
+
+input concert_ApplicationReleasePropertiesPrototypeInput {
+  "Application revenue per hour"
+  revenue: Float
+}
+
+input concert_EntityTagsInput {
+  "Name of the tag (used as primary key)"
+  name: String!
+}
+
+"Input for updating a vulnerability"
+input concert_VulnerabilityPatchInput {
+  "Component ID"
+  component_id: String
+  "Component type"
+  component_type: concert_ComponentType
+  "Vulnerability findings ID"
+  vulnerability_findings_id: String!
+  "State of the assessment"
+  state: concert_AssessmentState!
+  "Comment"
+  comment: String
+}
+
+input instana_ApplicationFilter {
+  label: instana_NameFilter
+  boundaryScope: instana_BoundaryScopeFilter! = { eq: ALL }
+  timeFrame: instana_TimeFrame!
+}
+
+input instana_ApplicationServiceFilter {
+  label: instana_NameFilter
+}
+
+input instana_BoundaryScopeFilter {
+  eq: instana_BoundaryScope!
+}
+
+input instana_NameFilter {
+  eq: String!
+}
+
+input instana_TimeFrame {
+  le: DateTime!
+  ge: DateTime!
+}
+
+"Grouping of data under `groupbyTag`, where `groupbyTagEntity` and `groupbyTagSecondLevelKey` are aspects of `groupbyTag`."
+input instana_callGroup_input_group {
+  "The name of the group tag (e.g. `agent.tag` or `docker.label`)."
+  groupbyTag: instana_callGroup_input_group_groupbyTag!
+  groupbyTagEntity: instana_callGroup_input_group_groupbyTagEntity!
+  "If present, it's the 2nd level key part (e.g. `customKey` on `docker.label.customKey`)"
+  groupbyTagSecondLevelKey: instana_callGroup_input_group_groupbyTagSecondLevelKey
+}
+
+"A list of objects each of which defines a metric and the (statistical) aggregation -- MEAN, SUM, MAX, etc -- that should be used to summarize it for the defined time frame. Eg: `[{ 'metric': 'latency', 'aggregation': 'MEAN'}]`. To know more about supported metrics and its aggregation, See `Get Metric catalog`."
+input instana_callGroup_input_metrics_items {
+  aggregation: instana_callGroup_input_metrics_items_aggregation!
+  "If the granularity is set you will get data points with the specified granularity in seconds. Default: `1000` milliseconds"
+  granularity: Int
+  "Set a particular metric, eg: `latency`."
+  metric: String!
+}
+
+"""
+Specifies the ordering of the results.
+It contains fields that define the sorting criteria, the collation for sorting, and the direction in which the results should be ordered.
+"""
+input instana_callGroup_input_order {
+  direction: instana_callGroup_input_order_direction!
+  "If the granularity is set to `1` you can use the metric name eg. `latency.p95` to order by that value."
+  by: String!
+  "Language code used for sorting. Ignored for infrastructure queries."
+  collation: String
+}
+
+"""
+Details for controlling the pagination of the API response.
+This object allows you to define the starting point for retrieving records, how many records to skip, and the size of the result set.
+"""
+input instana_callGroup_input_pagination {
+  """
+  The timestamp indicating the starting point from which data was ingested.
+  The format of the timestamp is in Unix epoch Time.
+  For example, `Thursday, 5 September 2024 07:03:13 GMT` can be represented as `1725519793`.
+  """
+  ingestionTime: instana_BigInt
+  """
+  The number of records to be skipped from the `ingestionTime`.
+  For example: when `offset` is 20 and `ingestionTime` is 1725519793, the API response should have records starting from the 21st record after the specified `ingestionTime`.
+  Note that if `offset` value is not empty, `ingestionTime` can't be empty.
+  """
+  offset: Int
+  """
+  The number of records to retrieve in a single request.
+  For example, when retrievalSize is set to 30, offset is 20, and ingestionTime is 1725519793, the API request will fetch 30 records starting from the 21st record after the specified `ingestionTime`.
+  Minimum value is 1 and maximum value is 200.
+  """
+  retrievalSize: Int
+}
+
+"Time range for which the data should be retrieved."
+input instana_callGroup_input_timeFrame {
+  """
+  Use the world_time_api tool to get the current time in epoch.
+  end of timeframe expressed as the Unix epoch time in milliseconds. Eg: `ISO 8601` standard time `2024-06-27T05:05:55.615Z` can be represented as `1719464755615` in Unix epoch time in milliseconds.
+  """
+  to: instana_BigInt
+  "windowSize in milliseconds"
+  windowSize: instana_BigInt
+}
+
+input instana_callGroup_request {
+  "Flag to include Internal Calls. These calls are work done inside a service and correspond to intermediate spans in custom tracing."
+  includeInternal: Boolean
+  "Flag to include Synthetic Calls. These calls have a synthetic endpoint as their destination, such as calls to health-check endpoints."
+  includeSynthetic: Boolean
+  "A list of objects each of which defines a metric and the (statistical) aggregation -- MEAN, SUM, MAX, etc -- that should be used to summarize it for the defined time frame. Eg: `[{ 'metric': 'latency', 'aggregation': 'MEAN'}]`. To know more about supported metrics and its aggregation, See `Get Metric catalog`."
+  metrics: [instana_callGroup_input_metrics_items]!
+  order: instana_callGroup_input_order
+  pagination: instana_callGroup_input_pagination
+  tagFilterExpression: instana_tagFilterExpressionElement_Input
+  timeFrame: instana_callGroup_input_timeFrame
+  group: instana_callGroup_input_group!
+}
+
+input instana_entities_request_Input {
+  missingPlaceholder: String
+  order: instana_mutationInput_entities_input_order_Input
+  pagination: instana_mutationInput_entities_input_pagination_Input!
+  tagFilterExpression: instana_tagFilterExpressionElement_Input!
+  tags: [String]
+  timeFrame: instana_mutationInput_entities_input_timeFrame_Input!
+  "Type of entities"
+  type: String
+  metrics: [instana_mutationInput_entities_input_metrics_items_Input]
+}
+
+input instana_mutationInput_entities_input_metrics_items_Input {
+  "When true, metric must be present with values"
+  required: Boolean
+  aggregation: instana_mutationInput_entities_input_metrics_items_aggregation!
+  crossSeriesAggregation: instana_mutationInput_entities_input_metrics_items_crossSeriesAggregation
+  """
+  * If granularity is not specified an aggregated value for the selected timeframe is returned.
+     * If granularity is specified data points are returned with the specified granularity
+      * The granularity should not be greater than the `windowSize` (important: `windowSize` is expressed in milliseconds)
+      * The granularity should not be set too small relative to the `windowSize` to avoid creating an excessively large number of data points (max 600)
+  """
+  granularity: instana_BigInt
+  metric: String!
+  regex: Boolean
+}
+
+"""
+Specifies the ordering of the results.
+It contains fields that define the sorting criteria, the collation for sorting, and the direction in which the results should be ordered.
+"""
+input instana_mutationInput_entities_input_order_Input {
+  "Language code used for sorting. Ignored for infrastructure queries."
+  collation: String
+  direction: instana_queryInput_getCallGroup_input_order_direction!
+  "If the granularity is set to `1` you can use the metric name eg. `latency.p95` to order by that value."
+  by: String!
+}
+
+input instana_mutationInput_entities_input_pagination_Input {
+  cursor: JSON
+  "number of values to return"
+  retrievalSize: Int
+}
+
+"Time range for which the data should be retrieved."
+input instana_mutationInput_entities_input_timeFrame_Input {
+  "end of timeframe expressed as the Unix epoch time in milliseconds. Eg: `ISO 8601` standard time `2024-06-27T05:05:55.615Z` can be represented as `1719464755615` in Unix epoch time in milliseconds."
+  to: instana_BigInt
+  "windowSize in milliseconds"
+  windowSize: instana_BigInt
+}
+
+"""
+Universal input type for TagFilter or TagFilterExpression.
+We have one type that includes:
+ - The 'type' discriminator
+ - All fields from TagFilter (entity, name, operator, key, value)
+ - All fields from TagFilterExpression (elements, logicalOperator)
+We rely on the 'type' to figure out which subset of fields should be valid.
+"""
+input instana_tagFilterExpressionElement_Input {
+  operator: instana_tagOperator_Input
+  key: String
+  value: JSON
+  """
+  -- Fields for if type=EXPRESSION case --
+  Array of nested tagFilterExpressionElement_Input for recursion.
+  """
+  elements: [instana_tagFilterExpressionElement_Input!]
+  logicalOperator: instana_LogicalOperator
+  """
+  The discriminator used to decide whether this object
+  represents a TAG_FILTER or EXPRESSION.
+  """
+  type: instana_tagFilterElementType_Input!
+  """
+  -- Fields for if type=TAG_FILTER case --
+  Required by JSON schema if type=TAG_FILTER,
+  but optional overall in GraphQL because we can't
+  conditionally require them in the schema itself.
+  """
+  entity: instana_groupbyTagEntity
+  name: String
+}
+
+input turbo_TagValueFilterInput {
+  caseSensitive: Boolean
+  values: [String!]
+  operator: turbo_filterOperator
+}
+
+interface instana_Entity {
+  "Unique ID of the entity."
+  id: ID!
+  "Name of the entity."
+  label: String!
+  entityType: instana_EntityType
+}
+
+"""
+Mutation root object type.
+
+Contains fields that are available at the top level of a GraphQL `mutation`.
+
+If an operation is a `mutation`, the result of the operation is the result of executing the mutation’s
+top level selection set on the `Mutation` root object type. This selection set is executed serially.
+
+It is expected that the top level fields in a `mutation` operation perform side‐effects on backend data systems.
+Serial execution of the provided mutations ensures against race conditions during these side‐effects.
+"""
+type Mutation {
+  "Creates a new application definition from the ingested components."
+  concert_createApplication(
+    "Application schema definition"
+    application: concert_ApplicationPrototypeInput!
+    "Authorization token"
+    token: Secret
+  ): concert_Application
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Deletes the current API key. You must generate a new key to continue using the API."
+  concert_deleteApiKey: Boolean
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Deletes the application definition specified by its unique ID or name."
+  concert_deleteApplication(
+    "Unique identifier of the application definition, can be both ID/name"
+    application_id: String!
+    "Value should be set to \"true\" if all the release versions of an application must be deleted"
+    delete_all_versions: Boolean
+    "Value should be set to \"true\" for cascade delete"
+    is_cascade_delete: Boolean
+    "Resets all associations when set to true"
+    remove_associations: Boolean
+    "Authorization token"
+    token: Secret
+  ): Boolean
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Generates a new Concert API key."
+  concert_generateApiKey: concert_ApiKey
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Generates a new API key for internal use."
+  concert_generateInternalApiKey(
+    "Username for which to generate the API key"
+    username: String!
+  ): concert_ApiKey
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Generates a new JWT token for internal use."
+  concert_generateInternalJwt(
+    "Username for which to generate the JWT token"
+    username: String!
+  ): concert_TokenDetails
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Modifies the application definition specified by its unique application ID or name."
+  concert_updateApplication(
+    "Application patch data"
+    applicationPatch: concert_ApplicationPatchInput!
+    "Unique identifier of the application definition, can be both ID/name"
+    application_id: String!
+    "Resets all associations when set to true"
+    remove_associations: Boolean
+    "Authorization token"
+    token: Secret
+  ): concert_Application
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Changes the status of the CVE specified by its unique vulnerability ID."
+  concert_updateVulnerability(
+    "The CVE ID"
+    cve_id: String!
+    "Authorization token"
+    token: Secret
+    "Vulnerability update information"
+    vulnerability: concert_VulnerabilityPatchInput!
+  ): concert_Vulnerability
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+}
+
+"""
+Query root object type.
+
+Contains fields that are available at the top level of a GraphQL `query`.
+
+If an operation is a `query`, the result of the operation is the result of
+executing the query’s top level selection set with the `Query` root object type.
+"""
+type Query {
+  "Returns details for the current API key."
+  concert_apiKey: concert_ApiKeyDate
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Returns details about the application definition specified by its unique ID or name."
+  concert_application(
+    "Unique identifier of the application definition, can be both ID/name"
+    application_id: String!
+    "Resets all associations when set to true"
+    remove_associations: Boolean
+    "Authorization token"
+    token: Secret
+  ): concert_Application
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get all applications filters"
+  concert_applicationFilters(
+    "Authorization token"
+    token: Secret
+  ): concert_ApplicationFilters
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get application packages"
+  concert_applicationPackages(
+    "This can be either the application name or the unique UUID of the application definition"
+    application_id: String!
+    "Filter can consist of multiple values for the same field separated by comma (treated as OR)"
+    filter: String
+    "Number of records to skip from the beginning of the data set"
+    page_number: Int
+    "Maximum number of records or items to return in the response"
+    page_size: Int
+    "Application release version"
+    release_version: String
+    "Search cve name"
+    search: String
+    "Sort by a column"
+    sort_by: String
+    "Sorting direction - no value or ascending(asc) or descending (desc)"
+    sort_direction: concert_SortDirection
+    "Authorization token"
+    token: Secret
+  ): concert_PackageDetailsCollection
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get application revenue per hour"
+  concert_applicationRevenue(
+    "This can be either the application name or the unique UUID of the application definition"
+    application_id: String!
+    "Release version of the application"
+    release_version: String
+    "Authorization token"
+    token: Secret
+  ): concert_ApplicationReleaseProperties
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get sboms of an application"
+  concert_applicationSboms(
+    "This can be either the application name or the unique UUID of the application definition"
+    application_id: String!
+    "Number of records to skip from the beginning of the data set"
+    page_number: Int
+    "Maximum number of records or items to return in the response"
+    page_size: Int
+    "Application release version"
+    release_version: String
+    "Search application name"
+    search: String
+    "Sort by a column"
+    sort_by: String
+    "Sorting direction - no value or ascending(asc) or descending (desc)"
+    sort_direction: concert_SortDirection
+    "Authorization token"
+    token: Secret
+  ): concert_ApplicationSbomsCollection
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get vulnerabilities in an application"
+  concert_applicationVulnerabilities(
+    "This can be either the application name or the unique UUID of the application definition"
+    application_id: String!
+    "Filter can consist of multiple values for the same field separated by comma (treated as OR)"
+    filter: String
+    "Number of records to skip from the beginning of the data set"
+    page_number: Int
+    "Maximum number of records or items to return in the response"
+    page_size: Int
+    "Application release version"
+    release_version: String
+    "Search cve name"
+    search: String
+    "Severity"
+    severity: String
+    "Sort by a column"
+    sort_by: String
+    "Sorting direction - no value or ascending(asc) or descending (desc)"
+    sort_direction: concert_SortDirection
+    "Authorization token"
+    token: Secret
+  ): concert_VulnerabilityCollection
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get vulnerabilities summary for an application"
+  concert_applicationVulnerabilitiesSummary(
+    "Unique ID of the application definition"
+    application_id: String!
+    "Authorization token"
+    token: Secret
+  ): concert_VulnerabilitiesSummary
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Returns vulnerabilities impacting the application specified by its unique application definition ID or name."
+  concert_applicationVulnerabilityDetails(
+    "This can be either the application name or the unique UUID of the application definition"
+    application_id: String!
+    "Number of records to skip from the beginning of the data set"
+    page_number: Int
+    "Maximum number of records or items to return in the response"
+    page_size: Int
+    "Application release version"
+    release_version: String
+    "Authorization token"
+    token: Secret
+  ): concert_VulnerabilityDetailsCollection
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  """
+  Returns a list of all application definitions in your Concert instance.
+  Note that you will only see application IDs to which you have view access.
+  """
+  concert_applications(
+    "Filter can consist of multiple values for the same field separated by comma (treated as OR)"
+    filter: String
+    "Number of records to skip from the beginning of the data set"
+    page_number: Int
+    "Maximum number of records or items to return in the response"
+    page_size: Int
+    "Search application name"
+    search: String
+    "Sort by a column"
+    sort_by: String
+    "Sorting direction - no value or ascending(asc) or descending (desc)"
+    sort_direction: concert_SortDirection
+    "Authorization token"
+    token: Secret
+  ): concert_ApplicationCollection
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get application summary"
+  concert_applicationsSummary(
+    "This can be either the application name or the unique UUID of the application definition"
+    application_id: String!
+    "Authorization token"
+    token: Secret
+  ): concert_AppComponentCount
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Authenticate Concert User"
+  concert_authenticate: concert_TokenDetails
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Authorize Concert User"
+  concert_authorize(
+    "Login password (required only for dev edition)"
+    password: String
+    "Login username (required only for dev edition)"
+    username: String
+  ): concert_TokenDetails
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get available CVE filters."
+  concert_cveFilters("Authorization token" token: Secret): concert_CVEFilters
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get vulnerability CVE highlights."
+  concert_cveHighlights(
+    "Authorization token"
+    token: Secret
+  ): concert_VulnerabilitiesCveHighlightSummary
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "SAAS Login exchange token (saas only)"
+  concert_exchangeToken(
+    "Authorization code"
+    code: String
+    "Domain"
+    domain: String
+    "Grant ID"
+    grant_id: String
+    "Unique ID of your Concert instance"
+    instance_id: String!
+    "Scope collection type"
+    scope_collection_type: String
+    "Scope ID"
+    scope_id: String
+  ): concert_SuccessResponse
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "View exposure details for a specific findings ID."
+  concert_exposure(
+    "Filter on multiple fields"
+    filter: String
+    "Exposure findings ID"
+    findings_id: String!
+    "Authorization token"
+    token: Secret
+  ): concert_Exposures
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get all valid exposure filters."
+  concert_exposureFilters(
+    "Authorization token"
+    token: Secret
+  ): concert_ExposureFilters
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get vulnerability exposure highlights."
+  concert_exposureHighlights(
+    "Authorization token"
+    token: Secret
+  ): concert_VulnerabilitiesExposureHighlightSummary
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get list of exposures."
+  concert_exposures(
+    "Filter on multiple fields"
+    filter: String
+    "Number of records to skip from the beginning of the data set"
+    page_number: Int
+    "Maximum number of records to return in the response"
+    page_size: Int
+    "Search application name"
+    search: String
+    "Sort by a column"
+    sort_by: String
+    "Sorting direction - ascending(asc) or descending (desc)"
+    sort_direction: concert_SortDirection
+    "Authorization token"
+    token: Secret
+  ): concert_ExposuresCollection
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Generate an authentication token to login to a Concert instance deployed on a virtual machine."
+  concert_login(
+    "Login password (required only for dev edition)"
+    password: String
+    "Login username (required only for dev edition)"
+    username: String
+  ): concert_TokenDetails
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Concert Logout (sw_dev or saas only)"
+  concert_logout: concert_SuccessResponse
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get most common exposure rules."
+  concert_mostCommonExposureRules(
+    "Authorization token"
+    token: Secret
+  ): concert_MostCommonExposureRules
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get the most vulnerable applications."
+  concert_mostVulnerableApplications(
+    "Authorization token"
+    token: Secret
+  ): concert_MostVulnerableApplicationCollection
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Returns all package-related vulnerabilities."
+  concert_packageVulnerabilities(
+    "Number of records to skip from the beginning of the data set"
+    page_number: Int
+    "Maximum number of records to return in the response"
+    page_size: Int
+    "Authorization token"
+    token: Secret
+  ): concert_PackageVulnerabilityCollection
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Refresh Authentication Token for user (sw_dev or saas only)"
+  concert_refreshToken: concert_TokenDetails
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "SAAS Login API (saas only) - Retrieve authentication endpoint"
+  concert_ssoEndpoint(
+    "Domain"
+    domain: String
+    "Unique ID of your Concert instance"
+    instance_id: String!
+    "Scope collection type"
+    scope_collection_type: String
+    "Scope ID"
+    scope_id: String
+  ): concert_SuccessResponse
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Returns a list of Common Vulnerabilities and Exposures (CVEs) impacting your applications and environments."
+  concert_vulnerabilities(
+    "Filter on multiple fields"
+    filter: String
+    "Number of records to skip from the beginning of the data set"
+    page_number: Int
+    "Maximum number of records to return in the response"
+    page_size: Int
+    "Search cve name"
+    search: String
+    "Severity filter"
+    severity: String
+    "Show associations or not"
+    show_associations: String
+    "Sort by a column"
+    sort_by: String
+    "Sorting direction - ascending(asc) or descending (desc)"
+    sort_direction: concert_SortDirection
+  ): concert_VulnerabilityCollection
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get CVEs affecting public access points."
+  concert_vulnerabilitiesAffectingPublicAccessPoints(
+    "Authorization token"
+    token: Secret
+  ): concert_CvesPublicAccessPoints
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get vulnerabilities assessment summary with counts by status."
+  concert_vulnerabilitiesAssessmentSummary(
+    "Authorization token"
+    token: Secret
+  ): concert_VulnerabilitiesAssessmentSummary
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get vulnerabilities summary with counts by severity level."
+  concert_vulnerabilitiesSummary(
+    "Authorization token"
+    token: Secret
+  ): concert_VulnerabilitiesSummary
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Returns details about an impacting CVE specified by its unique vulnerability ID."
+  concert_vulnerability(
+    "The CVE ID"
+    cve_id: String!
+    "Filter can consist of multiple values for the same field"
+    filter: String
+    "Authorization token"
+    token: Secret
+  ): concert_Vulnerability
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "List applications affected by a specific CVE."
+  concert_vulnerabilityApplications(
+    "Authorization token"
+    token: Secret
+    "The vulnerability ID"
+    vulnerability_id: String!
+  ): concert_VulnerabilityApplicationCollection
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Get vulnerability exposure highlights for a specific CVE."
+  concert_vulnerabilityBlastRadius(
+    "CVE ID"
+    cve_id: String!
+    "Filter on multiple fields"
+    filter: String
+    "Authorization token"
+    token: Secret
+  ): concert_SbomBlastRadius
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Returns a list of vulnerability scans associated with the CVE or exposure specified by its unique vulnerability ID."
+  concert_vulnerabilityScans(
+    "Authorization token"
+    token: Secret
+    "Unique ID of the vulnerability"
+    vulnerability_id: String!
+  ): concert_ScanCollection
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "List source repositories affected by a CVE."
+  concert_vulnerabilitySourceRepos(
+    "Authorization token"
+    token: Secret
+    "The vulnerability ID"
+    vulnerability_id: String!
+  ): concert_WorkspaceRepositoryCollection
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "Top 5 vulnerable applications."
+  concert_vulnerableApplications(
+    "Authorization token"
+    token: Secret
+  ): concert_VulnerableApplicationsCollection
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  instana_applications(
+    after: String! = ""
+    filter: instana_ApplicationFilter!
+    first: Int! = 10
+  ): instana_ApplicationConnection
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  """
+  You can use the callGroup field to fetch time series metrics such as the highest latency, the top erroneous calls,
+  rates, total number of calls, that are handled by some specific application and then you can group by things like
+  service name, endpoint name, HTTP call path or URL.
+  """
+  instana_callGroup(
+    "If enabled, fill the missing data points in the metric result with timestamp and value 0."
+    fillTimeSeries: Boolean
+    input: instana_callGroup_request
+  ): instana_callGroup_200_response
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "This endpoint retrieves entities for a given entity type along with the requested metrics."
+  instana_entities(
+    input: instana_entities_request_Input
+  ): instana__entities_200_response
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  """
+  Gets the infrastructure topology
+  Ex. GET api/infrastructure-monitoring/topology?includeData=true
+  """
+  instana_topology(
+    "Include snapshot data in nodes"
+    includeData: Boolean
+  ): instana__topology_200_response
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  turbo_entity(
+    "UUID of the entity"
+    entity_uuid: ID
+    "Include the entity aspects in the response"
+    include_aspects: Boolean
+  ): turbo_Entity
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  turbo_entityActions(
+    """
+    Whether to arrange in ascending or descending order.
+    Default value : true
+    """
+    ascending: Boolean
+    "When making subsequent calls to retrieve additional results,this is the cursor returned by the last call to this method."
+    cursor: String
+    """
+    Level of details returned in the Actions
+    Available values : STANDARD, EXECUTION
+    """
+    detail_level: turbo_DetailLevel
+    "UUID of the entity"
+    entity_uuid: ID!
+    """
+        This parameter controls how the entity will be expanded when searching for related entities. When true, composite entities (like datacenters) within the scope will be expanded to their contained entities (like physical machines) before traversing the supply chain looking for related entities of a given type. When false, the supply chain of the composite entity (e.g. datacenter) itself will be traversed. Defaults to false.
+    Default value : false
+    """
+    forceExpansionOfAggregatedEntities: Boolean
+    "The maximum number of items to return. Must be a positive integer. If not set, the server will provide a default."
+    limit: Int
+    """
+     The field to order the results by.
+    Available values : NAME, SEVERITY, RISK_CATEGORY, SAVINGS, CREATION_DATE, DISRUPTIVENESS, REVERSIBILITY, IDLE_TIME, FILE_SIZE, RISK, DATE_EXECUTED, EXECUTION_ERROR, IMPORTANCE
+    """
+    order_by: turbo_OrderBy
+  ): [turbo_Action]
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  """
+  simple entity search
+  TODO: add in futher arguments
+  """
+  turbo_entitySearch(
+    """
+    Whether to arrange in ascending (true) or descending (false) order.
+    Default value : true
+    """
+    ascending: Boolean
+    "When making subsequent calls to retrieve additional results, this is the cursor to include in the next request for pagination."
+    cursor: String
+    "one of:  compact, entity, aspects"
+    detail_type: String
+    """
+    Environment type
+    Available values : HYBRID, CLOUD, ONPREM, UNKNOWN
+    """
+    environment_type: turbo_EnvironmentTypes
+    """
+    Filter by group origin. DISCOVERED groups are groups discovered by managed targets.USER groups are groups created within the product, and SYSTEM groups are those created internally
+    Available values : DISCOVERED, USER, SYSTEM
+    """
+    group_origin: turbo_GroupOrigin
+    """
+    GroupType is one of: Group, Resource, Cluster, VMCluster, StorageCluster,
+    BusinessAccountFolder, BillingFamily, NodePool
+    """
+    group_type: String
+    "The maximum number of items to return. Must be a positive integer. If not set, the server will provide a service-specific maximum limit"
+    limit: Int
+    """
+     The field to order the results by.
+    Available values : NAME, UTILIZATION, SEVERITY, COST
+    Default value : NAME
+    """
+    order_by: turbo_SearchOrderBy
+    "The probe types used to filter results, server will only return entities discovered by targets in the provided probe types, valid inputs can be obtained through endpoint /targets/specs. NB: Cloud targets have additional infrastructure type, like 'AWS Infrastructure', 'Azure Infrastructure' and 'GCP Infrastructure'"
+    probe_types: [String]
+    "query to apply"
+    q: String
+    """
+    The query type can be exact, regex or contains
+    Available values : EXACT, REGEX, CONTAINS
+    """
+    query_type: turbo_QueryType
+    "scopes"
+    scopes: [String]
+    "state"
+    state: String
+    "Object types such as VirtualMachine, BusinessApplications, etc."
+    types: [String]
+  ): [turbo_Entity]
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  "TODO: add the POST version that has additional filters as needed."
+  turbo_entitySearchFiltered: [turbo_Action]
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  """
+  /api/v3/markets/{market_uuid}/actions
+  default market is "Market"
+  """
+  turbo_marketActions(
+    ascending: Boolean
+    cursor: String
+    detail_level: turbo_DetailLevel
+    environment_type: turbo_EnvironmentTypes
+    limit: Int
+    market_uuid: ID! = "Market"
+    order_by: turbo_OrderBy
+  ): [turbo_Action]
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  """
+  /api/v3/markets/{market_uuid}/actions POST
+  default market is "Market"
+  """
+  turbo_marketActionsFiltered(
+    ascending: Boolean = true
+    cursor: Int = 0
+    detailLevel: turbo_DetailLevel
+    endTime: String
+    environment_type: turbo_EnvironmentTypes
+    groupBy: [String!]
+    limit: Int = 1000
+    market_uuid: ID! = "Market"
+    order_by: turbo_OrderBy = SEVERITY
+    relatedCloudServiceProviderIds: [String!]
+    relatedEntityTypes: [String!]
+    startTime: String
+    tagValueFilter: turbo_TagValueFilterInput
+    targetEntityTypes: [String!]
+  ): [turbo_Action]
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+  turbo_marketEntities(
+    ascending: Boolean
+    cursor: Int
+    limit: Int
+    market_uuid: ID! = "Market"
+    order_by: turbo_OrderBy
+  ): [turbo_Entity]
+    @graphql(
+      endpoint: "https://watzen.us-east-a.ibm.stepzen.net/solis-dal/federated-all/graphql"
+      headers: [
+        {
+          name: "authorization"
+          value: "REDACTED"
+        }
+      ]
+    )
+}
+
+"API key"
+type concert_ApiKey {
+  "API key value"
+  apikey: String
+}
+
+"API key date information"
+type concert_ApiKeyDate {
+  "Date when the API key was created"
+  created_on: Int
+}
+
+type concert_AppComponentCount {
+  "Count of environments"
+  environments: Int
+  "Count of images"
+  images: Int
+  "Count of libraries"
+  libraries: Int
+  "Count of repositories"
+  source_repos: Int
+}
+
+type concert_AppEnvironment {
+  "Role of the auth user for the entity"
+  auth_user_role: String
+  "Description of Environment"
+  description: String
+  "ID for the Environment"
+  id: String!
+  "Environment last updated by"
+  last_updated_by: String!
+  "Last modified date"
+  last_updated_on: Int
+  "Name of the Environment"
+  name: String!
+  "platform_k8 of the Environment"
+  platform_k8: String
+  "Purpose of the Environment"
+  purpose: String
+  "Region of the Environment"
+  region: String
+  "Tags of Environment"
+  tags: [concert_TagsPrototype!]
+  "Type of the Environment"
+  type: String
+}
+
+type concert_Application {
+  "Application associations"
+  associations: concert_ApplicationAssociationsInfo
+  "Role of the auth user for the application"
+  auth_user_role: String
+  "Business id of application"
+  business_id: String
+  "Business name of application"
+  business_name: String
+  "Array of units of a business"
+  business_units: [String!]!
+  "The application created time"
+  created_on: Int
+  "The criticality of the application"
+  criticality: Int!
+  "Data impact risk of the application"
+  data_impact_risk: Int!
+  "The description of the application"
+  description: String
+  "ID of the application"
+  id: String!
+  "Application last modified by"
+  last_modified_by: String
+  "Application last updated by"
+  last_updated_by: String
+  "The last updated time of the application"
+  last_updated_on: Int
+  "Current state of the application"
+  latest: Boolean!
+  "Name of the application"
+  name: String!
+  "Application release properties"
+  properties: concert_ApplicationReleaseProperties!
+  "The resilience is enabled / disabled on the application"
+  resilience_status: String
+  "Application revenue per hour"
+  revenue_per_hour: Float
+  "Application belongs to sample data"
+  sample: Boolean!
+  "Status of the application"
+  status: String
+  "The tags of the application"
+  tags: [concert_TagsPrototype!]!
+  "The version of the application"
+  version: String
+}
+
+type concert_ApplicationAssociationsInfo {
+  "Array of build artifacts of an application"
+  build_artifacts: [concert_BuildArtifact!]!
+  "Array of environments of an application"
+  environments: [concert_AppEnvironment!]!
+  "Releases of the application"
+  releases: [concert_Release!]!
+  "Array of repos of an application"
+  source_repos: [concert_SourceRepo!]!
+}
+
+type concert_ApplicationCollection {
+  "List of applications"
+  applications: [concert_Application!]!
+}
+
+"Application details for filtering"
+type concert_ApplicationDetails {
+  "Application ID"
+  application_id: String
+  "Release versions"
+  release_version: [String]
+}
+
+type concert_ApplicationFilters {
+  "Filters applicable to applications"
+  application_filters: [concert_FiltersValues!]
+}
+
+type concert_ApplicationReleaseProperties {
+  "Application revenue per hour"
+  revenue: Float
+}
+
+type concert_ApplicationSbomsCollection {
+  "ConcertDef sbom"
+  sboms: [concert_ConcertDefSbom!]!
+}
+
+"Custom details for assessment"
+type concert_AssessmentCustomDetails {
+  "Assessment comments"
+  comments: String
+  "Complexity assessment"
+  complexity: String
+  "Effort required"
+  effort: String
+  "Guidance information"
+  guidance: String
+}
+
+"Build artifacts associated with a vulnerability"
+type concert_AssociatedBuildArtifacts {
+  "Digest of the artifact"
+  digest: String
+  "ID of the build artifact"
+  id: String
+  "Name of the artifact"
+  name: String
+  "Tag of the artifact"
+  tag: String
+  "Type of the artifact"
+  type: String
+}
+
+type concert_AssociationID {
+  "ID of associated component"
+  id: String!
+}
+
+type concert_BuildArtifact {
+  "Associations of the build artifact"
+  associations: concert_BuildArtifactAssociations
+  "BOM reference link"
+  bom_ref: String
+  "Image cyclonedx_link"
+  cyclonedx_link: String
+  "Data impact risk of image"
+  data_impact_risk: Int
+  "Image digest"
+  digest: String
+  "Filename of library"
+  file_name: String
+  "Image ID"
+  id: String!
+  "Image tag"
+  image_tag: String
+  "Image was last updated by"
+  last_updated_by: String
+  "Image last updated time"
+  last_updated_on: Int
+  "Name of the image"
+  name: String!
+  "PURL of library"
+  purl: String
+  "Scope of library"
+  scope: String
+  "Tags of the image"
+  tags: [concert_TagsPrototype!]!
+  "Type of the artifact"
+  type: concert_ArtifactType!
+  "URI of the image"
+  uri: String
+  "URL of library"
+  url: String
+  "Version of library"
+  version: String
+}
+
+type concert_BuildArtifactAssociations {
+  "Associated access points"
+  access_points: [concert_AssociationID!]!
+  "Associated applications"
+  applications: [concert_Release!]!
+  "Associated environments"
+  environments: [concert_AssociationID!]!
+  "Associated repositories"
+  source_repos: [concert_AssociationID!]!
+}
+
+"Available filters for CVEs"
+type concert_CVEFilters {
+  "Application filters"
+  application: [concert_ApplicationDetails]
+  "Exception requested filters"
+  has_exceptions_requested: [Boolean]
+  "Open tickets filters"
+  has_open_tickets: [Boolean]
+  "Unassessed findings filters"
+  has_unassessed_findings: [Boolean]
+  "Priority filters"
+  highest_finding_priority: [String]
+  "Scan type filters"
+  scan_type: [String]
+}
+
+type concert_Checks {
+  "Check Category of package"
+  category: String
+  "ckname of package"
+  ckname: String
+  "Check Reason of package"
+  reason: String
+  "Check Score of package"
+  score: Int
+}
+
+type concert_ConcertDefSbom {
+  "El link"
+  el_link: String
+  "Path of the SBOM file"
+  el_path: String
+  "Name of the SBOM file"
+  file_name: String
+  "ID of the sbom"
+  id: String
+  "Last updated by"
+  last_updated_by: String
+  "Last updated on"
+  last_updated_on: Int
+  "Tags of the concertdef_sbom"
+  tags: [String!]!
+  "Timestamp"
+  timestamp: Int
+  "Type of the sbom"
+  type: String
+}
+
+type concert_CveInfo {
+  "CVE"
+  cve: String
+  "Represents if there are any findings of the CVE"
+  exists_in_vulnerabilities: Boolean!
+}
+
+"Vulnerability information for public access points"
+type concert_Cves {
+  "CVE identifier"
+  cve: String
+  "Number of impacted public access points"
+  impacted_public_access_points: Int
+  "Priority classification"
+  priority: String
+  "Risk score"
+  risk_score: Int
+}
+
+"CVE-related statistics"
+type concert_CvesInfo {
+  "Count impacting public access points"
+  impacting_public_access_points: Int
+  "Priority 1 count"
+  priority_1: Int
+  "Total findings"
+  total_findings: Int
+  "Total impacted applications"
+  total_impacted_applications: Int
+  "Total impacted environments"
+  total_impacted_environments: Int
+  "Total impacted public access points"
+  total_impacted_public_access_points: Int
+  "Total unique CVEs"
+  total_unique: Int
+  "Count with exceptions requested"
+  with_exceptions_requested: Int
+  "Count with open tickets"
+  with_open_tickets: Int
+  "Count with unassessed findings"
+  with_unassessed_findings: Int
+}
+
+"CVEs affecting public access points"
+type concert_CvesPublicAccessPoints {
+  "List of CVEs"
+  cves: [concert_Cves]
+  "CVE with highest risk"
+  highest_risk: String
+  "CVE with most impact"
+  most_impact: String
+}
+
+"Exposure associations details"
+type concert_ExposureAssociationsDetails {
+  "Access point IDs"
+  access_points: [String]
+  "Application IDs"
+  applications: [String]
+  "Environment IDs"
+  environments: [String]
+  "Source repository IDs"
+  source_repos: [String]
+}
+
+"Available filters for exposures"
+type concert_ExposureFilters {
+  "Exposure type filters"
+  exposure_type: [String]
+  "Open ticket filters"
+  has_open_ticket: [Boolean]
+  "Solution availability filters"
+  has_solution: [Boolean]
+  "Public access point impact filters"
+  impacts_public_access_point: [Boolean]
+  "Scan type filters"
+  scan_type: [String]
+  "Severity filters"
+  severity: [String]
+  "Status filters"
+  status: [String]
+}
+
+"Exposure details"
+type concert_Exposures {
+  "Additional data"
+  additional_data: String
+  "Assessment ID"
+  assessment_id: String
+  "Assessment status"
+  assessment_status: String
+  "Associations information"
+  associations: concert_ExposureAssociationsDetails
+  "Count of exposures"
+  count: Int
+  "Created timestamp"
+  created_on: Int
+  "CWE ID"
+  cwe_id: String
+  "Description"
+  description: String
+  "Exposure object attribute 1"
+  exposure_object_attr1: String
+  "Exposure object attribute 2"
+  exposure_object_attr2: String
+  "Exposure object attribute 3"
+  exposure_object_attr3: String
+  "Exposure object ID"
+  exposure_object_id: String
+  "Exposed path"
+  exposure_path: String
+  "Exposure type"
+  exposure_type: String
+  "Unique ID"
+  id: String
+  "Whether it's archived"
+  is_archived: Boolean
+  "Associated issues"
+  issues: [concert_Issue]
+  "Last updated by"
+  last_updated_by: String
+  "Last updated timestamp"
+  last_updated_on: Int
+  "Other information"
+  other_info: String
+  "Priority classification"
+  priority: String
+  "Rule ID"
+  rule_id: String
+  "Rule name"
+  rule_name: String
+  "Scan type"
+  scan_type: String
+  "Score"
+  score: Float
+  "Severity level"
+  severity: String
+  "Solution information"
+  solution: String
+  "Status"
+  status: String
+  "Tool names that found this exposure"
+  tool_names: [String]
+  "Tool version"
+  tool_version: String
+  "WASC ID"
+  wasc_id: String
+}
+
+"Collection of exposures"
+type concert_ExposuresCollection {
+  "List of exposures"
+  exposures: [concert_Exposures]
+}
+
+"Exposure-related statistics"
+type concert_ExposuresInfo {
+  "Count impacting public access points"
+  impacting_public_access_points: Int
+  "Priority 1 count"
+  priority_1: Int
+  "Total impacted applications"
+  total_impacted_applications: Int
+  "Total impacted environments"
+  total_impacted_environments: Int
+  "Total impacted public access points"
+  total_impacted_public_access_points: Int
+  "Total unique exposures"
+  total_unique: Int
+  "Count with open tickets"
+  with_open_tickets: Int
+  "Count with solutions"
+  with_solutions: Int
+}
+
+type concert_FilterInfo {
+  "UUID"
+  key: String!
+  "Name"
+  value: String!
+}
+
+type concert_FiltersValues {
+  "Key should be list API parameter name"
+  filter_key: String!
+  "Possible values of filter"
+  filter_values: [concert_FilterInfo!]!
+  "Label be translated string which is shown in UI"
+  label: String!
+  "Type of filter values"
+  type: concert_FilterValueType!
+}
+
+"History details for a vulnerability"
+type concert_HistoryDetails {
+  "Comment about the update"
+  comment: String
+  "State after the update"
+  state: String
+  "When the update occurred"
+  timestamp: Int
+  "Who updated the vulnerability"
+  updated_by: String
+}
+
+"ID and name pair"
+type concert_IDNamePair {
+  "ID"
+  id: String
+  "Name"
+  name: String
+}
+
+"Issue information for a vulnerability"
+type concert_Issue {
+  "Comment about the issue"
+  comment: String
+  "When the issue was fixed"
+  fixed_on: Int
+  "Unique ID of the issue"
+  id: String
+  "Type of ID"
+  id_type: String
+  "Link to the external issue tracking system"
+  issue_link: concert_IssueLink
+  "Who last updated the issue"
+  last_updated_by: String
+  "Last updated timestamp"
+  last_updated_on: Int
+  "When the issue was opened"
+  opened_on: Int
+  "Current status"
+  status: String
+}
+
+type concert_IssueLink {
+  "Array of Assignees"
+  assignees: [String!]!
+  "Represents if the issue is updated"
+  has_issue_updated: Boolean
+  "Issue ID"
+  issue_id: String!
+  "Array of labels"
+  labels: [String!]!
+  "System"
+  system: String!
+  "System Status"
+  system_status: String!
+  "URL"
+  url: String!
+}
+
+type concert_LicenseStatus {
+  "License Name/Id"
+  id: String!
+  "License Status"
+  status: String!
+}
+
+"Most common exposure rule information"
+type concert_MostCommonExposureRule {
+  "Frequency of occurrence"
+  frequency: Int
+  "Priority"
+  priority: String
+  "Rule name"
+  rule_name: String
+}
+
+"Collection of most common exposure rules"
+type concert_MostCommonExposureRules {
+  "Most common exposure rules"
+  exposure_rules: [concert_MostCommonExposureRule]
+}
+
+"Most vulnerable application information"
+type concert_MostVulnerableApplication {
+  "Application ID"
+  id: String
+  "Application name"
+  name: String
+  "Count of priority 1 findings"
+  priority_1_findings: Int
+  "Count of priority 2 findings"
+  priority_2_findings: Int
+  "Count of priority 3 findings"
+  priority_3_findings: Int
+}
+
+"Collection of most vulnerable applications"
+type concert_MostVulnerableApplicationCollection {
+  "List of most vulnerable applications"
+  applications: [concert_MostVulnerableApplication]
+  "Application with most priority 1 findings"
+  most_priority_1_findings: concert_IDNamePair
+  "Application with most total findings"
+  most_total_findings: concert_IDNamePair
+}
+
+type concert_PackageDetailsCollection {
+  "List of packages"
+  packages: [concert_PackageDetailsSummary!]!
+}
+
+type concert_PackageDetailsSummary {
+  "Score of package"
+  avg_score: Float
+  "Backlevel of package"
+  backlevel: String!
+  "Check level info for a package"
+  checks: [concert_Checks!]!
+  "Array of CVEs for a package"
+  cves: [concert_CveInfo!]!
+  "Package default published at"
+  default_published_at: String
+  "Default version of package"
+  default_version: String
+  "Description of package"
+  description: String
+  "Package ID"
+  id: String
+  "Package last updated by"
+  last_updated_by: String
+  "Package last updated time"
+  last_updated_on: Int
+  "Package latest published at"
+  latest_published_at: String
+  "Latest version of package"
+  latest_version: String
+  "License status of the package"
+  license_status: String
+  "License of the package"
+  licenses: [concert_LicenseStatus!]!
+  "Score of package"
+  min_score: Int
+  "Name of the package"
+  name: String!
+  "ossrepo of package"
+  ossrepo: String
+  "Package was published at"
+  published_at: String
+  "Recommendation"
+  recommendation: concert_PackageRecommendation!
+  "References"
+  references: concert_PackageReferences!
+  "Registry / ecosystem of package"
+  registry: String
+  "Source URL of the package"
+  source_url: String
+  "Stat of package"
+  stat: String
+  "Tags of the package"
+  tags: [String!]!
+  "Version of the package"
+  version: String!
+  "Vulnerability count of package"
+  vulnerability_count: Int!
+}
+
+type concert_PackageRecommendation {
+  "Action to perform"
+  action: String
+  "Recommendation created date"
+  created_date: Int
+  "Recommendation Description"
+  description: String
+  "Recommendation for action"
+  recommendation: String
+  "Recommendation ID"
+  recommendation_id: String
+  "Type of the risk"
+  risk_type: String
+}
+
+type concert_PackageReferences {
+  "Total count of images related to a package"
+  images_count: Int!
+  "Total count of libraries related to a package"
+  libraries_count: Int!
+  "Total count of repositories related to a package"
+  repositories_count: Int!
+}
+
+"Package vulnerability information"
+type concert_PackageVulnerability {
+  "Average score"
+  avg_score: Float
+  "CVE identifier"
+  cve: String
+  "Findings ID"
+  findings_id: String
+  "Fixed version"
+  fixed_version: String
+  "Package name"
+  package_name: String
+  "Package version"
+  package_version: String
+  "Risk score"
+  risk_score: Int
+}
+
+"Collection of package vulnerabilities"
+type concert_PackageVulnerabilityCollection {
+  "Package vulnerabilities"
+  package_vulnerabilities: [concert_PackageVulnerability]
+}
+
+type concert_Release {
+  "Association ID"
+  id: String!
+  "Release version"
+  version: String
+}
+
+type concert_RepositoryAssociations {
+  "Associated build artifacts"
+  build_artifacts: [concert_AssociationID!]!
+}
+
+"Complete blast radius graph for a vulnerability"
+type concert_SbomBlastRadius {
+  "Application nodes"
+  applications: [concert_SbomBlastRadiusNodes]
+  "Build artifact nodes"
+  build_artifacts: [concert_SbomBlastRadiusNodes]
+  "CVE nodes"
+  cves: [concert_SbomBlastRadiusNodes]
+  "Environment nodes"
+  environments: [concert_SbomBlastRadiusNodes]
+  "Package nodes"
+  packages: [concert_SbomBlastRadiusNodes]
+  "Private access point nodes"
+  private_access_points: [concert_SbomBlastRadiusNodes]
+  "Public access point nodes"
+  public_access_points: [concert_SbomBlastRadiusNodes]
+  "Repository nodes"
+  repositories: [concert_SbomBlastRadiusNodes]
+  "SBOM nodes"
+  sboms: [concert_SbomBlastRadiusNodes]
+}
+
+"Node in the blast radius graph"
+type concert_SbomBlastRadiusNodes {
+  "Blast radius relationships"
+  blast_radius: concert_SbomBlastRadiusRelationNodes
+  "Node caption"
+  caption: String
+  "Node ID"
+  id: String
+  "Node label"
+  label: String
+  "Version information"
+  version: String
+}
+
+"Relationships between nodes in the blast radius graph"
+type concert_SbomBlastRadiusRelationNodes {
+  "Access point IDs"
+  access_points: [String]
+  "Application IDs"
+  applications: [String]
+  "Build artifact IDs"
+  build_artifacts: [String]
+  "Environment IDs"
+  environments: [String]
+  "Package IDs"
+  packages: [String]
+  "Repository IDs"
+  repositories: [String]
+}
+
+"Scan information for a vulnerability"
+type concert_Scan {
+  "Created timestamp"
+  created_on: Int
+  "Whether the scan is archived"
+  is_archived: Boolean
+  "Scan object attribute 1"
+  scan_object_attr1: String
+  "Scan object attribute 2"
+  scan_object_attr2: String
+  "Scan object attribute 3"
+  scan_object_attr3: String
+  "Scan object ID"
+  scan_object_id: String
+  "Scan object name"
+  scan_object_name: String
+  "Scan systems that performed the scan"
+  scan_systems: [String]
+  "Scan type"
+  scan_type: String
+  "Updated timestamp"
+  updated_on: Int
+}
+
+"Collection of vulnerability scans"
+type concert_ScanCollection {
+  "List of scans"
+  scans: [concert_Scan]
+}
+
+type concert_SourceRepo {
+  "Associations of the repository"
+  associations: concert_RepositoryAssociations
+  "Branch of repository"
+  branch: String
+  "Commit SHA"
+  commit_sha: String
+  "Cyclonedx link of repository"
+  cyclonedx_link: String
+  "Repository ID"
+  id: String!
+  "Repository was last updated by"
+  last_updated_by: String!
+  "Repository last updated time"
+  last_updated_on: Int!
+  "Name of the repository"
+  name: String!
+  "Repository URL"
+  repo_url: String!
+  "Tags of the repository"
+  tags: [concert_TagsPrototype!]!
+}
+
+"Success response"
+type concert_SuccessResponse {
+  "Message"
+  message: String
+  "Message code"
+  message_code: String
+}
+
+type concert_TagsPrototype {
+  "Color of the tag in hexadecimal format"
+  color: String!
+  "Description of the tag"
+  description: String
+  "Name of the tag (used as primary key)"
+  name: String!
+}
+
+"JWT details"
+type concert_TokenDetails {
+  "Display name"
+  display_name: String
+  "Token expiry time"
+  expiry: Int
+  "Unique ID of your Concert instance"
+  instance_id: String
+  "Return true if user is authenticated"
+  is_authenticated: Boolean!
+  "Quickstart value"
+  quickstart: Boolean!
+  "User roles"
+  roles: [String]!
+  "JWT token"
+  token: String
+  "Username"
+  username: String
+}
+
+"Summary of vulnerability assessments by status"
+type concert_VulnerabilitiesAssessmentSummary {
+  "Count of closed vulnerabilities"
+  closed: Int
+  "Count of approved exceptions"
+  exception_approved: Int
+  "Count of exception requests"
+  exception_requested: Int
+  "Count of false positives"
+  false_positive: Int
+  "Count of fixes in progress"
+  fix_in_progress: Int
+  "Count of in-progress assessments"
+  in_progress: Int
+  "Count of unassessed vulnerabilities"
+  un_assessed: Int
+}
+
+"CVE highlight summary"
+type concert_VulnerabilitiesCveHighlightSummary {
+  "Whether attention is required"
+  attention_required: Boolean
+  "CVE statistics"
+  cves: concert_CvesInfo
+}
+
+"Exposure highlight summary"
+type concert_VulnerabilitiesExposureHighlightSummary {
+  "Whether attention is required"
+  attention_required: Boolean
+  "Exposure statistics"
+  exposures: concert_ExposuresInfo
+}
+
+"Summary of vulnerabilities by severity"
+type concert_VulnerabilitiesSummary {
+  "Count of critical severity vulnerabilities"
+  critical: Int
+  "Count of high severity vulnerabilities"
+  high: Int
+  "Count of low severity vulnerabilities"
+  low: Int
+  "Count of medium severity vulnerabilities"
+  medium: Int
+}
+
+"Vulnerability definition with detailed information"
+type concert_Vulnerability {
+  "Impacted access point count"
+  access_point_count: Int
+  "Alternative vulnerability identifiers"
+  aliases: [String]
+  "Impacted application count"
+  application_count: Int
+  "Associations for this vulnerability"
+  associations: concert_VulnerabilityAssociations
+  "Comment"
+  comment: String
+  "Component ID"
+  component_id: String
+  "Component type"
+  component_type: concert_ComponentType
+  "Custom score"
+  custom_score: Float
+  "CVE identifier"
+  cve: String
+  "CVSS score"
+  cvss: Float
+  "Deprioritized findings count"
+  deprioritized_findings: Int
+  "Vulnerability description"
+  description: String
+  "Exceptions requested count"
+  exceptions_requested: Int
+  "Exception requested status"
+  exceptions_requested_count: String
+  "Vulnerability findings"
+  findings: [concert_VulnerabilityAssociationComponent]
+  "Whether exceptions have been requested"
+  has_exceptions_requested: Boolean
+  "Whether there are open tickets"
+  has_open_tickets: Boolean
+  "Whether there are unassessed findings"
+  has_unassessed_findings: Boolean
+  "Highest finding priority"
+  highest_finding_priority: String
+  "Highest finding risk score"
+  highest_finding_risk_score: Int
+  "Open tickets count"
+  open_tickets: Int
+  "OSV response message"
+  osv_response_message: String
+  "Package name"
+  package_name: String
+  "Package type"
+  package_type: String
+  "Package version"
+  package_version: String
+  "Priority 1 findings count"
+  priority_1_findings: Int
+  "Priority 2 findings count"
+  priority_2_findings: Int
+  "Priority 3 findings count"
+  priority_3_findings: Int
+  "Related CVEs"
+  related_cves: [String]
+  "Severity level"
+  severity: String
+  "State of the assessment"
+  state: concert_AssessmentState
+  "Total findings count"
+  total_findings: Int
+  "Number of unassessed findings"
+  unassessed_findings: Int
+  "CVSS vector string"
+  vector: String
+  "Vulnerability findings ID"
+  vulnerability_findings_id: String
+  "Watson X details"
+  wx_details: String
+  "Watson X recommendation"
+  wx_recommendation: String
+}
+
+"Application details from vulnerability context"
+type concert_VulnerabilityApplication {
+  "Application description"
+  description: String
+  "Application ID"
+  id: String
+  "Last updated by"
+  last_updated_by: String
+  "Last updated timestamp"
+  last_updated_on: Int
+  "Application name"
+  name: String
+  "Application state"
+  state: concert_ApplicationState
+  "Application tags"
+  tags: [String]
+  "Application version"
+  version: String
+}
+
+"Collection of applications affected by a vulnerability"
+type concert_VulnerabilityApplicationCollection {
+  "Affected applications"
+  applications: [concert_VulnerabilityApplication]
+}
+
+"Component associations for a vulnerability"
+type concert_VulnerabilityAssociationComponent {
+  "Application ID"
+  application_id: String
+  "Application name"
+  application_name: String
+  "Application version"
+  application_version: String
+  "Custom assessment details"
+  assessment_custom_details: concert_AssessmentCustomDetails
+  "Assessment ID"
+  assessment_id: String
+  "Assessment state"
+  assessment_state: String
+  "Comment"
+  comment: String
+  "Custom risk score"
+  custom_score: Float
+  "Fix by date"
+  fix_by: Int
+  "Fixed on date"
+  fixed_on: Int
+  "Fixed version available"
+  fixed_version: String
+  "Whether a fix is available"
+  has_fix: Boolean
+  "History of changes"
+  history: [concert_HistoryDetails]
+  "Unique ID of the finding"
+  id: String
+  "When issue was opened"
+  issue_opened_on: Int
+  "Issue status"
+  issue_status: String
+  "Associated issues"
+  issues: [concert_Issue]
+  "Who last updated"
+  last_updated_by: String
+  "Last update timestamp"
+  last_updated_on: Int
+  "Package ID"
+  package_id: String
+  "Package name"
+  package_name: String
+  "Path to the package"
+  package_path: String
+  "Package type"
+  package_type: String
+  "Package version"
+  package_version: String
+  "Priority classification"
+  priority: String
+  "Recommendation"
+  recommendation: String
+  "Resource name"
+  resource_name: String
+  "Resource reference ID"
+  resource_reference_id: String
+  "Resource type"
+  resource_type: String
+  "Risk score"
+  risk_score: Int
+  "Scan systems that found the vulnerability"
+  scan_systems: [String]
+  "Source entity ID"
+  source_entity_id: String
+  "Source entity name"
+  source_entity_name: String
+  "Type of source entity"
+  source_entity_type: concert_SourceEntityType
+  "Weighted score"
+  weighted_score: Float
+}
+
+"Associations of a vulnerability"
+type concert_VulnerabilityAssociations {
+  "Associated build artifacts"
+  build_artifacts: [concert_AssociatedBuildArtifacts]
+}
+
+"Collection of vulnerabilities"
+type concert_VulnerabilityCollection {
+  "List of CVEs"
+  cves: [concert_Vulnerability]
+}
+
+type concert_VulnerabilityDetailsCollection {
+  "Get list of vulnerabilities"
+  vulnerability_details: [concert_Vulnerability!]!
+}
+
+"Vulnerable application details"
+type concert_VulnerableApplications {
+  "Application ID"
+  application_id: String
+  "Cost information"
+  cost: String
+  "Number of CVEs"
+  cves: Int
+  "Number of impacted public APIs"
+  impacted_public_api: Int
+  "Risk score"
+  risk_score: Float
+}
+
+"Collection of vulnerable applications"
+type concert_VulnerableApplicationsCollection {
+  "Top vulnerable applications"
+  vulnerable_applications: [concert_VulnerableApplications]
+}
+
+"Collection of workspace repositories"
+type concert_WorkspaceRepositoryCollection {
+  "Source repositories"
+  source_repos: [concert_WorkspaceRepositorySummary]
+}
+
+"Source repository summary"
+type concert_WorkspaceRepositorySummary {
+  "Branch name"
+  branch: String
+  "Commit SHA"
+  commit_sha: String
+  "CycloneDX link"
+  cyclonedx_link: String
+  "Repository ID"
+  id: String
+  "Last updated by"
+  last_updated_by: String
+  "Last updated timestamp"
+  last_updated_on: Int
+  "Repository name"
+  name: String
+  "Repository URL"
+  repo_url: String
+  "Repository tags"
+  tags: [concert_TagsPrototype]
+}
+
+type instana_ApplicationConnection {
+  edges: [instana_ApplicationEdge]
+  pageInfo: PageInfo!
+}
+
+type instana_ApplicationEdge {
+  cursor: String
+  node: instana_ApplicationPerspective
+}
+
+"Application Perspectives."
+type instana_ApplicationPerspective implements instana_Entity {
+  "Here, `ALL` Application Boundary Scope is considered."
+  boundaryScope: instana_BoundaryScope!
+  entityType: instana_EntityType
+  "Unique ID of the Application Perspective. Eg: `Av62RoIKQv-A3n6DbMQh9g`."
+  id: ID!
+  "Name of the Application Perspective. Eg: `app1`."
+  label: String!
+  "Services."
+  services(
+    filter: instana_ApplicationServiceFilter
+    first: Int! = 10
+  ): [instana_ApplicationService]
+  to: String!
+  "lists turbonomics applications who name matches the instana application label"
+  turbonomicsApplication(
+    ascending: Boolean
+    cursor: String
+    environment_type: turbo_EnvironmentTypes = HYBRID
+    limit: Int
+    order_by: turbo_SearchOrderBy
+    query_type: turbo_QueryType = EXACT
+  ): [turbo_Entity]
+  windowSize: String!
+}
+
+"Application service."
+type instana_ApplicationService implements instana_Entity {
+  "Endpoints."
+  endpoints: [instana_ServiceEndpoint]
+  entityType: instana_EntityType
+  "Unique ID of the Service. Eg: 3feb3dcd206c166ef2b41c707e0cd38d7cd325aa"
+  id: ID!
+  "Name of the Service. Eg: payment."
+  label: String!
+  "List of technologies: Eg: `[\"springbootApplicationContainer\"]`"
+  technologies: [String]
+  "Types of endpoints the service consists of."
+  types: [instana_ServiceType]
+}
+
+"instana_Entity mock concrete type."
+type instana_Entity__Mock implements instana_Entity {
+  entityType: instana_EntityType
+  "Unique ID of the entity."
+  id: ID!
+  "Name of the entity."
+  label: String!
+}
+
+"Service endpoint."
+type instana_ServiceEndpoint implements instana_Entity {
+  entityType: instana_EntityType
+  "Unique ID of the endpoint."
+  id: ID!
+  "Name of the endpoint. Eg: payment."
+  label: String!
+  syntheticType: instana_SyntheticType
+  "List of technologies: Eg: `[\"springbootApplicationContainer\"]`"
+  technologies: [String]!
+  "Types of the endpoint."
+  type: instana_ServiceType!
+}
+
+type instana__entities_200_response {
+  adjustedTimeframe: instana_mutation_entities_adjustedTimeframe
+  canLoadMore: Boolean
+  items: [instana_mutation_entities_items_items]!
+  next: JSON
+  "represents the total number of results"
+  totalHits: instana_BigInt
+}
+
+type instana__query_topology_edges_items {
+  "ID of the outgoing GraphEdge."
+  destination: String
+  relation: instana__query_topology_edges_items_relation
+  "ID of the incoming GraphEdge."
+  source: String
+}
+
+type instana__query_topology_nodes_items {
+  data: JSON
+  entityId: instana__query_topology_nodes_items_entityId
+  "GraphNode ID."
+  id: String
+  "Label of the entity"
+  label: String
+  "Name of the plugin"
+  plugin: String
+}
+
+type instana__query_topology_nodes_items_entityId {
+  host: String!
+  "Plugin name"
+  pluginId: String!
+  "Steady identifier for the entity."
+  steadyId: String!
+}
+
+type instana__topology_200_response {
+  edges: [instana__query_topology_edges_items]
+  nodes: [instana__query_topology_nodes_items]
+}
+
+type instana_callGroup_200_response {
+  adjustedTimeframe: instana_callGroup_adjustedTimeframe
+  "Determine if additional data is available when a new query is made using the cursor from the last item in the `items` list."
+  canLoadMore: Boolean
+  """
+  Represents an array of call group item containing several attributes that describe its properties.
+  The item includes fields such as cursor, metrics, name, and timestamp, which provide detailed information about the item.
+  """
+  items: [instana_callGroup_items_items]!
+  "The total number of items that match a given filter"
+  totalHits: instana_BigInt
+  "For calls and EUM beacons, one row can represent multiple real items (batched call, sample multiplicity)"
+  totalRepresentedItemCount: instana_BigInt
+  "For calls and EUM beacons, only a subset is retained for historic data. Each retained row can represent multiple real items due to batching."
+  totalRetainedItemCount: instana_BigInt
+}
+
+"""
+Time frame provided in API request is slightly adjusted in response for faster API response.
+For example, In request payload, if timeframe is 08:03 - 14:03, which is a 6 hour window size. It is adjusted to 08:05 - 14:00
+Another example, In request payload, if timeframe is 08:20 - 08:20 (next day) which is a 24h window size. It is adjusted to 08:30 - 08:00 (next day)
+"""
+type instana_callGroup_adjustedTimeframe {
+  "end of timeframe expressed as the Unix epoch time in milliseconds. Eg: `ISO 8601` standard time `2024-06-27T05:05:55.615Z` can be represented as `1719464755615` in Unix epoch time in milliseconds."
+  to: instana_BigInt!
+  "windowSize in milliseconds"
+  windowSize: instana_BigInt
+}
+
+"""
+Represents an array of call group item containing several attributes that describe its properties.
+The item includes fields such as cursor, metrics, name, and timestamp, which provide detailed information about the item.
+"""
+type instana_callGroup_items_items {
+  cursor: JSON!
+  """
+  Grouped metric details like `errors.mean`, `calls.sum`.
+  It is usually a array of key-value pair. Format of key is `metric.aggregation.granularity`, for example: `latency.p75.360`.
+  Format of value is `[earliest timestamp, value of key]`, for example: `[1725602720000, 0.013141001434936938]`.
+  """
+  metrics: JSON!
+  "Name of the group."
+  name: String!
+  "Earliest timestamp of the call from the group"
+  timestamp: instana_BigInt
+}
+
+"""
+Time frame provided in API request is slightly adjusted in response for faster API response.
+For example, In request payload, if timeframe is 08:03 - 14:03, which is a 6 hour window size. It is adjusted to 08:05 - 14:00
+Another example, In request payload, if timeframe is 08:20 - 08:20 (next day) which is a 24h window size. It is adjusted to 08:30 - 08:00 (next day)
+"""
+type instana_mutation_entities_adjustedTimeframe {
+  "end of timeframe expressed as the Unix epoch time in milliseconds. Eg: `ISO 8601` standard time `2024-06-27T05:05:55.615Z` can be represented as `1719464755615` in Unix epoch time in milliseconds."
+  to: instana_BigInt!
+  "windowSize in milliseconds"
+  windowSize: instana_BigInt
+}
+
+type instana_mutation_entities_items_items {
+  entityHealthInfo: instana_mutation_entities_items_items_entityHealthInfo
+  label: String
+  metrics: JSON
+  plugin: String
+  snapshotId: String
+  tags: JSON
+  "Epoch time in milliseconds if the snapshot is offline. Set to 9223372036854775807 if the snapshot is online."
+  time: instana_BigInt
+}
+
+type instana_mutation_entities_items_items_entityHealthInfo {
+  maxSeverity: instana_NonNegativeFloat
+  openIssues: [instana_mutation_entities_items_items_entityHealthInfo_openIssues_items]!
+}
+
+type instana_mutation_entities_items_items_entityHealthInfo_openIssues_items {
+  end: instana_BigInt
+  endpointServiceId: instana_mutation_manuallyCloseEvent_endpointServiceId
+  entityId: instana_mutation_manuallyCloseEvent_entityId!
+  entityType: instana_mutation_manuallyCloseEvent_entityType
+  id: instana_mutation_manuallyCloseEvent_id!
+  metadata: JSON
+  metricAccessId: instana_mutation_manuallyCloseEvent_metricAccessId
+  plugin: instana_mutation_manuallyCloseEvent_plugin!
+  problem: instana_mutation_manuallyCloseEvent_problem
+  rca: JSON
+  start: instana_BigInt
+  state: instana_mutation_manuallyCloseEvent_state!
+  type: instana_mutation_manuallyCloseEvent_type!
+}
+
+type instana_mutation_manuallyCloseEvent_problem {
+  fixSuggestion: instana_mutation_manuallyCloseEvent_problem_fixSuggestion
+  id: instana_mutation_manuallyCloseEvent_problem_id!
+  problemText: instana_mutation_manuallyCloseEvent_problem_problemText
+  severity: Int
+}
+
+type turbo_Action {
+  "actionID"
+  actionID: ID
+  "ID for the action, which will persist across restarts\""
+  actionImpactID: ID
+  actionMode: turbo_ActionMode
+  actionSchedule: turbo_ActionSchedule
+  actionState: turbo_ActionState
+  actionType: turbo_ActionType
+  clearTime: DateTime
+  "compound move actions"
+  compoundActions: [turbo_CompoundActionsEntry]
+  createTime: DateTime
+  """
+  Current entity
+  e.g. the current host that a VM resides on for a VM move action
+  """
+  currentEntity: turbo_CurrentEntity
+  "The region (DataCenter) where the current service entity is located, for cloud migration actions"
+  currentLocation: turbo_CurrentLocation
+  currentValue: Float
+  "describing the action"
+  details: String
+  """
+  A user readable name of the api object.
+  Cannot be blank.
+  The UTF-8 encoding must be at most 255 bytes."
+  """
+  displayName: String
+  "Characteristics of the execution of the Action. Include disruptiveness and reversibility."
+  entityCharacteristics: JSON
+  "Characteristics of the execution of the Action. Include disruptiveness and reversibility."
+  executionCharacteristics: turbo_ExecutionCharacteristics
+  "name under which this action appears in third-party software or external approval backend"
+  externalActionName: String
+  "URL to third-party software showing this action. Suitable for external action approval"
+  externalActionUrl: String
+  importance: Float
+  "Market ID associated with the requested items"
+  marketID: ID
+  "Destination entity, such as the host that a VM will move to for a VM move action"
+  newEntity: turbo_NewEntity
+  "The region, represented as a DataCenter entity, where the target service entity will be located for cloud migration actions"
+  newLocation: turbo_NewLocation
+  newValue: Float
+  "policy associated with the action"
+  policy: JSON
+  """
+  Description(s) of any prerequisite(s) that must occur before execution is possible.
+  If this field is populated, the action would otherwise be executable but has been blocked by this prerequisite, and is displayed accordingly.
+  If this field is not populated, no prerequisite has caused the action mode to be modified, and the action is displayed as normal.
+  """
+  prerequisites: [String]
+  "generated using the Prioritze Automationsetting, indicating that it is possible to have more savings if these opportunities are satisfied"
+  prioritizedAutomationOpportunities: [String]
+  relatedActionsCountByType: turbo_RelatedActionsCountByType
+  "The related settings policies associated with the action"
+  relatedSettingsPolicies: JSON
+  "The Reserved Instance associated with the action"
+  reservedInstance: JSON
+  "The platform of the recommended RI if the action has a supersaving"
+  reservedInstancePlatform: String
+  resizeAttribute: turbo_ResizeAttribute
+  "Cause of the action"
+  risk: turbo_Risk
+  source: turbo_ActionSource
+  "Collected monitoring statistics"
+  stats: [turbo_StatsEntry]
+  "Target entity for an action. For example, the VM in a Resize Action, or the host for a VM move"
+  target: turbo_Target
+  template: turbo_Template
+  updateTime: DateTime
+  uuid: ID
+  valueUnits: String
+  "\"Virtual Disk used for the action, for example in a storage move"
+  virtualDisks: [turbo_VirtualDisksEntry]
+}
+
+"""
+actions for supply chain "Market" (root)
+
+import curl isn't a good starting point...
+"""
+type turbo_ActionSchedule {
+  acceptedByUserForMaintenanceWindow: Boolean
+  displayName: String
+  mode: String
+  nextOccurrence: DateTime
+  nextOccurrenceTimestamp: Float
+  timeZoneId: String
+  uuid: ID
+}
+
+type turbo_AttachedVirtualMachine {
+  className: String
+  displayName: String
+  uuid: ID
+}
+
+type turbo_BusinessAccount {
+  className: String
+  discoveredBy: turbo_DiscoveredBy
+  displayName: String
+  environmentType: String
+  staleness: String
+  state: String
+  tags: JSON
+  uuid: ID
+  """
+  possibly transform as vendorIds is a JSON dict indexed by keyword.
+      "vendorIds": {
+        "Turbonomic Sales": "https://www.googleapis.com/compute/v1/projects/turbonomic-sales/zones/us-central1-c/disks/disk-translator-translate-6ml7q",
+        "turbonomic-qe-115558894891411855705": "gcp::REGION::us-central1"
+
+      },
+  """
+  vendorIds: JSON
+}
+
+type turbo_Capacity {
+  avg: Float
+  max: Float
+  min: Float
+  total: Float
+}
+
+type turbo_CompoundActionsEntry {
+  actionMode: String
+  actionState: String
+  actionType: String
+  currentEntity: turbo_CurrentEntity
+  currentLocation: turbo_CurrentLocation
+  currentValue: Float
+  details: String
+  displayName: String
+  newEntity: turbo_NewEntity
+  newLocation: turbo_NewLocation
+  newValue: Float
+  resizeAttribute: String
+  risk: turbo_Risk
+  target: turbo_Target
+  valueUnits: String
+}
+
+type turbo_ConnectedEntitiesEntry {
+  className: String
+  discoveredBy: turbo_DiscoveredBy
+  displayName: String
+  environmentType: String
+  state: String
+  tags: JSON
+  uuid: ID
+  vendorIds: JSON
+}
+
+type turbo_ConsumersEntry {
+  className: String
+  displayName: String
+  uuid: ID
+}
+
+type turbo_CurrentEntity {
+  aspects: JSON
+  className: String
+  discoveredBy: turbo_DiscoveredBy
+  displayName: String
+  environmentType: String
+  state: String
+  tags: JSON
+  uuid: ID
+  vendorIds: JSON
+}
+
+type turbo_CurrentLocation {
+  className: String
+  discoveredBy: turbo_DiscoveredBy
+  displayName: String
+  environmentType: String
+  uuid: ID
+  vendorIds: JSON
+}
+
+type turbo_DataCenter {
+  className: String
+  displayName: String
+  uuid: ID
+}
+
+type turbo_DiscoveredBy {
+  category: String
+  displayName: String
+  isProbeRegistered: Boolean
+  readonly: Boolean
+  subType: String
+  type: String
+  uuid: ID
+}
+
+type turbo_Entity {
+  "allow entity to access its actions"
+  actions(
+    ascending: Boolean
+    cursor: String
+    limit: Int
+    order_by: turbo_OrderBy
+  ): [turbo_Action]
+  className: String
+  "Limited list of connected entities relevant to the service entity. This will not contain all connected entities."
+  connectedEntities: [turbo_ConnectedEntitiesEntry]
+  "List of Consumers"
+  consumers: [turbo_ConsumersEntry]
+  "Cost price per Hour"
+  costPrice: Float
+  "Target that discovered the entity"
+  discoveredBy: turbo_DiscoveredBy
+  """
+  A user readable name of the api object.
+  Cannot be blank.
+  The UTF-8 encoding must be at most 255 bytes.
+  """
+  displayName: String
+  """
+  Environment type
+  Values : HYBRID, CLOUD, ONPREM
+  """
+  environmentType: turbo_EnvironmentTypes
+  numRelatedVMs: Int
+  "List of Providers"
+  providers: [turbo_ProvidersEntry]
+  """
+  Highest severity of the Actions related to this entity
+  UNKNOWN, NORMAL, MINOR, MAJOR, CRITICAL
+  mixed case in response
+  """
+  severity: String
+  "severity and count. E.g. {CRITICAL: 1, NORMAL: 10}"
+  severityBreakdown: turbo_SeverityBreakdown
+  staleness: String
+  state: String
+  "\"Tags are the metadata defined in name/value pairs. Each name can have multiple values."
+  tags: JSON
+  "Related Template"
+  template: turbo_Template
+  uuid: ID
+  "Mapping of target identifier to vendor-provided identity of this entity on the remote target"
+  vendorIds: JSON
+}
+
+type turbo_ExecutionCharacteristics {
+  disruptiveness: String
+  reversibility: String
+}
+
+type turbo_FiltersEntry {
+  displayName: String
+  type: String
+  value: String
+}
+
+type turbo_NewEntity {
+  aspects: JSON
+  className: String
+  discoveredBy: turbo_DiscoveredBy
+  displayName: String
+  environmentType: String
+  state: String
+  tags: JSON
+  uuid: ID
+  vendorIds: JSON
+}
+
+type turbo_NewLocation {
+  className: String
+  discoveredBy: turbo_DiscoveredBy
+  displayName: String
+  environmentType: String
+  uuid: ID
+  vendorIds: JSON
+}
+
+type turbo_Provider {
+  className: String
+  displayName: String
+  uuid: ID
+}
+
+type turbo_ProvidersEntry {
+  className: String
+  displayName: String
+  uuid: ID
+}
+
+type turbo_RelatedActionsCountByType {
+  BLOCKED_BY: Int
+  BLOCKING: Int
+  CAUSED_BY: Int
+  CAUSING: Int
+  NONE: Int
+}
+
+type turbo_RelatedEntity {
+  className: String
+  displayName: String
+  uuid: ID
+}
+
+type turbo_Risk {
+  description: String
+  importance: Float
+  reasonCommodities: [String]
+  severity: turbo_Severity
+  subCategory: String
+}
+
+type turbo_SeverityBreakdown {
+  CRITICAL: Int
+  MAJOR: Int
+  MINOR: Int
+  NORMAL: Int
+}
+
+type turbo_StatsEntry {
+  capacity: turbo_Capacity
+  filters: [turbo_FiltersEntry]
+  name: String
+  relatedEntity: turbo_RelatedEntity
+  units: String
+  value: Int
+  values: turbo_Values
+}
+
+type turbo_Target {
+  aspects: JSON
+  className: String
+  connectedEntities: [turbo_ConnectedEntitiesEntry]
+  discoveredBy: turbo_DiscoveredBy
+  displayName: String
+  environmentType: String
+  state: String
+  tags: JSON
+  uuid: ID
+  vendorIds: JSON
+}
+
+type turbo_Template {
+  className: String
+  discovered: Boolean
+  displayName: String
+  enableMatch: Boolean
+  price: Float
+  uuid: ID
+}
+
+type turbo_Values {
+  avg: Int
+  max: Int
+  min: Int
+  total: Int
+}
+
+type turbo_VirtualDisksEntry {
+  attachedVMStorageCompatibility: String
+  attachedVirtualMachine: turbo_AttachedVirtualMachine
+  attachmentState: String
+  businessAccount: turbo_BusinessAccount
+  creationTimeStamp: Float
+  dataCenter: turbo_DataCenter
+  diskRole: String
+  displayName: String
+  encryption: String
+  environmentType: String
+  hourlyBilledOps: Float
+  lastAttachedVm: String
+  lastModified: Float
+  numDaysUnattached: Int
+  provider: turbo_Provider
+  redundancyType: String
+  resourceId: ID
+  snapshotId: ID
+  stats: [turbo_StatsEntry]
+  tier: String
+  uuid: ID
+}

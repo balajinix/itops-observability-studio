@@ -1,0 +1,788 @@
+{
+ "source": "ITOM data-model-graphql src/mesh/instana/openapi.json",
+ "info": {
+  "title": "Instana REST API documentation",
+  "version": "1.307.1417"
+ },
+ "operations": {
+  "getApplications": {
+   "method": "GET",
+   "path": "/api/application-monitoring/applications",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/ApplicationResult"
+   }
+  },
+  "getApplicationServices": {
+   "method": "GET",
+   "path": "/api/application-monitoring/applications;id=<appId>/services",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/ServiceResult"
+   }
+  },
+  "getEntities": {
+   "method": "POST",
+   "path": "/api/infrastructure-monitoring/analyze/entities",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/InfrastructureEntitiesResult"
+   }
+  },
+  "getSnapshot": {
+   "method": "GET",
+   "path": "/api/infrastructure-monitoring/snapshots/{id}",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/SnapshotItem"
+   }
+  },
+  "getEvents": {
+   "method": "GET",
+   "path": "/api/events",
+   "status": 200,
+   "schema": {
+    "type": "array",
+    "items": {
+     "$ref": "#/components/schemas/EventResult"
+    }
+   }
+  },
+  "getAllReleases": {
+   "method": "GET",
+   "path": "/api/releases",
+   "status": 200,
+   "schema": {
+    "type": "array",
+    "items": {
+     "$ref": "#/components/schemas/ReleaseWithMetadata"
+    }
+   }
+  },
+  "getAllSloConfigs": {
+   "method": "GET",
+   "path": "/api/settings/slo",
+   "status": 200,
+   "schema": {
+    "$ref": "#/components/schemas/PaginatedResult"
+   }
+  }
+ },
+ "schemas": {
+  "#/components/schemas/AdjustedTimeframe": {
+   "type": "object",
+   "description": "Time frame provided in API request is slightly adjusted in response for faster API response.\nFor example, In request payload, if timeframe is 08:03 - 14:03, which is a 6 hour window size. It is adjusted to 08:05 - 14:00\nAnother example, In request payload, if timeframe is 08:20 - 08:20 (next day) which is a 24h window size. It is adjusted to 08:30 - 08:00 (next day)\n",
+   "properties": {
+    "to": {
+     "type": "integer",
+     "format": "int64",
+     "description": "end of timeframe expressed as the Unix epoch time in milliseconds. Eg: `ISO 8601` standard time `2024-06-27T05:05:55.615Z` can be represented as `1719464755615` in Unix epoch time in milliseconds."
+    },
+    "windowSize": {
+     "type": "integer",
+     "format": "int64",
+     "description": "windowSize in milliseconds",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "to"
+   ]
+  },
+  "#/components/schemas/Application": {
+   "type": "object",
+   "description": "Returns a list of Application Perspectives.",
+   "properties": {
+    "boundaryScope": {
+     "type": "string",
+     "description": "Here, `ALL` Application Boundary Scope is considered."
+    },
+    "entityType": {
+     "type": "string",
+     "description": "Since, this is an Application Perspective, it will be of type `APPLICATION`.",
+     "enum": [
+      "APPLICATION",
+      "SERVICE",
+      "ENDPOINT"
+     ]
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique ID of the Application Perspective. Eg: `Av62RoIKQv-A3n6DbMQh9g`."
+    },
+    "label": {
+     "type": "string",
+     "description": "Name of the Application Perspective. Eg: `app1`."
+    }
+   },
+   "required": [
+    "boundaryScope",
+    "id",
+    "label"
+   ]
+  },
+  "#/components/schemas/ApplicationResult": {
+   "type": "object",
+   "properties": {
+    "items": {
+     "type": "array",
+     "description": "Returns a list of Application Perspectives.",
+     "items": {
+      "$ref": "#/components/schemas/Application"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Page number you want to retrieve in a request / retrieved in a response."
+    },
+    "pageSize": {
+     "type": "integer",
+     "format": "int32",
+     "description": "number of elements retrieved in a single query."
+    },
+    "totalHits": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The number of results returned. For eg: If `items` has 5 elements, `totalhits` will be 5"
+    }
+   }
+  },
+  "#/components/schemas/ApplicationScopeWithMetadata": {
+   "type": "object",
+   "description": "The list of application perspectives where the release can be viewed.",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Unique ID of the Application Perspective. Eg: `Av62RoIKQv-A3n6DbMQh9g`."
+    },
+    "name": {
+     "type": "string",
+     "description": "Name of the Application Perspective. Eg: `app1`."
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "#/components/schemas/EntityHealthInfo": {
+   "type": "object",
+   "properties": {
+    "maxSeverity": {
+     "type": "number",
+     "format": "double",
+     "maximum": 10,
+     "minimum": 0
+    },
+    "openIssues": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/Event"
+     },
+     "uniqueItems": true
+    }
+   },
+   "required": [
+    "openIssues"
+   ]
+  },
+  "#/components/schemas/Event": {
+   "type": "object",
+   "properties": {
+    "end": {
+     "type": "integer",
+     "format": "int64",
+     "minimum": 1
+    },
+    "endpointServiceId": {
+     "type": "string",
+     "maxLength": 64,
+     "minLength": 0
+    },
+    "entityId": {
+     "type": "string",
+     "maxLength": 64,
+     "minLength": 0
+    },
+    "entityType": {
+     "type": "string",
+     "enum": [
+      "Entity10",
+      "App20",
+      "Service20",
+      "Endpoint20",
+      "Website",
+      "Synthetic",
+      "MobileApp",
+      "Log"
+     ]
+    },
+    "eventConfigurationType": {
+     "type": "string"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 64,
+     "minLength": 0
+    },
+    "longFormPluginId": {
+     "type": "string"
+    },
+    "metadata": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object"
+     }
+    },
+    "metricAccessId": {
+     "type": "string",
+     "maxLength": 64,
+     "minLength": 0
+    },
+    "plugin": {
+     "type": "string",
+     "maxLength": 256,
+     "minLength": 0
+    },
+    "problem": {
+     "$ref": "#/components/schemas/Problem"
+    },
+    "rca": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object"
+     }
+    },
+    "shortCode": {
+     "type": "string",
+     "maxLength": 64,
+     "minLength": 0
+    },
+    "start": {
+     "type": "integer",
+     "format": "int64",
+     "minimum": 1
+    },
+    "state": {
+     "type": "string",
+     "maxLength": 8,
+     "minLength": 0
+    },
+    "type": {
+     "type": "string",
+     "maxLength": 64,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "entityId",
+    "id",
+    "plugin",
+    "state",
+    "type"
+   ]
+  },
+  "#/components/schemas/EventResult": {
+   "type": "object",
+   "discriminator": {
+    "mapping": {
+     "APPLICATION": "#/components/schemas/ApplicationEventResult",
+     "ENDPOINT": "#/components/schemas/EndpointEventResult",
+     "INFRASTRUCTURE": "#/components/schemas/InfraEventResult",
+     "LOG": "#/components/schemas/LogEventResult",
+     "MOBILE_APP": "#/components/schemas/MobileAppEventResult",
+     "SERVICE": "#/components/schemas/ServiceEventResult",
+     "SYNTHETICS": "#/components/schemas/SyntheticsEventResult",
+     "WEBSITE": "#/components/schemas/WebsiteEventResult"
+    },
+    "propertyName": "entityType"
+   },
+   "properties": {
+    "detail": {
+     "type": "string",
+     "description": "Details of the event."
+    },
+    "end": {
+     "type": "integer",
+     "format": "int64",
+     "description": "A Unix timestamp representing the end time of the Event."
+    },
+    "entityLabel": {
+     "type": "string",
+     "description": "The label of the affected entity of the event."
+    },
+    "entityName": {
+     "type": "string",
+     "description": "The name or type of the affected entity of the event."
+    },
+    "entityType": {
+     "type": "string",
+     "description": "The category of the affected entity."
+    },
+    "eventId": {
+     "type": "string",
+     "description": "ID of this Event."
+    },
+    "eventSpecificationId": {
+     "type": "string",
+     "description": "ID of the configuration that created this event."
+    },
+    "fixSuggestion": {
+     "type": "string",
+     "deprecated": true,
+     "description": "Details of the event."
+    },
+    "metrics": {
+     "type": "array",
+     "description": "List of metrics associated with the Event.",
+     "items": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "description": "List of metrics associated with the Event."
+      },
+      "description": "List of metrics associated with the Event."
+     }
+    },
+    "probableCause": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "description": "Metadata of the probable root cause for this event. Only present in case of specific \"Incident\" type events."
+     },
+     "description": "Metadata of the probable root cause for this event. Only present in case of specific \"Incident\" type events."
+    },
+    "problem": {
+     "type": "string",
+     "description": "Main problem title of the Event."
+    },
+    "recentEvents": {
+     "type": "array",
+     "description": "List of related recent events. Only present in case of \"Incident\" type events.",
+     "items": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "description": "List of related recent events. Only present in case of \"Incident\" type events."
+      },
+      "description": "List of related recent events. Only present in case of \"Incident\" type events."
+     }
+    },
+    "severity": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The severity of the Event when triggered."
+    },
+    "shortCode": {
+     "type": "string",
+     "description": "A short code for the event"
+    },
+    "snapshotId": {
+     "type": "string",
+     "deprecated": true,
+     "description": "The snapshot ID of the affected entity of this event."
+    },
+    "start": {
+     "type": "integer",
+     "format": "int64",
+     "description": "A Unix timestamp representing the start time of the Event."
+    },
+    "state": {
+     "type": "string",
+     "description": "The state of the Event, \"open\" or \"close\". "
+    },
+    "type": {
+     "type": "string",
+     "description": "The type of Event."
+    }
+   }
+  },
+  "#/components/schemas/InfraExploreCursor": {
+   "type": "object",
+   "description": "cursor to use between successive queries"
+  },
+  "#/components/schemas/InfrastructureEntitiesResult": {
+   "type": "object",
+   "properties": {
+    "adjustedTimeframe": {
+     "$ref": "#/components/schemas/AdjustedTimeframe"
+    },
+    "canLoadMore": {
+     "type": "boolean"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/InfrastructureItem"
+     }
+    },
+    "next": {
+     "$ref": "#/components/schemas/InfraExploreCursor"
+    },
+    "totalHits": {
+     "type": "integer",
+     "format": "int64",
+     "description": "represents the total number of results",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "items"
+   ]
+  },
+  "#/components/schemas/InfrastructureItem": {
+   "type": "object",
+   "properties": {
+    "entityHealthInfo": {
+     "$ref": "#/components/schemas/EntityHealthInfo"
+    },
+    "label": {
+     "type": "string"
+    },
+    "metrics": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "plugin": {
+     "type": "string"
+    },
+    "snapshotId": {
+     "type": "string"
+    },
+    "tags": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "time": {
+     "type": "integer",
+     "format": "int64",
+     "description": "Epoch time in milliseconds if the snapshot is offline. Set to 9223372036854775807 if the snapshot is online."
+    }
+   }
+  },
+  "#/components/schemas/PaginatedResult": {
+   "type": "object",
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Page Number",
+     "minimum": 1
+    },
+    "pageSize": {
+     "type": "integer",
+     "format": "int32",
+     "minimum": 1
+    },
+    "totalHits": {
+     "type": "integer",
+     "format": "int64",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "items"
+   ]
+  },
+  "#/components/schemas/Problem": {
+   "type": "object",
+   "properties": {
+    "fixSuggestion": {
+     "type": "string",
+     "maxLength": 65536,
+     "minLength": 0
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 64,
+     "minLength": 0
+    },
+    "problemText": {
+     "type": "string",
+     "maxLength": 2048,
+     "minLength": 0
+    },
+    "severity": {
+     "type": "integer",
+     "format": "int32"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "#/components/schemas/ReleaseScope": {
+   "type": "object",
+   "properties": {
+    "applicationId": {
+     "type": "string"
+    },
+    "applicationName": {
+     "type": "string"
+    },
+    "serviceId": {
+     "type": "string"
+    },
+    "serviceName": {
+     "type": "string"
+    }
+   }
+  },
+  "#/components/schemas/ReleaseWithMetadata": {
+   "type": "object",
+   "properties": {
+    "applications": {
+     "type": "array",
+     "description": "The list of application perspectives where the release can be viewed.",
+     "items": {
+      "$ref": "#/components/schemas/ApplicationScopeWithMetadata"
+     },
+     "maxItems": 10,
+     "minItems": 0
+    },
+    "id": {
+     "type": "string",
+     "description": "A unique id for a release. For example: `l1wgr3DsQkGLf8u18JiGsg`.",
+     "maxLength": 64,
+     "minLength": 0
+    },
+    "lastUpdated": {
+     "type": "integer",
+     "format": "int64",
+     "description": "The timestamp for when the same release is updated. The time measured is in milliseconds. For example: `1742369990000` is `Wednesday, 19 March 2025 07:39:50 GMT`.",
+     "minimum": 1
+    },
+    "name": {
+     "type": "string",
+     "description": "The name of the release. For example: `frontend/release-2000`.",
+     "maxLength": 256,
+     "minLength": 0
+    },
+    "scopes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/ReleaseScope"
+     },
+     "writeOnly": true
+    },
+    "services": {
+     "type": "array",
+     "description": "The list of services where the release can be viewed.",
+     "items": {
+      "$ref": "#/components/schemas/ServiceScopeWithMetadata"
+     },
+     "maxItems": 10,
+     "minItems": 0
+    },
+    "start": {
+     "type": "integer",
+     "format": "int64",
+     "description": "The timestamp for when the release is created. The time measured is in milliseconds. For example: `1742349976000` is `Wednesday, 19 March 2025 02:06:16 GMT`.",
+     "minimum": 1
+    }
+   },
+   "required": [
+    "id",
+    "name"
+   ]
+  },
+  "#/components/schemas/Service": {
+   "type": "object",
+   "properties": {
+    "entityType": {
+     "type": "string",
+     "description": "Since, this is a Service, it will be of type `SERVICE`.",
+     "enum": [
+      "APPLICATION",
+      "SERVICE",
+      "ENDPOINT"
+     ]
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique ID of the Service. Eg: `3feb3dcd206c166ef2b41c707e0cd38d7cd325aa`."
+    },
+    "label": {
+     "type": "string",
+     "description": "Name of the Service. Eg: `payment`."
+    },
+    "snapshotIds": {
+     "type": "array",
+     "description": "A unique identifier the metrics are assigned to.",
+     "items": {
+      "type": "string",
+      "description": "A unique identifier the metrics are assigned to."
+     },
+     "uniqueItems": true
+    },
+    "technologies": {
+     "type": "array",
+     "description": "List of technologies: `Eg:[\"springbootApplicationContainer\"]`",
+     "items": {
+      "type": "string",
+      "description": "List of technologies: `Eg:[\"springbootApplicationContainer\"]`"
+     },
+     "uniqueItems": true
+    },
+    "types": {
+     "type": "array",
+     "description": "Shows types of Endpoints a Service can consist of. It may be one or more. Eg: `HTTP` `OPENTELEMETRY` can be in 1 Service.",
+     "items": {
+      "type": "string",
+      "description": "Shows types of Endpoints a Service can consist of. It may be one or more. Eg: `HTTP` `OPENTELEMETRY` can be in 1 Service.",
+      "enum": [
+       "UNDEFINED",
+       "RPC",
+       "EVENT",
+       "GRAPHQL",
+       "BATCH",
+       "SHELL",
+       "HTTP",
+       "SDK",
+       "OPENTELEMETRY",
+       "INTERNAL",
+       "DATABASE",
+       "MESSAGING",
+       "PAGE",
+       "PAGE_RESOURCE"
+      ]
+     },
+     "uniqueItems": true
+    }
+   },
+   "required": [
+    "id",
+    "label",
+    "snapshotIds",
+    "technologies",
+    "types"
+   ]
+  },
+  "#/components/schemas/ServiceResult": {
+   "type": "object",
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/Service"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32",
+     "description": "Page number you want to retrieve in a request / retrieved in a response."
+    },
+    "pageSize": {
+     "type": "integer",
+     "format": "int32",
+     "description": "number of elements retrieved in a single query."
+    },
+    "totalHits": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The number of results returned. For eg: If `items` has 5 elements, `totalhits` will be 5"
+    }
+   }
+  },
+  "#/components/schemas/ServiceScopeWithMetadata": {
+   "type": "object",
+   "description": "The list of services where the release can be viewed.",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Unique ID of the Service. Eg: `3feb3dcd206c166ef2b41c707e0cd38d7cd325aa`."
+    },
+    "name": {
+     "type": "string",
+     "description": "Name of the Service. Eg: `payment`."
+    },
+    "scopedTo": {
+     "$ref": "#/components/schemas/ServiceScopedToWithMetadata"
+    }
+   },
+   "required": [
+    "id"
+   ]
+  },
+  "#/components/schemas/ServiceScopedToWithMetadata": {
+   "type": "object",
+   "description": "The release marker would be present in the service but not for other services within the Application perspective.",
+   "properties": {
+    "applications": {
+     "type": "array",
+     "description": "The list of application perspectives where the service is present. ",
+     "items": {
+      "$ref": "#/components/schemas/ApplicationScopeWithMetadata"
+     },
+     "maxItems": 10,
+     "minItems": 1
+    }
+   },
+   "required": [
+    "applications"
+   ]
+  },
+  "#/components/schemas/SnapshotItem": {
+   "type": "object",
+   "description": "Detail information for requested snapshots.",
+   "properties": {
+    "data": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object"
+     }
+    },
+    "from": {
+     "type": "integer",
+     "format": "int64",
+     "description": "Start of timeframe expressed as the Unix epoch time in milliseconds"
+    },
+    "host": {
+     "type": "string",
+     "description": "Host name"
+    },
+    "label": {
+     "type": "string",
+     "description": "Friendly label for the entity"
+    },
+    "plugin": {
+     "type": "string",
+     "description": "Plugin name"
+    },
+    "snapshotId": {
+     "type": "string",
+     "description": "Snapshot ID"
+    },
+    "tags": {
+     "type": "array",
+     "description": "Tags which can be used to search for this entity",
+     "items": {
+      "type": "string",
+      "description": "Tags which can be used to search for this entity"
+     }
+    },
+    "to": {
+     "type": "integer",
+     "format": "int64",
+     "description": "End of timeframe expressed as the Unix epoch time in milliseconds"
+    }
+   }
+  }
+ }
+}
