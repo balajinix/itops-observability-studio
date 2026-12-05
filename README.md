@@ -26,6 +26,12 @@ answer aloud.
 browser ─→ web/ ─→ orchestrator ─A2A─→ agents ─→ graphql_server/ ─SQL─→ Postgres (built from dataset/)
 ```
 
+## Live demo
+
+https://itops-studio-541840796233.asia-south1.run.app (Google Cloud Run; it scales to zero, so
+the first request after an idle spell takes a minute or two). How it is deployed:
+[`deploy/README.md`](deploy/README.md).
+
 ## Running it locally
 
 1. Build the demo database: `cd dataset/postgres && SOLIS_RO_PASSWORD=... ./run.sh`
@@ -37,10 +43,9 @@ browser ─→ web/ ─→ orchestrator ─A2A─→ agents ─→ graphql_serve
 
 ## Known gaps
 
-- The agents import an agent-analytics logging SDK, and the schema mapping agent
-  depends on a schema-mapping toolkit. Neither package is public, so those
-  imports must be made optional (or the packages replaced) before the agents run
-  from a fresh clone.
-- The agents call hosted models (watsonx.ai, Gemini, and an internal inference
-  service for some agents). They need API keys, and the internal service is not
-  reachable from outside.
+- The agents import an agent-analytics logging SDK that is not public. `deploy/stubs` holds a
+  no-op stand-in; put it on `PYTHONPATH` (the container does).
+- The schema mapping agent depends on a schema-mapping toolkit that is not public, so the
+  deployed demo leaves it out.
+- Spoken summaries and chart explanations use a model gateway when `LITELLM_BASE` is set;
+  without it they read an extract of the answer.
