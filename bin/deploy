@@ -2,7 +2,7 @@
 # Build the demo image on Cloud Build and deploy it to Cloud Run. See deploy/README.md.
 #
 #   PROJECT=my-project bin/deploy            # build and deploy
-#   PROJECT=my-project bin/deploy --no-build # redeploy the last image (e.g. after a secret change)
+#   PROJECT=my-project bin/deploy --no-build # redeploy the current image (or IMAGE=...) with new settings
 #
 # Settings (environment): PROJECT (required), REGION (asia-south1), SERVICE (itops-studio),
 # BUCKET (gs://$PROJECT-itops-data, holds solis-demo.dump), MIN_INSTANCES (0),
@@ -21,9 +21,10 @@ if [ "${1:-}" != "--no-build" ]; then
     TAG=$(git rev-parse --short HEAD)$(git diff --quiet HEAD || echo -dirty)
     IMAGE=$REPO/$SERVICE:$TAG
     gcloud builds submit --project "$PROJECT" --region "$REGION" --config deploy/cloudbuild.yaml \
-        --substitutions "_IMAGE=$IMAGE,_DUMP=$BUCKET/solis-demo.dump" .
+        --substitutions "_IMAGE=$IMAGE,_CACHE=$REPO/$SERVICE:latest,_DUMP=$BUCKET/solis-demo.dump" .
 else
-    IMAGE=$(gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" \
+    IMAGE=${IMAGE:-}
+    [ -n "$IMAGE" ] || IMAGE=$(gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" \
         --format 'value(spec.template.spec.containers[0].image)')
 fi
 

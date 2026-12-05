@@ -6,9 +6,13 @@ steps:
   - name: gcr.io/cloud-builders/gcloud
     entrypoint: bash
     args: ["-c", "mkdir -p deploy/data && gcloud storage cp ${_DUMP} deploy/data/solis-demo.dump"]
+  # Reuse the layers of the last build (the dependency layers rarely change)
   - name: gcr.io/cloud-builders/docker
-    args: ["build", "-t", "${_IMAGE}", "."]
-images: ["${_IMAGE}"]
+    entrypoint: bash
+    args: ["-c", "docker pull ${_CACHE} || true"]
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "--cache-from", "${_CACHE}", "-t", "${_IMAGE}", "-t", "${_CACHE}", "."]
+images: ["${_IMAGE}", "${_CACHE}"]
 timeout: 3600s
 options:
   machineType: E2_HIGHCPU_8
