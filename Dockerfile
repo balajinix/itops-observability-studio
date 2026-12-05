@@ -35,7 +35,7 @@ RUN for d in a2a_host_agent dashboard_agent trace_pruning_agent narration_agent;
 # The query agent's lock pins the CUDA build of torch (several GB); install the CPU build instead.
 RUN cd graphql_query_agent \
     && skip=$(grep -oE '^name = "(nvidia-[a-z0-9-]+|triton|torch)"' uv.lock | sed -E 's/name = "(.*)"/--no-install-package \1/' | sort -u) \
-    && uv sync --frozen --no-install-project --no-dev $skip \
+    && uv sync --python 3.13 --frozen --no-install-project --no-dev $skip \
     && tv=$(sed -n '/^name = "torch"$/{n;s/version = "\(.*\)"/\1/p;}' uv.lock) \
     && uv pip install --python .venv/bin/python "torch==$tv" --index-url https://download.pytorch.org/whl/cpu
 
