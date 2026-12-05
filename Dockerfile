@@ -15,7 +15,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     APP=/app
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        ca-certificates curl git espeak-ng libsndfile1 \
+        ca-certificates curl git espeak-ng libsndfile1 build-essential \
     && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
     && apt-get install -y --no-install-recommends nodejs \
     && rm -rf /var/lib/apt/lists/*
